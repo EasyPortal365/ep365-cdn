@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "iv": "lLBx2aFClevKWmCO",
+  "data": "P7mmh2pvZC3f5tR1T5EMnTtuIdC/sWpqT7PfFaEIq8SzT04JRk/5uf1W5D34Qn9JWwnoGfLqO2Vw5x6J/aeyB3i+3sGsowl16nFSrOCHoOTTef1JKIjANWZ73OCeOkJW+RLKQpkQpax5/csO",
+  "kid": "ep365lic-ac67adf5f21415ce",
+  "sig": "PncNv4xfzie0PGljnLWpRG1ak6cOlKSIoVEg0CUbvK7qo8s6sq7zBb6yu3BGdf5gTjm/H6l6TxgRz0G66tjPmQ==",
+  "iat": "2026-11-29T17:24:31.388Z",
+  "exp": "2028-01-03T17:24:31.388Z",
+  "sig2": "Lfz+MHff5BOxJ4nefQsVuaPt29N0H4NYSQFf00XA2U2EedlJSGbXLmykx9VTk44tTlzMJeF+hhqanLhi7Q3jkw=="
+}
