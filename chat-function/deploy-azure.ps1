@@ -394,11 +394,11 @@ if ($AzureOpenAiDeployment -eq '') { $AzureOpenAiDeployment = $OpenAiModelName }
 # (typicky Azure Cloud Shell). URL zipu aktualizuje EasyPortal365 pri kazdem release
 # (viz scripts/build-release-zip.ps1).
 $CdnTemplateUrl = 'https://cdn.easyportal365.cz/chat-function/main.json'
-$CdnPackageUrl  = 'https://cdn.easyportal365.cz/chat-function/ep365-chat-function-1.14.16.zip'
+$CdnPackageUrl  = 'https://cdn.easyportal365.cz/chat-function/ep365-chat-function-1.15.1.zip'
 # SHA256 zipu z $CdnPackageUrl - drzi ho build-release-zip.ps1 spolu s URL. Bezpecnostni
 # audit 2026-11-16 (E-2): zip z CDN se pred config-zip overi proti tomuto otisku. Otisk
 # je v kopii skriptu z repa, ne vedle zipu na CDN, takze prepsany zip na CDN neprojde.
-$CdnPackageSha256 = '6df2065601190af831e4cf6e0e92d1c7de642154da7770fa29c65d1efa6b0e43'
+$CdnPackageSha256 = '6110bf1e5ad619a441d5a86821dc57ac14c66b719f85ca43fc6472760c0c608b'
 
 # Docasna slozka - $env:TEMP na Windows, GetTempPath() v Azure Cloud Shellu (Linux)
 $TempBase = $env:TEMP
