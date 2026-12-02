@@ -4,6 +4,32 @@
   "name": "EP365 Řízená dokumentace",
   "entries": [
     {
+      "version": "1.1",
+      "date": "2026-12-02",
+      "changes": [
+        {
+          "type": "new",
+          "cs": "Migrace dokumentů odstraní ze sešitů Excelu list „Review“ – historie revizí zůstává v archivní verzi. Zdrojový soubor se nemění, zpráva o migraci to u dokumentu uvede už v suchém běhu a sešit, ve kterém je „Review“ jediný list, zůstane, jak je.",
+          "en": "Document migration removes the “Review” sheet from Excel workbooks – the revision history stays in the archived version. The source file is not changed, the migration report lists it for the document already in the dry run, and a workbook where “Review” is the only sheet is kept as it is."
+        },
+        {
+          "type": "fixed",
+          "cs": "Název souboru v Publikovaných odděluje kódy závodů podtržítkem (číslo_název_závod_závod). Kód závodu s mezerou zůstane s mezerou.",
+          "en": "File names in Published separate plant codes with an underscore (number_title_plant_plant). A plant code with a space keeps the space."
+        },
+        {
+          "type": "new",
+          "cs": "Průvodce s hlasem i pro okna: v rozcestníku průvodce přibyly kapitoly, které samy otevřou okno a projdou ho – detail dokumentu, nahrání dokumentu, výběr závodu, Kontrolu Publikovaných, soubor v archivu a editory Nastavení. Nic nevyplní ani neuloží a okno po sobě zavřou. Tlačítko ▶ průvodce je nově i na úvodní stránce.",
+          "en": "Voiced guide for windows too: the guide hub now has chapters that open a window and walk you through it — document detail, document upload, plant selection, Published check, archived file and the Settings editors. They fill in and save nothing and close the window afterwards. The guide ▶ button is now on the home page as well."
+        },
+        {
+          "type": "fixed",
+          "cs": "Průběh dokumentu přesněji: když se po přerušeném pokusu převede do PDF originál, záznam to řekne a starší „PDF z kopie bez vložených objektů“ už neplatí; u převzatého dokumentu je u PDF z kopie vidět i věta o obsahu bez čísel stran a nepovedené pokusy o převod se číslují v každém běhu zvlášť.",
+          "en": "More accurate document history: when the original is converted to PDF after an interrupted attempt, the entry says so and the earlier “PDF from a copy without embedded objects” no longer applies; for a migrated document a PDF from a copy also shows the note about the table of contents without page numbers, and failed conversion attempts are numbered separately in each run."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-27",
       "changes": [
