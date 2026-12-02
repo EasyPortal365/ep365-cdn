@@ -5,8 +5,23 @@
   "entries": [
     {
       "version": "1.15",
-      "date": "2026-11-18",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Rozcestníku oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Jméno je vždy v 5. pádě a přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings → General you choose whether the Home greeting uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje místo řádku textu přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem – je hned vidět, že se pracuje.",
+          "en": "When the app creates or completes its lists (on a new site or after an update), it now shows a clear “Preparing the app” card with the app icon and a progress indicator instead of a line of text — so you can see right away that work is in progress."
+        },
+        {
+          "type": "fixed",
+          "cs": "Firemní údaje, motiv a odkazy na podporu se berou vždy z hubu, ke kterému web patří.",
+          "en": "Company details, the theme and support links always come from the hub the site belongs to."
+        },
         {
           "type": "fixed",
           "cs": "Uložení úpravy videa už nesmaže jeho plakát, když je uložený na jiném webu (třeba ve OneDrivu). Plakát se změní jen tehdy, když nahrajete nový.",
