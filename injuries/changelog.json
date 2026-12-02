@@ -5,8 +5,73 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-11-16",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nová část Nastavení → Verze & informace → Nasazení EP365: přehled aplikací EP365 na všech webech, ke kterým máte přístup – u každé aplikace verze datových struktur na webu a verze, kterou potřebuje kód, který web skutečně načítá. Čekající weby dorovnáte jedním tlačítkem Aktualizovat vše: přidávají se jen seznamy a sloupce, nic se nemaže, a zastavit jde po aktuálním webu.",
+          "en": "New Settings → Version & information → EP365 deployment section: an overview of EP365 apps on every site you can access — for each app, the version of the site data structures and the version the code the site actually loads needs. Bring waiting sites up to date with one Update all button: only lists and columns are added, nothing is deleted, and you can stop after the current site."
+        },
+        {
+          "type": "new",
+          "cs": "Detail opatření, skoro-nehody, testu a případu upozorní, když stav, který patří technikovi BOZP (schválení, posouzení, uzavření, podání), zapsal někdo bez oprávnění mimo aplikaci – ukáže kdo a kdy a kroky nabídne podle posledního platného stavu.",
+          "en": "The detail of a measure, near miss, test or case warns when a status that belongs to the OSH technician (approval, assessment, closing, filing) was written by someone without permission outside the app — it shows who and when, and offers the next steps based on the last valid status."
+        },
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Přehledu oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings → General you choose whether the Overview greeting uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Evidence úrazů je lépe chráněná před mazáním. Mistři a personalistika už zápisy v knize, skoro-nehody, testy na návykové látky ani starší verze nemažou; mistři nemažou ani šetření, opatření a dokumenty případu – mazat smí technik BOZP. Skoro-nehodu a test na návykové látky opravuje mistr jen ve svém vlastním hlášení a skoro-nehody si nově pamatují verze.",
+          "en": "Injury records are better protected against deletion. Supervisors and HR can no longer delete book entries, near misses, substance tests or earlier versions; supervisors also cannot delete investigations, measures or case documents — deleting is left to the OSH technician. A supervisor can edit a near miss or a substance test only in their own report, and near misses now keep a version history."
+        },
+        {
+          "type": "improved",
+          "cs": "Zraněný zaměstnanec má přístup do „Můj úraz“ jen po dobu otevřeného případu. Po uzavření nebo zrušení případu ho aplikace ze skupiny zraněných sama odebere (pokud nemá jiný otevřený případ) a zapíše to do historie.",
+          "en": "An injured employee can open “My injury” only while the case is open. When the case is closed or cancelled, the app removes them from the injured group by itself (unless they have another open case) and records it in the history."
+        },
+        {
+          "type": "improved",
+          "cs": "Když technik BOZP převezme fotky úrazu z příjmu, zapíše se do historie případu i to, kdo je poslal – podle účtu, ne podle textu ve formuláři.",
+          "en": "When the safety technician takes over injury photos from the inbox, the case history also records who sent them — from the account, not from text in the form."
+        },
+        {
+          "type": "improved",
+          "cs": "Nastavení má přehlednější levý panel: sekce jsou ve skupinách Základ, Evidence, Provoz a Správa a „Verze & informace“ se rozbalí na tři části – Verze aplikace, Licence a Správa verzí, s tlačítky Předchozí a Další pod obsahem. Datové seznamy jsou samostatná sekce ve Správě. Sekce Role uživatelů má nahoře odkazy na karty jednotlivých rolí, na telefonu se Nastavení otevírá jako seznam a v hledání (Ctrl+K) najdete každou sekci. Dřívější odkazy na sekce Nastavení fungují dál.",
+          "en": "Settings has a clearer left panel: sections are grouped into Basics, Records, Operations and Administration, and “Version & info” expands into three parts — App version, Licence and Version management, with Previous and Next buttons below the content. Data lists are now a separate section under Administration. The User roles section has links to each role’s card at the top, on a phone Settings opens as a list, and search (Ctrl+K) finds every section. Existing links to Settings sections keep working."
+        },
+        {
+          "type": "improved",
+          "cs": "Když nová verze aplikace potřebuje doplnit seznamy nebo sloupce webu a otevře ji uživatel bez oprávnění tuto aktualizaci dokončit, aplikace dál běží a klidně oznámí, že aktualizace čeká na správce webu – ten ji dokončí automaticky při svém příštím otevření aplikace.",
+          "en": "When a new version of the app needs to add lists or columns to the site and it is opened by a user without permission to complete that update, the app keeps working and calmly says the update is waiting for a site owner, who completes it automatically the next time they open the app."
+        },
+        {
+          "type": "improved",
+          "cs": "Aplikace si pamatuje zvětšení na celou obrazovku: když ji zvětšíte, při dalším otevření stránky naběhne rovnou zvětšená, dokud zvětšení nevypnete.",
+          "en": "The app remembers full screen: once you enlarge it, it opens enlarged next time until you switch full screen off."
+        },
+        {
+          "type": "fixed",
+          "cs": "Detail případu a „Můj úraz“ ukazují, co mají. Po kliknutí na „Zpřístupnit zraněnému“ zůstane v detailu případu vidět výsledek – jestli je zraněný ve skupině a jestli mu odešel e-mail s odkazem. Stejně zůstane vidět potvrzení „Uloženo.“ u údajů zraněného a u kontroly po úrazu a vybraná navazující pojistná událost. Zraněný zaměstnanec v „Můj úraz“ už nevidí červené upozornění, že se nastavení aplikace nepodařilo přečíst – jeho obrazovka nastavení nepotřebuje.",
+          "en": "The case detail and “My injury” show what they should. After clicking “Give the injured person access”, the case detail keeps showing the result — whether the person is in the group and whether the e-mail with the link was sent. The “Saved.” confirmation for the injured person’s details and the post-injury check, and the selected follow-up insurance claim, also stay visible. An injured employee in “My injury” no longer sees a red warning that the app settings could not be read — their screen does not need the settings."
+        },
+        {
+          "type": "fixed",
+          "cs": "Personalistika uloží u zraněného soukromý e-mail, rodné příjmení a místo narození – dřív to SharePoint odmítl.",
+          "en": "HR can save the injured person’s private e-mail, birth name and place of birth — SharePoint used to reject it."
+        },
+        {
+          "type": "fixed",
+          "cs": "E-maily o úrazech a opatřeních – nový úraz v knize, přidělené, navržené, schválené nebo vrácené opatření, doplněná skoro-nehoda – už nepředpokládají, že je poslal muž. Místo „vám přidělil“ teď stojí „vám přidělil(a)“.",
+          "en": "Emails about injuries and actions — a new injury in the log, an action assigned, proposed, approved or returned, a near miss completed — no longer assume the sender is a man: the Czech wording now uses a neutral form."
+        },
+        {
+          "type": "fixed",
+          "cs": "Firemní údaje, motiv a odkazy na podporu se berou vždy z hubu, ke kterému web patří.",
+          "en": "Company details, the theme and support links always come from the hub the site belongs to."
+        },
         {
           "type": "improved",
           "cs": "Panely s detailem a formuláři mají jednotnou podobu napříč aplikacemi EasyPortal 365: druh záznamu nad názvem, dlouhý název se zalomí místo zkrácení, tlačítka Upravit, Kopírovat odkaz a Zavřít na stejném místě. Na telefonu mají tlačítka větší plochu pro prst a panel víc místa pro obsah.",
