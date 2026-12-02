@@ -5,8 +5,63 @@
   "entries": [
     {
       "version": "1.31",
-      "date": "2026-11-17",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nová část Správa aplikace → Nasazení EP365: přehled aplikací EP365 na všech webech, ke kterým máte přístup – u každé aplikace verze datových struktur na webu a verze, kterou potřebuje kód, který web skutečně načítá. Čekající weby dorovnáte jedním tlačítkem Aktualizovat vše: přidávají se jen seznamy a sloupce, nic se nemaže, a zastavit jde po aktuálním webu. Název webu v tabulce otevře web v nové kartě.",
+          "en": "New Application management → EP365 deployment section: an overview of EP365 apps on every site you can access — for each app, the version of the site data structures and the version the code the site actually loads needs. Bring waiting sites up to date with one Update all button: only lists and columns are added, nothing is deleted, and you can stop after the current site. The site name in the table opens the site in a new tab."
+        },
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v nastavení sekce Pozdrav zvolíte, jestli pozdrav oslovuje křestním jménem z profilu Microsoft 365 (výchozí), prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in the Greeting section settings you choose whether the greeting uses the first name from the Microsoft 365 profile (default), the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Globální konfigurace a Správa aplikace mají přehlednější levé menu. Firemní identita, AI Asistent a Správa obsahu se v něm rozbalí na podstránky – každá karta, na kterou dřív vedl odkaz v menu, má vlastní stránku s cestou v hlavičce a tlačítky „Předchozí“ a „Další“. Záložky Správy obsahu se staly podstránkami a Správa aplikace řadí sekce do skupin Workplace, Data a Správa. Nastavení AI Asistenta má místo osmi podstránek pět – podle toho, co správce právě dělá: Globální prompty, Zdroje znalostí, Hranice a výjimky, Model a výchozí nastavení a Umístění asistenta. Rychlé hledání ⌘K najde i jednotlivé podstránky a na telefonu se menu otevírá jako seznam. Dřívější odkazy na sekce i karty dál vedou na správné místo.",
+          "en": "Global configuration and Application management have a clearer left menu. Company identity, AI Assistant and Content governance open into pages — every card the menu used to link to now has its own page with the path in the header and “Previous” and “Next” buttons. The Content governance tabs became pages, and Application management groups its sections into Workplace, Data and Administration. The AI Assistant settings have five pages instead of eight, organised by what the administrator is doing: Global prompts, Knowledge sources, Boundary and exclusions, Model and defaults, and Assistant placement. Quick search ⌘K also finds the individual pages, and on a phone the menu opens as a list. Earlier links to sections and cards still lead to the right place."
+        },
+        {
+          "type": "improved",
+          "cs": "Ankety jsou anonymní i pro správce. Kdo jak hlasoval, v SharePointu nově vidí jen vlastníci webu – správci aplikace ani editoři obsahu už ne. Aplikace oprávnění seznamu hlasů upraví sama, když po aktualizaci web otevře správce. Smazání testovacích dat cizí osobní hlasy domaže jen vlastník webu; ostatním správcům to výsledek poctivě ohlásí jako nedokončené.",
+          "en": "Polls are anonymous for administrators too. Who voted how can now be seen in SharePoint only by site owners — no longer by application administrators or content editors. The app adjusts the permissions of the vote list itself when an administrator opens the site after the update. Deleting test data removes other people’s personal votes only for a site owner; for other administrators the result honestly reports it as unfinished."
+        },
+        {
+          "type": "improved",
+          "cs": "Dotazy a náměty: do nezabezpečené oblasti nejde zadat. Dokud seznamy oblasti nemají v SharePointu vlastní oprávnění, mohli by soukromý dotaz přečíst i kolegové mimo řešitelský tým. Formulář proto zadání do takové oblasti nepustí a řekne proč; otevře se, až správce aplikace v nastavení sekce spustí „Zabezpečit teď“. Když stav nejde ověřit, zůstává zadání také zavřené.",
+          "en": "Questions & Ideas: no submissions into an unsecured area. Until an area’s lists have their own SharePoint permissions, colleagues outside the solver team could read a private question. The form therefore does not accept submissions into such an area and says why; it opens once an application administrator runs “Secure now” in the section settings. If the state cannot be verified, submitting stays closed as well."
+        },
+        {
+          "type": "improved",
+          "cs": "Aktualizace aplikace je srozumitelnější. Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem. Když nová verze potřebuje doplnit seznamy nebo sloupce a otevře ji uživatel bez oprávnění tuto aktualizaci dokončit, aplikace dál běží a klidně oznámí, že aktualizace čeká na správce webu – ten ji dokončí automaticky při svém příštím otevření aplikace.",
+          "en": "App updates are easier to follow. When the app creates or completes its lists (on a new site or after an update), it shows a clear “Preparing the app” card with the app icon and a progress indicator. When a new version needs to add lists or columns and it is opened by a user without permission to complete that update, the app keeps working and calmly says the update is waiting for a site owner, who completes it automatically the next time they open the app."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pochvaly: odesílatel a den podle skutečného zápisu. Pochvala ukazuje toho, kdo ji opravdu zapsal, a den, kdy vznikla – zaměstnanec si tak nezaloží pochvalu „od vedení“ ani se zpětným či budoucím datem. Jméno a datum zadané ručně platí jen u pochval, které zapsal správce nebo editor obsahu (třeba ze Správy dat). Pole „Od koho“ v sekci je jen ke čtení, nová pochvala odchází pod vaším jménem.",
+          "en": "Kudos: sender and date as actually recorded. A kudos shows who really wrote it and the day it was created, so an employee cannot create a kudos “from the management” or with a past or future date. A manually entered name and date apply only to kudos written by an administrator or content editor (for example from Data management). The “From” field in the section is read-only; a new kudos is sent under your name."
+        },
+        {
+          "type": "fixed",
+          "cs": "Můj den a Mé úkoly ukazují všechno, co mají. Můj den vidí e-maily čekající na odpověď z celé schránky – i ze složek, kam poštu třídí pravidla (odeslaná, odstraněná a nevyžádaná pošta ani Archiv se nezapočítávají). Mé úkoly ukážou všechny otevřené úkoly i lidem, kteří mají hodně dokončených – dřív je mohly starší hotové úkoly vytlačit. Seznam úkolů na hubu dostal indexy, takže se načte i ve velké firmě s více než 5 000 úkoly.",
+          "en": "My day and My tasks show everything they should. My day sees emails awaiting your reply across your whole mailbox, including folders your rules sort mail into (sent, deleted and junk mail and the Archive do not count). My tasks shows all open tasks, even for people with many completed ones — previously older completed tasks could push them out. The hub task list got indexes, so it loads even in large organisations with more than 5,000 tasks."
+        },
+        {
+          "type": "fixed",
+          "cs": "Okno s videem ve Slově vedení a sekce Náhled obsahu vloží do rámu jen bezpečné adresy. Obrázek SVG ani stránka HTML z knihovny dokumentů se v rámu neotevře a video z webu, který není přehrávačem videa (Stream, YouTube, Vimeo), nabídne místo okna odkaz do nové karty.",
+          "en": "The video window in Leadership message and the Content preview section only put safe addresses in a frame. An SVG image or HTML page from a document library no longer opens in a frame, and a video from a site that is not a video player (Stream, YouTube, Vimeo) offers a link to a new tab instead of the window."
+        },
+        {
+          "type": "fixed",
+          "cs": "Firemní údaje, motiv, rozvržení týmových webů a odkazy na podporu se berou vždy z hubu, ke kterému web patří.",
+          "en": "Company details, the theme, the team site layout and support links always come from the hub the site belongs to."
+        },
+        {
+          "type": "fixed",
+          "cs": "Aktuality: nastavení zdrojů přijme i adresu zkopírovanou z adresního řádku knihovny, jejíž název obsahuje mezeru (třeba „Sdílené dokumenty“). Workplace z ní sám vezme adresu webu – dřív ji odmítl jako neplatnou.",
+          "en": "News: the sources setting now accepts an address copied from the address bar of a library whose name contains a space (such as “Shared Documents”). Workplace takes the site address from it — previously it was rejected as invalid."
+        },
         {
           "type": "fixed",
           "cs": "Běžní uživatelé už při první návštěvě aplikace nečekají na nastavování oprávnění, které smí dokončit jen správce webu – aplikace se jim načte rychleji a v pozadí se nic marně neopakuje.",
