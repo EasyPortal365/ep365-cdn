@@ -5,8 +5,53 @@
   "entries": [
     {
       "version": "2.0",
-      "date": "2026-11-23",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Slovník organizace (Nastavení › Znalosti organizace › Slovník): správce zapíše výrazy, které u vás znamenají totéž – zkratky, názvy poboček, hovorové tvary („OST“ = „Ostrava“). Kdo se zeptá kterýmkoli z nich, asistent hledá i podle ostatních a pod odpovědí (i nad seznamem výsledků hledání) to řekne řádkem „Hledala jsem i jako …“ s odkazem „Hledat bez slovníku“. Rozsah hledání ani hranici zdrojů slovník nerozšíří. Zkušební otázka ukáže výsledky se slovníkem a bez něj.",
+          "en": "Organisation glossary (Settings › Organization knowledge › Glossary): the administrator writes terms that mean the same thing in your organisation — abbreviations, branch names, colloquial forms (“OST” = “Ostrava”). Whoever asks with any of them, the assistant also searches with the others and says so under the answer (also above a list of search results) with the line “I also searched for: …” and a “Search without glossary” link. The glossary never widens the search scope or the source boundary. A test question shows results with and without the glossary."
+        },
+        {
+          "type": "new",
+          "cs": "Návrhy do slovníku: se zapnutým sběrem mezer ve znalostech Slovník nabídne výrazy, se kterými asistent nic nenašel, a dvojice z přeformulovaných otázek – jen jednotlivé výrazy, nikdy celé otázky, a jen od 3 různých lidí. Správce návrh přijme, upraví, doplní do řádku, nebo zamítne; do slovníku se nic nezapíše samo. Z mezery ve znalostech jde řádek založit tlačítkem „Doplnit do slovníku“. Návrhy potřebují aktuální verzi AI služby.",
+          "en": "Glossary suggestions: while knowledge-gap collection is on, the Glossary offers terms the assistant found nothing with and pairs from rephrased questions — single terms only, never whole questions, and only from 3 different people. The administrator accepts, edits, adds it to a row, or dismisses it; nothing is added automatically. A row can also be started from a knowledge gap with “Add to glossary”. Suggestions need a current version of the AI service."
+        },
+        {
+          "type": "improved",
+          "cs": "Nastavení má novou položku Znalosti organizace: Autoritativní zdroje, Témata dotazů, Slovník a Důvěra a mezery jsou pohromadě, s krátkým úvodem, co která část asistentovi říká – co u vás platí, kde hledat, jakými slovy a co chybí. Témata dotazů mohou nově mířit i na knihovny a weby mimo web s AI Asistentem; místo, kde asistent nehledá, editor přeškrtne a řekne proč. Dřívější odkazy fungují dál.",
+          "en": "Settings has a new item, Organization knowledge: Authoritative sources, Query topics, Glossary and Trust & gaps are together, with a short intro on what each part tells the assistant — what is valid, where to look, which words and what is missing. Query topics can now also point to libraries and sites outside the AI Assistant’s site; a place the assistant does not search is struck through in the editor with the reason. Earlier links keep working."
+        },
+        {
+          "type": "new",
+          "cs": "Doplněk Office v Outlooku hledá podklady ve vaší poště a najde společný termín schůzky. Nastavení › Pošta a kalendář má přepínač „Hledat v poště z doplňku v Outlooku“ (výchozí zapnuto). Skript přípravy doplňku (Nastavení › Doplněk Office) doplní oprávnění ke čtení pošty uživatele a ke zjištění volna v kalendářích – jen volno a obsazenost, ne obsah schůzek. Máte-li doplněk nasazený dřív, spusťte skript z prvního kroku znovu. Nový manifest doplňku nahradíte v Centru pro správu Microsoft 365 jako aktualizaci.",
+          "en": "The Office add-in in Outlook searches your mailbox for material and finds a common meeting time. Settings › Mail & calendar has a “Search mail from the Outlook add-in” switch (on by default). The add-in setup script (Settings › Office add-in) adds the permissions to read the user’s mail and to see free/busy times in calendars — free/busy only, not meeting content. If you deployed the add-in earlier, run the script from the first step again. A new add-in manifest replaces the old one in the Microsoft 365 admin center as an update."
+        },
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení › Obecné zvolíte, jestli pozdrav na úvodní obrazovce a v plovoucím widgetu oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Jméno je vždy v 5. pádě a přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings › General you choose whether the greeting on the start screen and in the floating widget uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Audit vyhledávání ve zdrojích (Přehled využití › Zdroje a audit) se čte lidskou řečí: každý řádek říká, kde a co se hledalo („V SharePointu: směrnice, cestovní náhrady“), a které dokumenty AI ukázala. Filtry podle období, osoby a dokumentu nebo slova – hledání prochází i názvy a adresy ukázaných dokumentů, takže snadno zjistíte, kdo viděl konkrétní dokument. Klik na řádek otevře detail s odkazy na dokumenty a jejich štítky citlivosti; výpis se stránkuje.",
+          "en": "The sources search audit (Usage overview › Sources and audit) now reads in plain words: each row says where and what was searched (“In SharePoint: travel policy, expenses”) and which documents the AI showed. Filter by period, person and document or word — the search also covers the titles and addresses of the documents shown, so you can easily find out who saw a particular document. Clicking a row opens a detail with links to the documents and their sensitivity labels; the list is paginated."
+        },
+        {
+          "type": "improved",
+          "cs": "Dlouhé seznamy se stránkují po 15 řádcích místo dlouhého výpisu: uživatelé v Přehledu využití (s hledáním), nejpoužívanější šablony, weby s nálezy v Kontrole prostředí, členové rolí a výjimky denního limitu.",
+          "en": "Long lists are paginated by 15 rows instead of one long listing: users in the Usage overview (with search), most used templates, sites with findings in the Environment check, role members and daily limit exceptions."
+        },
+        {
+          "type": "fixed",
+          "cs": "Hledání v SharePointu: na „Prohledej SharePoint podle …“ nebo „najdi jich víc“ asistent vždy hledá znovu a už netvrdí, že zdroj SharePoint není zapnutý. Když článek sedí na téma a liší se jen označením místa (zkratka závodu místo města), nabídne ho jako pravděpodobný výsledek místo odpovědi „nic jsem nenašla“. Při hranici zdrojů dodá, že dokument může ležet mimo povolená místa.",
+          "en": "SharePoint search: on “Search SharePoint for …” or “find more of them” the assistant always searches again and no longer claims the SharePoint source is off. When an article matches the topic and differs only in how a place is named (a plant abbreviation instead of the town), it offers it as the likely result instead of answering “nothing found”. With a source boundary it adds that the document may sit outside the allowed locations."
+        },
+        {
+          "type": "fixed",
+          "cs": "Přehled využití a měsíční rozpočet se načtou i ve velké firmě, kde měsíc nese víc než 5 000 záznamů o využití (jeden na člověka a den) – dřív mohl SharePoint takový měsíc odmítnout načíst.",
+          "en": "Usage overview and the monthly budget now load in large organizations where a month holds more than 5,000 usage records (one per person and day) — SharePoint could previously refuse to load such a month."
+        },
         {
           "type": "new",
           "cs": "Nová sekce Nastavení › Doplněk Office (jen pro správce): AI Asistenta do Wordu, Excelu, PowerPointu a Outlooku nasadíte sami. Přehled ukáže, co aplikace zjistila sama (verze funkce AI, ID registrace, tenant, web), stav tří kroků a jeden další krok. Každý krok má vlastní obrazovku – příkaz pro Azure Cloud Shell (nejdřív zkouška, pak naostro; skript se před spuštěním ověří podle otisku a pod účtem s rolí pro souhlas za organizaci udělí i souhlas správce), souhlas správce a manifesty pro Centrum pro správu Microsoft 365. Outlook je samostatný doplněk – lidem se objeví až po nahrání druhého manifestu. Hotový krok si označíte (se jménem a datem, jde vrátit). Podle Microsoftu se doplněk lidem objeví za 24–72 hodin.",
