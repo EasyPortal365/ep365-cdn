@@ -5,8 +5,88 @@
   "entries": [
     {
       "version": "1.0",
-      "date": "2026-11-23",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Outlook: na otázku po jiných zprávách nebo lidech („co mi psala Jana o smlouvě“) asistent prohledá vaši schránku a až pět nejlepších zpráv použije jako podklady. Pod odpovědí je uvidíte jako „E-mail 1, 2…“ a kliknutím je otevřete. Jen čtení, nic se neukládá; správce může hledání vypnout v Nastavení AI Asistenta.",
+          "en": "Outlook: when you ask about other messages or people (“what did Jana write about the contract”), the assistant searches your mailbox and uses up to five best messages as sources. They appear below the answer as “Email 1, 2…” and open with a click. Read-only, nothing is stored; an administrator can turn the search off in AI Assistant settings."
+        },
+        {
+          "type": "new",
+          "cs": "Outlook: asistent napíše i novou zprávu („napiš e-mail Julii s přáním k Vánocům“) – adresu dohledá ve vaší poště a otevře koncept s adresátem, předmětem a naformátovaným textem. Při psaní zprávy doplní na pokyn adresáty do polí Komu, Kopie nebo Skrytá kopie; změnu vrátíte tlačítkem Vrátit změny. Odesíláte vždy vy.",
+          "en": "Outlook: the assistant also writes new messages (“write Julia an email with Christmas wishes”) — it finds the address in your mail and opens a draft with the recipient, subject and formatted text. While you compose, it adds recipients to To, Cc or Bcc on request; Undo changes reverts it. You always send the message yourself."
+        },
+        {
+          "type": "improved",
+          "cs": "Outlook: koncepty odpovědí a nových zpráv jsou osobnější a konkrétnější – vycházejí z otevřené zprávy a z korespondence s adresátem, volí vykání nebo tykání podle vztahu, mají odstavce, odrážky a tučně zvýrazněné klíčové údaje a vždy končí pozdravem. Pozvánka vždy obsahuje termín a místo nebo odkaz na Teams. Chybějící údaj asistent označí [doplnit] místo toho, aby si ho vymyslel.",
+          "en": "Outlook: reply and new-message drafts are more personal and specific — they build on the open message and your correspondence with the recipient, choose a formal or informal tone based on the relationship, use paragraphs, bullets and bold key details, and always end with a sign-off. Invitations always include the time and place or a Teams link. Missing details are marked [fill in] instead of being made up."
+        },
+        {
+          "type": "new",
+          "cs": "Outlook: termín schůzky – napište „najdi termín schůzky s Julií příští týden“ nebo zvolte dlaždici Najít termín schůzky. Asistent najde společné volno ve vašem kalendáři a v kalendářích účastníků, nabídne až pět termínů s tím, kdo kdy může, a vybraný termín otevře ve formuláři schůzky, který odešlete sami. Vidí jen volno a obsazenost, ne obsah schůzek, a do kalendáře sám nic nezapisuje.",
+          "en": "Outlook: meeting times — type “find a meeting slot with Julia next week” or choose the Find a meeting time tile. The assistant finds shared free time in your calendar and the attendees' calendars, offers up to five slots showing who is available, and opens the chosen slot in a meeting form that you send yourself. It sees only free/busy, not meeting details, and never writes to the calendar on its own."
+        },
+        {
+          "type": "new",
+          "cs": "Outlook: asistent čte i obrázky v těle zprávy – jídelní lístek, leták, snímek obrazovky nebo tabulku cen vloženou jako obrázek – a to i při psaní odpovědi. Logo a grafiku v podpisu ani obrázky ze starší historie vlákna nebere; pod odpovědí napíše, kolik obrázků viděl.",
+          "en": "Outlook: the assistant also reads images in the message body — a menu, a flyer, a screenshot or a price table pasted as an image — including when you write a reply. It skips signature logos and images from older parts of the thread, and says below the answer how many images it saw."
+        },
+        {
+          "type": "new",
+          "cs": "Outlook: Rychlé odpovědi (souhlas, odmítnutí, dotaz) a Shrnout přílohy – asistent přečte přiložené PDF, Word, Excel a PowerPoint, i když se jen zeptáte „co je v příloze?“.",
+          "en": "Outlook: Quick replies (accept, decline, question) and Summarise attachments — the assistant reads attached PDF, Word, Excel and PowerPoint files, even when you just ask “what's in the attachment?”."
+        },
+        {
+          "type": "new",
+          "cs": "Word: nové dlaždice Termíny do kalendáře (lhůty a schůzky z textu jako události, které uložíte sami), Zápis z poznámek se seznamem úkolů, Kontrola terminologie proti připojenému glosáři a Anonymní kopie – nový dokument, ve kterém jsou jména, firmy, adresy a další údaje nahrazené značkami; původní dokument se nemění.",
+          "en": "Word: new tiles Deadlines to calendar (deadlines and meetings from the text as events you save yourself), Minutes from notes with a task list, Terminology check against an attached glossary and Anonymised copy — a new document with names, companies, addresses and other details replaced by placeholders; the original stays unchanged."
+        },
+        {
+          "type": "improved",
+          "cs": "Word: práce se změnami je přehlednější – karta změny pojmenuje odstavec začátkem jeho textu a tlačítkem „Ukázat v dokumentu“ ho označí. Navrhnout strukturu připraví nadpisy rovnou k vložení se stylem ze šablony dokumentu. Potvrzené změny se zapisují postupně shora dolů. Sledované změny jsou ve výchozím nastavení vypnuté (změny vrátíte přes Ctrl+Z); zapnete je v nabídce režimu nahoře v panelu.",
+          "en": "Word: working with changes is clearer — a change card names the paragraph by its opening words and Show in document highlights it. Suggest structure prepares headings ready to insert, using the heading style from the document template. Confirmed changes are written top to bottom. Track changes is off by default (undo with Ctrl+Z); turn it on in the mode menu at the top of the panel."
+        },
+        {
+          "type": "new",
+          "cs": "PowerPoint: Poznámky a časomíra (co říct u každého snímku a jak dlouho to trvá; s cílovou délkou i návrh, co zkrátit), Jednotný vzhled (sjednocení písem a velikostí napříč snímky) a Otázky publika s odpověďmi.",
+          "en": "PowerPoint: Speaker notes and timing (what to say on each slide and how long it takes; with a target length, a suggestion of what to cut), Consistent look (unified fonts and sizes across slides) and Audience questions with answers."
+        },
+        {
+          "type": "new",
+          "cs": "Excel: Vysvětlit vzorec ve vybrané buňce, Porovnat listy (co přibylo, ubylo a změnilo se) a Scénář co kdyby na novém listu.",
+          "en": "Excel: Explain the formula in the selected cell, Compare sheets (what was added, removed and changed) and a What-if scenario on a new sheet."
+        },
+        {
+          "type": "new",
+          "cs": "Nad dlaždicemi panel ukáže, co v dokumentu našel – komentáře, sledované změny, termíny, citlivé údaje, obrázky bez popisu, odhad délky prezentace, víc listů sešitu nebo přílohy zprávy – a další krok spustíte jedním klikem. U uloženého souboru si pamatuje poslední konverzaci (v tomto prohlížeči, 30 dní) a nabídne v ní pokračovat. Častý pokyn si uložíte jako vlastní dlaždici.",
+          "en": "Above the tiles the panel shows what it found in the document — comments, tracked changes, dates, sensitive data, images without alt text, an estimated presentation length, multiple sheets or message attachments — and starts the next step in one click. For a saved file it remembers the last conversation (in this browser, 30 days) and offers to continue it. Save a frequent instruction as your own tile."
+        },
+        {
+          "type": "new",
+          "cs": "Rozcestník „Co všechno umím“: přehled všeho, co asistent v dané aplikaci zvládne, ve skupinách s hledáním a nahoře s tím, co našel v otevřeném dokumentu. Otevřete ho kartou pod dlaždicemi, ikonou mřížky v hlavičce, nebo lomítkem „/“ v poli dotazu. Při prvním spuštění panel provede třemi kroky; znovu je otevře odkaz „Jak panel funguje“.",
+          "en": "“What I can do” guide: an overview of everything the assistant handles in the current app, grouped and searchable, with what it found in the open document at the top. Open it from the card below the tiles, the grid icon in the header, or by typing “/” in the question box. On first launch the panel walks you through three steps; How the panel works reopens them."
+        },
+        {
+          "type": "improved",
+          "cs": "Odpovědi jsou přehlednější: výčty mají odrážky s tučným tématem, postupy číslované kroky a tučné písmo se ukáže tučně bez značek „**“. Citace, čísla snímků, adresy buněk a odkazy na zdroje i zprávy z pošty jsou klikací – klik ukáže místo v dokumentu. Když asistent navrhne jediný krok, potvrdíte ho jedním tlačítkem, které říká, co se stane. Kopírovat dává prostý text.",
+          "en": "Answers are easier to read: lists have bullets with a bold topic, procedures have numbered steps and bold text shows as bold without “**” marks. Citations, slide numbers, cell addresses and links to sources and emails are clickable — a click shows the place in the document. When the assistant suggests a single step, you confirm it with one button that says what will happen. Copy gives plain text."
+        },
+        {
+          "type": "improved",
+          "cs": "Klidnější otevření panelu: místo postupného překreslování se ukáže úvodní obrazovka s logem a panel se objeví až hotový. Hlavička ukazuje název otevřeného souboru a upozornění na neuložený dokument je schované pod ikonou (i).",
+          "en": "A calmer panel start: instead of redrawing step by step, a splash screen with the logo appears and the panel shows up ready. The header shows the open file name and the unsaved-document notice is tucked under the (i) icon."
+        },
+        {
+          "type": "fixed",
+          "cs": "Panel se spolehlivě načte i v klasickém Outlooku pro Windows a po vymazání mezipaměti doplňků – dřív mohl zůstat na „Načítám…“. Když Office nedokáže uživatele přihlásit sám, panel nabídne tlačítko „Přihlásit se“; chybějící přístup k webu AI Asistenta hlásí zvlášť a srozumitelně.",
+          "en": "The panel now loads reliably in classic Outlook for Windows and after the add-in cache is cleared — it could previously stay on “Loading…”. When Office cannot sign the user in by itself, the panel offers a Sign in button; missing access to the AI Assistant site is reported separately and clearly."
+        },
+        {
+          "type": "fixed",
+          "cs": "Panel ve Wordu, Excelu a PowerPointu spolehlivě reaguje na označený text i po předchozí práci v panelu. Režim „Psát rovnou“ rozpozná i pokyny „dopiš“, „napiš“ nebo „proveď to“ a zapíše i prázdné řádky a víc odstavců na jedno místo ve správném pořadí.",
+          "en": "In Word, Excel and PowerPoint the panel reliably reacts to selected text, even after earlier work in the panel. Write directly mode also understands instructions like “add”, “write” or “do it” and inserts blank lines and several paragraphs at one spot in the right order."
+        },
         {
           "type": "new",
           "cs": "AI Asistent přímo ve Wordu, Excelu, PowerPointu a Outlooku. V panelu vedle dokumentu shrne a zkontroluje obsah, odpoví na otázky k němu a navrhne změny. Jak pracuje, volíte nahoře v panelu: „Ke schválení“ (každou změnu nejdřív uvidíte jako kartu „bylo / bude“), „Psát rovnou“ nebo „Jen odpovídat“. Zapsaný návrh vrátíte celý tlačítkem Vrátit změny; ve Wordu jdou změny i jako sledované změny.",
