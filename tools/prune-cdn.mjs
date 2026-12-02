@@ -217,6 +217,9 @@ if (pol.silentAfterReleaseDays !== undefined && !(typeof pol.silentAfterReleaseD
 const graceArg = pol.silentAfterReleaseDays !== undefined ? ['--silent-after-release-days', String(pol.silentAfterReleaseDays)] : [];
 krok('4/5 prorez verznich slozek runtime kanalu', 'prune-versions.mjs',
   ['--keep', String(KEEP_VERSIONS)].concat(notAppsArg, perAppArg, keepRelArg, graceArg, APPLY ? ['--apply'] : []));
+// Panel doplnku Office ma buildy v ai-office/app/<verze>/ - prune-versions je nevidi (2. 12. 2026: 48 buildu, 96 MB).
+krok('4b/5 prorez buildu panelu doplnku Office (ai-office/app)', 'prune-ai-office.mjs',
+  ['--keep', String(KEEP_VERSIONS)].concat(APPLY ? ['--apply'] : []));
 
 // ------------------------------------------------------------ 5. verdikt -----
 console.log('--- 5/5 velikost po prorezu ---');
