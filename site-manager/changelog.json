@@ -5,8 +5,58 @@
   "entries": [
     {
       "version": "1.7",
-      "date": "2026-11-18",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Přehledu oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings → General you choose whether the Overview greeting uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje místo řádku textu přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem – je hned vidět, že se pracuje.",
+          "en": "When the app creates or completes its lists (on a new site or after an update), it now shows a clear “Preparing the app” card with the app icon and a progress indicator instead of a line of text — so you can see right away that work is in progress."
+        },
+        {
+          "type": "fixed",
+          "cs": "Řízené weby zvládnou i velké organizace: Přehled, katalog webů, žádosti a změnový log se načtou i tehdy, když evidence, žádosti nebo změnový log přerostou 5 000 záznamů. Karty ve Workplace (platnost webu, revize přístupů) zůstanou vidět i při velkém počtu revizí a šablona webu se nasadí i na web s knihovnou nad 5 000 souborů.",
+          "en": "Site Manager now copes with large organisations: the Overview, site catalog, requests and change log load even when the registry, requests or change log exceed 5,000 records. Workplace cards (site validity, access reviews) stay visible with many reviews, and a site template can be applied to a site whose library holds more than 5,000 files."
+        },
+        {
+          "type": "fixed",
+          "cs": "Žádosti se řídí účtem, který je skutečně podal. Moje žádosti, Moje weby a přístup žadatele k vlastní žádosti se řídí tímto účtem – adresa vyplněná v žádosti už nikomu nezpřístupní cizí žádost ani web. Seznamy Žádosti a Schvalování ukazují jako žadatele tentýž účet, i ve vyhledávání, řazení a exportu do CSV, a detail změnové žádosti nově ukazuje i to, kdo do ní zapsal naposledy.",
+          "en": "Requests follow the account that actually filed them. My requests, My sites and a requester’s access to their own request follow that account — the address filled in on the request no longer gives anyone access to someone else’s request or site. The Requests and Approvals lists show the same account as the requester, also in search, sorting and the CSV export, and the change request detail now also shows who wrote to it last."
+        },
+        {
+          "type": "fixed",
+          "cs": "Schválení a automatická údržba ověřují roli. Nové založení webu po chybě („Zkusit znovu“) uzná dřívější schválení jen od správce nebo schvalovatele Řízených webů (u typu webu s vlastními schvalovateli jen od nich), jinak se o žádosti rozhodne znovu. Automatická údržba správce (připomínky vlastníkům, úkoly revize přístupů, přístup žadatelů k žádostem) se spustí až po ověření role při načtení, ne podle role zapamatované z dřívějška.",
+          "en": "Approvals and automatic upkeep verify the role. Retrying site creation after an error (“Try again”) accepts an earlier approval only from a Site Manager admin or approver (for a site type with its own approvers, only from them); otherwise the request is decided again. The admin’s automatic upkeep (owner reminders, access review tasks, requesters’ access to their requests) starts only after the role is verified on load, not from a role remembered from earlier."
+        },
+        {
+          "type": "fixed",
+          "cs": "Kolegu bez poštovní schránky (například účet jen pro Teams nebo sdílený přístup) jde v žádosti o nový web vybrat jako vlastníka, spoluvlastníka i člena a při zakládání se opravdu přidá. Dřív se uložil bez adresy, vlastníka nešlo potvrdit a členy zakládání vynechalo s poznámkou „doplňte ručně“.",
+          "en": "A colleague without a mailbox (for example a Teams-only or shared-access account) can now be chosen as the owner, a co-owner or a member in a new site request, and is really added when the site is created. Previously they were saved without an address, the owner could not be confirmed and site creation skipped the members with a note to add them manually."
+        },
+        {
+          "type": "fixed",
+          "cs": "Popis (perex) stránky založené ze šablony webu teď vidí i čtenáři – stránka se po jeho uložení znovu publikuje. Dřív zůstal jen v konceptu, který vidí jen editoři.",
+          "en": "The description of a page created from a site template is now visible to readers too — the page is published again after the description is saved. Before, it stayed only in the draft that only editors see."
+        },
+        {
+          "type": "fixed",
+          "cs": "Webpart „Žádost o nový web“ u kolegy, který nemá přístup na kořenový web nebo hub intranetu, už netvrdí, že žádost tu není nastavená. Řekne, že se Řízené weby nepodařilo ověřit, a redaktorovi stránky poradí zadat jejich adresu ve webpartu.",
+          "en": "The “New site request” web part no longer claims that requests are not set up here for a colleague without access to the intranet root site or hub. It says that Site Manager could not be verified and advises the page editor to enter its address in the web part."
+        },
+        {
+          "type": "fixed",
+          "cs": "Podtitulek v navigaci uložený v Nastavení → Obecné platí trvale pro celou organizaci. Dřív zmizel po obnovení stránky, i když aplikace hlásila „Uloženo“.",
+          "en": "The navigation subtitle saved in Settings → General now stays for the whole organization. Before, it disappeared after a page refresh even though the app said “Saved”."
+        },
+        {
+          "type": "fixed",
+          "cs": "Firemní údaje, motiv a odkazy na podporu se berou vždy z hubu, ke kterému web patří.",
+          "en": "Company details, the theme and support links always come from the hub the site belongs to."
+        },
         {
           "type": "new",
           "cs": "Nová část Nastavení → Nasazení EP365: přehled aplikací EP365 na všech webech, ke kterým máte přístup – u každé aplikace verze datových struktur na webu a verze, kterou potřebuje kód, který web skutečně načítá. Čekající weby dorovnáte jedním tlačítkem Aktualizovat vše: přidávají se jen seznamy a sloupce, nic se nemaže, a zastavit jde po aktuálním webu.",
