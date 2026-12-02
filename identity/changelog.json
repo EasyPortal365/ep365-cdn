@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "2.6",
-      "date": "2026-11-18",
+      "date": "2026-12-02",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Přehledu oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Jméno je vždy v 5. pádě a přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings → General you choose whether the Overview greeting uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Aplikace si pamatuje zvětšení na celou obrazovku: když ji zvětšíte, při dalším otevření stránky naběhne rovnou zvětšená, dokud zvětšení nevypnete.",
+          "en": "The app remembers full screen: once you enlarge it, it opens enlarged next time until you switch full screen off."
+        },
+        {
+          "type": "improved",
+          "cs": "Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje místo řádku textu přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem – je hned vidět, že se pracuje.",
+          "en": "When the app creates or completes its lists (on a new site or after an update), it now shows a clear “Preparing the app” card with the app icon and a progress indicator instead of a line of text — so you can see right away that work is in progress."
+        },
+        {
+          "type": "fixed",
+          "cs": "Podtitulek v navigaci uložený v Nastavení → Obecné platí trvale pro celou organizaci. Dřív zmizel po obnovení stránky, i když aplikace hlásila „Uloženo“. Když se uložení nepovede, aplikace to teď řekne.",
+          "en": "The navigation subtitle saved in Settings → General now stays for the whole organization. Before, it disappeared after a page refresh even though the app said “Saved”. If saving fails, the app now tells you."
+        },
+        {
+          "type": "fixed",
+          "cs": "Firemní údaje, motiv a odkazy na podporu se berou vždy z hubu, ke kterému web patří.",
+          "en": "Company details, the theme and support links always come from the hub the site belongs to."
+        },
         {
           "type": "new",
           "cs": "Nová část Nastavení → Nasazení EP365: přehled aplikací EP365 na všech webech, ke kterým máte přístup – u každé aplikace verze datových struktur na webu a verze, kterou potřebuje kód, který web skutečně načítá. Čekající weby dorovnáte jedním tlačítkem Aktualizovat vše: přidávají se jen seznamy a sloupce, nic se nemaže, a zastavit jde po aktuálním webu.",
