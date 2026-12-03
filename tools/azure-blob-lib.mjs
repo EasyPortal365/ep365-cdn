@@ -93,6 +93,14 @@ export function isPublished(p) {
   return true;
 }
 
+// Obsah spravovany MIMO git (rozhodnuti Kamiho 3. 12. 2026): hlas pruvodcu `tour-voice/` (~300 MB MP3)
+// se do $web nahrava primo nastrojem `tools/sync-external.mjs` (volá ho `tour-voice.js` z @ep365/provisioning),
+// aby trackovana CDN nerostla nad prah 800 MB. Adresy na CDN zustavaji stejne. Nasazeni z gitu
+// (`deploy-blob.mjs`) tyto cesty nenahrava, NEMAZE ani neoveruje – jinak by full/verify smazal hlas,
+// ktery v gitu neni.
+export const EXTERNAL_PREFIXES = ['tour-voice/'];
+export function isExternal(p) { return EXTERNAL_PREFIXES.some((x) => p.startsWith(x)); }
+
 // Poradi nahravani: nejdriv soubory s obsahem (bundly, chunky, zvuk, fonty), pak "ukazatele"
 // (json, stabilni zavadece, index.html), ktere na ne odkazuji – aby klient nikdy nedostal
 // ukazatel na soubor, ktery jeste neni nahrany. Mazani az nakonec.
@@ -176,6 +184,11 @@ export async function deleteBlob(token, container, name) {
   await call(token, blobUrl(container, name), { method: 'DELETE' }, [202, 404]);
 }
 
+export async function getBlobBytes(token, container, name) {
+  const res = await call(token, blobUrl(container, name), {}, [200]);
+  return Buffer.from(await res.arrayBuffer());
+}
+
 export async function getBlobText(token, container, name) {
   const res = await call(token, blobUrl(container, name), {}, [200, 404]);
   if (res.status === 404) return null;
@@ -187,11 +200,11 @@ export async function ensureContainer(token, name) {
 }
 
 const xmlUnescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-export async function listBlobs(token, container) {
+export async function listBlobs(token, container, prefix = '') {
   const out = new Map();
   let marker = '';
   do {
-    const url = `https://${ACCOUNT}.blob.core.windows.net/${container === WEB ? '$web' : container}?restype=container&comp=list&maxresults=5000${marker ? `&marker=${encodeURIComponent(marker)}` : ''}`;
+    const url = `https://${ACCOUNT}.blob.core.windows.net/${container === WEB ? '$web' : container}?restype=container&comp=list&maxresults=5000${prefix ? `&prefix=${encodeURIComponent(prefix)}` : ''}${marker ? `&marker=${encodeURIComponent(marker)}` : ''}`;
     const xml = await (await call(token, url)).text();
     for (const m of xml.matchAll(/<Blob>([\s\S]*?)<\/Blob>/g)) {
       const b = m[1];

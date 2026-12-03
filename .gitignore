@@ -273,15 +273,13 @@
 !*/vendor/**/LICENSE*
 !*/vendor/**/SOURCE.txt
 
-# Hlas pruvodce aplikaci (cdn.easyportal365.cz/tour-voice/<app>/<jazyk>/, DS 10.51 rezim Prehrat):
-# MP3 pod otiskem mluveneho textu + manifest.json s delkami. Generuje `npm run tour:voice` v app repu
-# (Azure Speech, klic mimo repa). Bezpecne a ZAMERNE verejne: mluvene texty pruvodce, ktere jsou
-# tak jako tak v bundlu appky; zadna data zakazniku.
-!tour-voice/*/*/*.mp3
-!tour-voice/*/*/manifest.json
-# Sdilene zvuky pruvodce (hudba E a efekty klik/prechod, @ep365/ui tourSound.ts od 0.25.0) –
-# generovane kodem, zadne cizi nahravky ani data zakazniku.
-!tour-voice/_zvuky/*.mp3
+# Hlas pruvodce aplikaci (cdn.easyportal365.cz/tour-voice/<app>/<jazyk>/, DS 10.51 rezim Prehrat)
+# a sdilene zvuky (tour-voice/_zvuky/) uz NEJSOU v gitu (rozhodnuti Kamiho 3. 12. 2026 – trackovana
+# CDN pod 800 MB). Lokalni slozka tour-voice/ zustava (zapisuje ji `npm run tour:voice`), do $web ji
+# nahrava primo `tools/sync-external.mjs` na STEJNE adresy; nasazeni z gitu ji nenahrava ani nemaze
+# (`isExternal` v tools/azure-blob-lib.mjs). Novy stroj: node tools/sync-external.mjs tour-voice --pull.
+/tour-voice/
+!tools/sync-external.mjs
 
 # Poslech clanku blogu easyportal365.cz (cdn.easyportal365.cz/blog-audio/<jazyk>/<slug>.mp3 + <slug>.json
 # s casy slov pro zvyraznovani cteneho textu; hudba v pozadi hudba-rhodes.mp3). Generuje nastroj blog-audio

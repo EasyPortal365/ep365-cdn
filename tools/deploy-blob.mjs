@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  WEB, STATE_CONTAINER, STATE_BLOB, cacheControlFor, contentType, isPublished, phaseOf, gitBlobSha1, md5b64,
+  WEB, STATE_CONTAINER, STATE_BLOB, cacheControlFor, contentType, isPublished, isExternal, phaseOf, gitBlobSha1, md5b64,
   getToken, putBlob, deleteBlob, getBlobText, ensureContainer, listBlobs, pool,
 } from './azure-blob-lib.mjs';
 
@@ -36,7 +36,8 @@ function tree(sha) {
     const [m, type, oid] = meta.split(' ');
     if (type !== 'blob') continue;
     if (m !== '100644' && m !== '100755') throw new Error(`Necekany typ souboru ${m} ${p} – symlinky se na CDN nenahravaji`);
-    if (isPublished(p)) map.set(p, oid);
+    // Obsah mimo git (`isExternal`, hlas pruvodcu) se z gitu nenasazuje, i kdyby v nekterem commitu byl.
+    if (isPublished(p) && !isExternal(p)) map.set(p, oid);
   }
   return map;
 }
@@ -84,7 +85,8 @@ async function main() {
     const out = git('diff', '--name-status', '--no-renames', '-z', state.sha, tip).split('\0').filter(Boolean);
     for (let i = 0; i < out.length; i += 2) {
       const st = out[i], p = out[i + 1];
-      if (!isPublished(p)) continue;
+      // `git rm --cached tour-voice` (prechod na sprava mimo git) NESMI smazat hlas z $web.
+      if (!isPublished(p) || isExternal(p)) continue;
       if (st === 'D') remove.push(p);
       else if (head.has(p)) upload.push(p);
     }
@@ -98,7 +100,7 @@ async function main() {
       const buf = readExact(p, oid);
       if (b.md5 !== md5b64(buf) || b.type !== contentType(p) || b.cache !== cacheControlFor(p)) upload.push(p);
     }
-    for (const name of blobs.keys()) if (!head.has(name)) remove.push(name);
+    for (const name of blobs.keys()) if (!head.has(name) && !isExternal(name)) remove.push(name);
   }
 
   console.log(`Nahrat ${upload.length}, smazat ${remove.length}`);
@@ -137,7 +139,7 @@ async function verify(token, sha) {
     if (b.md5 !== md5b64(buf) || b.size !== buf.length) diff.push(p);
     else if (b.type !== contentType(p) || b.cache !== cacheControlFor(p)) meta.push(`${p} (${b.type}; ${b.cache})`);
   }
-  for (const name of blobs.keys()) if (!head.has(name)) extra.push(name);
+  for (const name of blobs.keys()) if (!head.has(name) && !isExternal(name)) extra.push(name);
   console.log(`Souboru ve stromu ${head.size}, v $web ${blobs.size}; chybi ${missing.length}, jiny obsah ${diff.length}, jine hlavicky ${meta.length}, navic ${extra.length}`);
   for (const [label, arr] of [['CHYBI', missing], ['JINY OBSAH', diff], ['HLAVICKY', meta], ['NAVIC', extra]]) for (const p of arr.slice(0, 20)) console.log(`  ${label}: ${p}`);
   if (missing.length || diff.length || meta.length || extra.length) process.exit(1);
