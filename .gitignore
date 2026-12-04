@@ -9,7 +9,6 @@
 !*.js
 !versions.json
 !catalog.json
-!licenses/*.json
 !CNAME
 !README.md
 !RELEASE.md
@@ -279,6 +278,14 @@
 # nahrava primo `tools/sync-external.mjs` na STEJNE adresy; nasazeni z gitu ji nenahrava ani nemaze
 # (`isExternal` v tools/azure-blob-lib.mjs). Novy stroj: node tools/sync-external.mjs tour-voice --pull.
 /tour-voice/
+
+# Licencni soubory (cdn.easyportal365.cz/licenses/<64 hex>.json) uz od 4. 12. 2026 NEJSOU v gitu
+# (TECH-DEBT #522, rozhodnuti Kamiho): verejna historie by dal ukazovala pocet zakazniku a okamziky
+# zmen. Lokalni slozka licenses/ zustava (zapisuje ji generator), do $web ji nahrava
+# ep365-docs/scripts/licence/publish-licenses.mjs pres tools/sync-external.mjs; zaznam o zverejneni
+# je v neverejnem ep365-internal (license-admin/published-licenses.json).
+# Novy stroj: node tools/sync-external.mjs licenses --pull.
+/licenses/
 !tools/sync-external.mjs
 
 # Poslech clanku blogu easyportal365.cz (cdn.easyportal365.cz/blog-audio/<jazyk>/<slug>.mp3 + <slug>.json

@@ -39,7 +39,8 @@
  *        overi soubory na https://cdn.easyportal365.cz/licenses/ (ceka na propagaci Pages)
  *   Klic: --key, jinak env EP365_LICENSE_SIGNING_KEY, jinak ~/.ep365/signing/ep365-license-2026.pem.
  *
- * Po podpisu: git add jen licenses/*.json + commit + push (nikdy git add -A; repo je PUBLIC).
+ * Po podpisu: nahrat do $web pres tools/sync-external.mjs licenses --apply (od 4. 12. 2026 licence
+ * nejsou v gitu, #522) – dela to publish-licenses.mjs a license-resign-job.mjs v ep365-docs/scripts/licence.
  * Exit: 0 OK · 1 chyba (nic nezapsano) · 2 overeni nesedi
  * Vystupy jsou ASCII (konzole PS 5.1).
  */
@@ -261,4 +262,4 @@ for (const p of plan) {
   if (!DRY) fs.writeFileSync(path.join(LIC_DIR, p.n + '.json'), JSON.stringify(p.out, null, 2), 'utf8');
   console.log((DRY ? 'PLAN  ' : 'SIGN  ') + short(p.n) + '  ' + p.was + ' ' + myKid + '  exp ' + expIso.slice(0, 10));
 }
-console.log((DRY ? '[dry-run] ' : '') + 'podepsano ' + plan.length + ' z ' + names.length + (plan.length && !DRY ? ' – dal: git add licenses/*.json, commit, push, --verify-live' : ''));
+console.log((DRY ? '[dry-run] ' : '') + 'podepsano ' + plan.length + ' z ' + names.length + (plan.length && !DRY ? ' – dal: sync-external licenses --apply, --verify-live' : ''));

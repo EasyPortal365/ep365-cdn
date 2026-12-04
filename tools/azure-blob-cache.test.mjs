@@ -34,8 +34,8 @@ const published = ['documents/trust.json', 'fonts/LICENSE.md', 'doklady-prijate/
 for (const p of notPublished) if (isPublished(p)) { fails++; console.error('FAIL: ' + p + ' by se nahral na CDN'); }
 for (const p of published) if (!isPublished(p)) { fails++; console.error('FAIL: ' + p + ' by na CDN chybel'); }
 // Obsah mimo git (3. 12. 2026): hlas pruvodcu nasazeni z gitu nenahrava ani NEMAZE – a nic jineho to neni.
-const external = ['tour-voice/ep365-crm/cs/0a1b2c3d.mp3', 'tour-voice/ep365-crm/cs/manifest.json', 'tour-voice/_zvuky/klik.mp3'];
-const notExternal = ['ai-chat/tour-voice.js', 'crm/manifest.json', 'tour-voicex/a.mp3', 'blog-audio/cs/a.mp3', 'versions.json'];
+const external = ['tour-voice/ep365-crm/cs/0a1b2c3d.mp3', 'tour-voice/ep365-crm/cs/manifest.json', 'tour-voice/_zvuky/klik.mp3', 'licenses/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json'];
+const notExternal = ['ai-chat/tour-voice.js', 'crm/manifest.json', 'tour-voicex/a.mp3', 'blog-audio/cs/a.mp3', 'versions.json', 'licensesx/a.json', 'crm/licenses/a.json'];
 for (const p of external) if (!isExternal(p)) { fails++; console.error('FAIL: ' + p + ' by nasazeni z gitu smazalo'); }
 for (const p of notExternal) if (isExternal(p)) { fails++; console.error('FAIL: ' + p + ' by vypadl z nasazeni z gitu'); }
 if (fails) { console.error('azure-blob-cache: ' + fails + ' selhani'); process.exit(1); }

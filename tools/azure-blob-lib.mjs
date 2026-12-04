@@ -98,7 +98,10 @@ export function isPublished(p) {
 // aby trackovana CDN nerostla nad prah 800 MB. Adresy na CDN zustavaji stejne. Nasazeni z gitu
 // (`deploy-blob.mjs`) tyto cesty nenahrava, NEMAZE ani neoveruje – jinak by full/verify smazal hlas,
 // ktery v gitu neni.
-export const EXTERNAL_PREFIXES = ['tour-voice/'];
+// Od 4. 12. 2026 (TECH-DEBT #522, rozhodnuti Kamiho) i licencni soubory `licenses/`: verejne repo by jinak
+// dal ukazovalo pocet zakazniku a okamziky zmen. Nahrava je `publish-licenses.mjs` a mesicni prepodpis
+// (ep365-docs/scripts/licence) pres sync-external; zaznam o zverejneni vede neverejne ep365-internal.
+export const EXTERNAL_PREFIXES = ['tour-voice/', 'licenses/'];
 export function isExternal(p) { return EXTERNAL_PREFIXES.some((x) => p.startsWith(x)); }
 
 // Poradi nahravani: nejdriv soubory s obsahem (bundly, chunky, zvuk, fonty), pak "ukazatele"

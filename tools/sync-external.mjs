@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Synchronizace obsahu spravovaneho MIMO git (`isExternal` v azure-blob-lib.mjs, dnes hlas pruvodcu
-// `tour-voice/`) mezi lokalni slozkou tohoto repa a $web (cdn.easyportal365.cz). Adresy na CDN jsou
+// `tour-voice/`, od 4. 12. 2026 i licence `licenses/`) mezi lokalni slozkou tohoto repa a $web (cdn.easyportal365.cz). Adresy na CDN jsou
 // stejne jako v dobe, kdy hlas sel z gitu. Rozhodnuti Kamiho 3. 12. 2026: trackovana CDN pod 800 MB.
 //
 //   node tools/sync-external.mjs <cesta> [--apply | --verify | --pull] [--allow-empty]
