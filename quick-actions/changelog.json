@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.3",
-      "date": "2026-11-16",
+      "date": "2026-12-04",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Bez Workplace teď správce katalogu aplikací zvolí verzi Quick Actions pro celý tenant na kartě Správa verzí – stejně jako tenanty s Workplace. Volba vyžaduje nový balíček Quick Actions v katalogu aplikací (prosinec 2026); se starším balíčkem běží dál nejnovější vydaná verze.",
+          "en": "Without Workplace, the app catalog administrator can now choose the Quick Actions version for the whole tenant on the Version management card — just like tenants with Workplace. The choice needs the new Quick Actions package in the app catalog (December 2026); with an older package the latest release keeps running."
+        },
+        {
+          "type": "fixed",
+          "cs": "Sledovat změny funguje i bez Workplace: odběry se ukládají na web katalogu aplikací, kam má přístup každý zaměstnanec – dřív se akce bez Workplace většině uživatelů vůbec nenabídla. Úložiště připraví správce katalogu aplikací jedním tlačítkem na stránce správy. Dosavadní odběry zůstávají a při první změně se přenesou samy.",
+          "en": "Follow changes now works without Workplace: follows are stored on the app catalog site, which every employee can read — before, most users without Workplace were not offered the action at all. The app catalog administrator sets the storage up with one button on the administration page. Existing follows stay and move over on their own with the first change."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nastavení Quick Actions pro celý tenant (nabídka akcí a verze aplikace) teď mění jen vlastník domovského webu. Členové webu ho jen čtou – při prvním uložení si aplikace seznam nastavení sama zabezpečí.",
+          "en": "Tenant-wide Quick Actions settings (the action menu and the app version) can now be changed only by the owner of the home site. Site members can only read them — the app secures the settings list itself on the next save."
+        },
+        {
+          "type": "fixed",
+          "cs": "Výběr webů: adresa zkopírovaná z adresního řádku knihovny s vlastním názvem (třeba „Sdílené dokumenty“ nebo „Smlouvy“) se teď správně zkrátí na adresu webu. Dřív v adrese zůstal i název knihovny a výběr webů se na takový web neuplatnil – akce chyběly tam, kde měly být, nebo se ukazovaly tam, kde být neměly.",
+          "en": "Site selection: an address copied from the address bar of a library with its own name (such as “Smlouvy”) is now correctly shortened to the site address. Previously the library name stayed in the address and the site selection did not apply to that site — actions were missing where they belonged, or shown where they should not be."
+        },
+        {
+          "type": "fixed",
+          "cs": "Jazyk, firemní slovník citlivých výrazů a cesta do Řízených dokumentů se berou vždy z hubu, ke kterému web patří.",
+          "en": "The language, the company list of sensitive terms and the route to Controlled Documents always come from the hub the site belongs to."
+        },
         {
           "type": "improved",
           "cs": "Popis aplikace v katalogu aplikací je i anglicky – kdo má Microsoft 365 v angličtině, už tam neuvidí české texty. Projeví se po instalaci aktualizovaného balíčku aplikace; uložené nastavení webových částí zůstává beze změny.",
