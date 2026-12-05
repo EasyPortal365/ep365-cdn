@@ -8,7 +8,7 @@
 // Content-Type podle mapy v azure-blob-lib.mjs, Cache-Control max-age=600.
 // Navic: neexistujici soubor = 404 (s ACAO), Range = 206, query string je soucasti cache klice,
 // index slozky (diag/), gzip u .js. Bezpecnostni hlavicky (nosniff, HSTS, frame-ancestors u HTML,
-// http -> 308) jen hlasi; s --strict-security jsou soucasti vysledku (po nasazeni ep365-docs/scripts/cdn-dns/setup-security-headers.ps1).
+// http -> https) jen hlasi; s --strict-security jsou soucasti vysledku (po nasazeni ep365-docs/scripts/cdn-dns/setup-security-headers.ps1).
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -109,8 +109,12 @@ async function security() {
   if (http !== BASE) {
     try {
       const r = await fetch(`${http}/versions.json`, { redirect: 'manual' });
-      out.push(['http -> https trvale (308)', r.status === 308 && /^https:/.test(r.headers.get('location') || ''), `${r.status} ${r.headers.get('location') || ''}`]);
-    } catch (e) { out.push(['http -> https trvale (308)', false, `sit ${e.message}`]); }
+      // Presmerovani resi route (httpsRedirect) PRED pravidly – vraci 307 a pravidlo HttpToHttps (308) se k slovu
+      // nedostane (zmereno 5. 12. 2026 po nasazeni). Bezpecnostne staci, ze http nikdy nevrati obsah; HSTS pak
+      // prohlizec drzi na https sam.
+      const ok = [301, 307, 308].includes(r.status) && /^https:/.test(r.headers.get('location') || '');
+      out.push(['http -> https (presmerovani, bez obsahu)', ok, `${r.status} ${r.headers.get('location') || ''}`]);
+    } catch (e) { out.push(['http -> https (presmerovani, bez obsahu)', false, `sit ${e.message}`]); }
   }
   return out;
 }
