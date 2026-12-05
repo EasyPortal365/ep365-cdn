@@ -7,7 +7,8 @@
 // Kontroluje u kazdeho souboru: HTTP 200, SHA-256 obsahu = git blob, Access-Control-Allow-Origin: *,
 // Content-Type podle mapy v azure-blob-lib.mjs, Cache-Control max-age=600.
 // Navic: neexistujici soubor = 404 (s ACAO), Range = 206, query string je soucasti cache klice,
-// index slozky (diag/), gzip u .js.
+// index slozky (diag/), gzip u .js. Bezpecnostni hlavicky (nosniff, HSTS, frame-ancestors u HTML,
+// http -> 308) jen hlasi; s --strict-security jsou soucasti vysledku (po nasazeni ep365-docs/scripts/cdn-dns/setup-security-headers.ps1).
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -86,6 +87,34 @@ async function extra() {
   return out;
 }
 
+// Bezpecnostni hlavicky (TECH-DEBT #550, rule set CdnSecurityHeaders z ep365-docs/scripts/cdn-dns/setup-security-headers.ps1).
+// Dokud rule set na Front Dooru neni, jen hlasi; --strict-security je udela branou (exit 1).
+async function security() {
+  const out = [];
+  const hsts = (h) => { const m = /max-age=(\d+)/i.exec(h.get('strict-transport-security') || ''); return !!m && +m[1] >= 31536000; };
+  const js = entries.find((e) => e.p.endsWith('.js') && e.p.includes('/chunks/')) || entries.find((e) => e.p.endsWith('.js'));
+  if (js) {
+    const r = await fetch(`${BASE}/${enc(js.p)}`); await r.arrayBuffer();
+    out.push(['nosniff (.js)', (r.headers.get('x-content-type-options') || '').toLowerCase() === 'nosniff', r.headers.get('x-content-type-options') || '(chybi)']);
+    out.push(['HSTS max-age >= 1 rok', hsts(r.headers), r.headers.get('strict-transport-security') || '(chybi)']);
+  }
+  const html = entries.find((e) => /\.html?$/i.test(e.p));
+  if (html) {
+    const r = await fetch(`${BASE}/${enc(html.p)}`); await r.arrayBuffer();
+    const csp = r.headers.get('content-security-policy') || r.headers.get('content-security-policy-report-only') || '';
+    const mode = r.headers.get('content-security-policy') ? 'vynuceno' : csp ? 'Report-Only' : '';
+    out.push([`frame-ancestors u HTML (${html.p})`, /frame-ancestors/i.test(csp), mode ? `${mode}: ${csp.slice(0, 60)}` : '(chybi)']);
+  }
+  const http = BASE.replace(/^https:/, 'http:');
+  if (http !== BASE) {
+    try {
+      const r = await fetch(`${http}/versions.json`, { redirect: 'manual' });
+      out.push(['http -> https trvale (308)', r.status === 308 && /^https:/.test(r.headers.get('location') || ''), `${r.status} ${r.headers.get('location') || ''}`]);
+    } catch (e) { out.push(['http -> https trvale (308)', false, `sit ${e.message}`]); }
+  }
+  return out;
+}
+
 const t0 = Date.now();
 console.log(`Overuji ${list.length} z ${entries.length} souboru commitu ${SHA.slice(0, 12)} na ${BASE}`);
 let i = 0;
@@ -97,4 +126,8 @@ for (const p of problems.slice(0, 40)) console.log('  ✗ ' + p);
 if (problems.length > 40) console.log(`  … a dalsich ${problems.length - 40}`);
 console.log('Chovani:');
 for (const [n, pass, d] of ex) console.log(`  ${pass ? '✓' : '✗'} ${n}: ${d}`);
-process.exit(problems.length || ex.some((x) => !x[1]) ? 1 : 0);
+const strictSec = args.includes('--strict-security');
+const sec = await security();
+console.log(`Bezpecnostni hlavicky (${strictSec ? 'vynucuji' : 'jen hlasim'}):`);
+for (const [n, pass, d] of sec) console.log(`  ${pass ? '✓' : strictSec ? '✗' : '!'} ${n}: ${d}`);
+process.exit(problems.length || ex.some((x) => !x[1]) || (strictSec && sec.some((x) => !x[1])) ? 1 : 0);
