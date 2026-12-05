@@ -5,8 +5,58 @@
   "entries": [
     {
       "version": "1.18",
-      "date": "2026-11-27",
+      "date": "2026-12-05",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Schválení ve více krocích: v kategorii zvolíte místo jednoho schvalovatele 2–3 kroky za sebou, třeba Kontrola → Schválení. Každý krok má svého schvalovatele nebo skupinu Entra ID, zástup na zvolené období a lhůtu, která upozorní. Mezikrok dokument předá dál, zveřejní ho až poslední krok. „Vrátit k přepracování“ v kterémkoli kroku pošle dokument vydavateli s důvodem a po opravě jde znovu od prvního kroku; stejně tak každá nová verze. Ve frontě Ke schválení vidí každý jen dokumenty, které čekají na jeho krok, se sloupcem Krok a termínem; detail dokumentu ukazuje průběh kroků i předchozí vrácení a připomínka jde lidem aktuálního kroku. Kategorie s jedním schvalovatelem fungují beze změny.",
+          "en": "Approval in several steps: instead of one approver, a category can have 2–3 steps in a row, for example Review → Approval. Each step has its own approver or Entra ID group, a deputy for a chosen period and a deadline that warns. An intermediate step passes the document on, only the last step publishes it. “Send back for revision” in any step returns the document to the publisher with a reason, and after the fix it starts again from the first step; the same goes for every new version. In the For approval queue everyone sees only the documents waiting for their step, with a Step column and the deadline; the document detail shows the progress of the steps and the previous return, and a reminder goes to the people of the current step. Categories with one approver work as before."
+        },
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Moje dokumenty oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings → General you choose whether the My documents greeting uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "Hledání v obsahu souborů najde víc: prochází i připojené knihovny a spolehlivě i knihovnu aplikace, kterou vyhledávání SharePointu dosud neprocházelo. Při první návštěvě správce webu ji aplikace zpřístupní vyhledávání a jednou požádá o její přeindexování – obsah se ve výsledcích objeví po dalším průchodu vyhledávání SharePointu. Knihovna je proto vidět v Obsahu webu; oprávnění se nemění a každý najde jen to, k čemu má přístup. Dotaz s více variantami (např. „audit OR revize“) hledá jen v knihovnách aplikace.",
+          "en": "Searching inside files finds more: it covers the connected libraries and reliably the app library too, which SharePoint search did not crawl until now. On the first visit of a site admin, the app makes the library available to search and requests a one-time reindex — the content shows up in results after the next SharePoint search crawl. The library is therefore visible in Site contents; permissions do not change and everyone finds only what they have access to. A query with several alternatives (e.g. “audit OR revize”) looks only in the app’s libraries."
+        },
+        {
+          "type": "improved",
+          "cs": "Připojené knihovny: po schválení dokumentu aplikace zapíše do sloupců knihovny číslo, revizi, platnost, termín revize a stav – jen do sloupců, u kterých to v mapování povolíte, a bez nové verze souboru, takže schválení v knihovně zůstává. Co se zapsat nepodařilo, řekne výsledek schválení. Knihovnu jde také odpojit tlačítkem Odpojit v jejím panelu v Nastavení → Úložiště – jen když v ní aplikace už neeviduje žádné dokumenty (ani archivované); jinak řekne, kolik jich tam je a co s nimi. Před odpojením ukáže, co se stane; v knihovně samotné se nic nezmění.",
+          "en": "Connected libraries: after a document is approved, the app writes its number, revision, validity, review date and status to the library columns — only to the columns where you allow it in the mapping, and without a new file version, so the approval in the library stays. Whatever could not be written is shown in the approval result. A library can also be disconnected with the Disconnect button in its panel in Settings → Storage — only when the app keeps no documents in it any more (not even archived ones); otherwise it says how many there are and what to do with them. Before disconnecting it shows what will happen; nothing changes in the library itself."
+        },
+        {
+          "type": "improved",
+          "cs": "Přísný režim NIS2 (IP adresa a zařízení u potvrzení) je u nové instalace ve výchozím stavu vypnutý, protože IP adresu zjišťuje dotazem na veřejnou službu api.ipify.org. Zapnete ho v Nastavení → Audit a NIS2. Kde je režim v nastavení výslovně zapnutý, platí dál. Kde nastavení nikdy uloženo nebylo, IP a zařízení se už nezapisují, dokud ho správce nezapne.",
+          "en": "NIS2 strict mode (IP address and device with each confirmation) is now off by default in a new installation, because it finds out the IP address by asking the public service api.ipify.org. Switch it on in Settings → Audit and NIS2. Where the mode is explicitly switched on in the settings, it stays on. Where the settings were never saved, IP address and device are no longer recorded until an administrator switches the mode on."
+        },
+        {
+          "type": "improved",
+          "cs": "Aplikace si pamatuje zvětšení na celou obrazovku: když ji zvětšíte, při dalším otevření stránky naběhne rovnou zvětšená, dokud zvětšení nevypnete.",
+          "en": "The app remembers full screen: once you enlarge it, it opens enlarged next time until you switch full screen off."
+        },
+        {
+          "type": "improved",
+          "cs": "Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje místo řádku textu přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem – je hned vidět, že se pracuje.",
+          "en": "When the app creates or completes its lists (on a new site or after an update), it now shows a clear “Preparing the app” card with the app icon and a progress indicator instead of a line of text — so you can see right away that work is in progress."
+        },
+        {
+          "type": "fixed",
+          "cs": "Registrace souboru z připojené knihovny: když nad schválenou verzí už ležela rozpracovaná verze, aplikace ji označila jako zamítnutou a nešla poslat ke schválení. Nově ji detail dokumentu nabídne ke schválení jako každou jinou rozpracovanou verzi.",
+          "en": "Registering a file from a connected library: when a work-in-progress version already sat on top of the approved one, the app marked it as rejected and it could not be sent for approval. Now the document detail offers it for approval like any other work-in-progress version."
+        },
+        {
+          "type": "fixed",
+          "cs": "„Odeslat znovu“ ve Frontě publikace a hromadné odeslání konceptů ve Správě dokumentů teď schvalovateli pošlou žádost o schválení. Dřív dokument jen přepnuly do stavu Ke schválení a schvalovatel se o něm nedozvěděl.",
+          "en": "“Send again” in the Publication queue and sending several drafts at once in Document management now send the approver an approval request. Before, they only switched the document to Pending approval and the approver was not told."
+        },
+        {
+          "type": "fixed",
+          "cs": "Data v polích (termín potvrzení, platnost, zástup schvalovatele, období přehledu) se ukazují v jazyce aplikace i s dnem v týdnu (pá 4. 12. 2026) bez ohledu na jazyk prohlížeče – dřív anglický prohlížeč ukazoval 12/04/2026 a termín se dal přečíst jako 12. dubna. Datum jde napsat i vybrat v kalendáři.",
+          "en": "Date fields (confirmation deadline, validity, approver deputy, report period) now show dates in the app language with the weekday (Fri 4 Dec 2026), whatever the browser language — an English browser used to show 12/04/2026, which reads differently in other countries. You can type a date or pick it from the calendar."
+        },
         {
           "type": "new",
           "cs": "Řízení dokumentů v knihovně, kterou už máte: v Nastavení → Úložiště připojíte knihovnu SharePointu na tomto webu nebo jinde v tenantu a aplikace v ní řídí dokumenty na místě – soubory se nekopírují ani nepřesouvají a lidé v knihovně pracují jako dřív. Průvodce knihovnu zkontroluje (verze, schvalování obsahu, práva schvalovatelů) a co nevyhovuje, opraví až po potvrzení plánu a zapíše, jak zásah vrátit. Pak přiřadíte sloupce a kategorie a dnešní soubory zaregistrujete – verze schválené mimo aplikaci můžete převzít jako platné. Novou verzi upravíte přímo v knihovně a ke schválení ji pošlete v detailu dokumentu; schválením se v knihovně zveřejní. Karta Změněno mimo řízení ukáže, co se v knihovně stalo bez aplikace: rozpracované verze, verze schválené mimo aplikaci, přesunuté a chybějící soubory i soubory bez záznamu.",
