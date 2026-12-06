@@ -5,8 +5,18 @@
   "entries": [
     {
       "version": "1.0",
-      "date": "2026-12-02",
+      "date": "2026-12-06",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Odpověď s podklady ze SharePointu hledá podklady opravdu jen v povolených místech, i když v zadání uvedete adresu webu nebo knihovny – dřív ji hledání k povoleným místům přičetlo. Období jako „za poslední měsíc“ teď hledání skutečně omezí.",
+          "en": "Answering with sources from SharePoint now looks for sources only in the allowed places even when your request contains a site or library address — before, search added that address to the allowed places. A period such as “last month” now really limits the search."
+        },
+        {
+          "type": "improved",
+          "cs": "Odpověď s podklady ze SharePointu vybírá podklady přesněji: hledání pozná víc tvarů slov (například „objednávky“ i „objednávek“) a použije jen dokumenty, které se týkají tématu zadání. Dokument, který se shoduje jen v obecném slově jako „směrnice“ nebo „dokument“, už mezi podklady nepřibude.",
+          "en": "Answering with sources from SharePoint now picks sources more precisely: search recognises more word forms and uses only documents that match the topic of your request. A document that matches only a generic word such as “policy” or “document” is no longer added to the sources."
+        },
         {
           "type": "new",
           "cs": "Outlook: na otázku po jiných zprávách nebo lidech („co mi psala Jana o smlouvě“) asistent prohledá vaši schránku a až pět nejlepších zpráv použije jako podklady. Pod odpovědí je uvidíte jako „E-mail 1, 2…“ a kliknutím je otevřete. Jen čtení, nic se neukládá; správce může hledání vypnout v Nastavení AI Asistenta.",
