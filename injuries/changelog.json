@@ -5,8 +5,18 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-02",
+      "date": "2026-12-06",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
+          "en": "Dates in forms follow the app format (e.g. 3. 12. 2026) instead of the browser settings, and can also be typed in."
+        },
+        {
+          "type": "fixed",
+          "cs": "Historie úrazu se načte i v knize, která má za sebou víc než 5 000 zápisů historie úrazů.",
+          "en": "Injury history now loads even in a book with more than 5,000 injury history entries."
+        },
         {
           "type": "new",
           "cs": "Nová část Nastavení → Verze & informace → Nasazení EP365: přehled aplikací EP365 na všech webech, ke kterým máte přístup – u každé aplikace verze datových struktur na webu a verze, kterou potřebuje kód, který web skutečně načítá. Čekající weby dorovnáte jedním tlačítkem Aktualizovat vše: přidávají se jen seznamy a sloupce, nic se nemaže, a zastavit jde po aktuálním webu.",
