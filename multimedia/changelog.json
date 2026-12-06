@@ -5,8 +5,18 @@
   "entries": [
     {
       "version": "1.15",
-      "date": "2026-12-02",
+      "date": "2026-12-06",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
+          "en": "Dates in forms follow the app format (e.g. 3. 12. 2026) instead of the browser settings, and can also be typed in."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data předvedou víc: jednu vnořenou kolekci, doporučená média s popisem a dvě média s expirací – jedno už prošlé, druhé brzy vyprší.",
+          "en": "Sample data now shows more: a nested collection, featured media with descriptions and two media items with an expiry date — one already expired, one expiring soon."
+        },
         {
           "type": "new",
           "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Rozcestníku oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Jméno je vždy v 5. pádě a přípony jako EXT se v pozdravu neobjeví.",
