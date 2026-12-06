@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "2.6",
-      "date": "2026-12-02",
+      "date": "2026-12-06",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
+          "en": "Dates in forms follow the app format (e.g. 3. 12. 2026) instead of the browser settings, and can also be typed in."
+        },
         {
           "type": "new",
           "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Přehledu oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Jméno je vždy v 5. pádě a přípony jako EXT se v pozdravu neobjeví.",
