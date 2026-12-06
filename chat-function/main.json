@@ -57,7 +57,7 @@
     },
     "packageUrl": {
       "type": "string",
-      "defaultValue": "https://cdn.easyportal365.cz/chat-function/ep365-chat-function-1.15.1.zip",
+      "defaultValue": "https://cdn.easyportal365.cz/chat-function/ep365-chat-function-1.15.2.zip",
       "metadata": {
         "description": "VOLITELNÉ — URL release zip balíčku s kódem funkce. Vyplněné = šablona zip při nasazení JEDNOU stáhne a uloží do instance (ZipDeploy, cesta „Deploy to Azure“); další verze pak přicházejí podepsanou automatickou aktualizací. Prázdné = kód nasadíte zvlášť (deploy skript / zip deploy / func publish / GitHub Actions). WEBSITE_RUN_FROM_PACKAGE je v obou případech 1."
       }
