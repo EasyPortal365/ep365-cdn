@@ -5,8 +5,58 @@
   "entries": [
     {
       "version": "1.4",
-      "date": "2026-11-27",
+      "date": "2026-12-07",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nastavení → Na tomto webu → Vzhled: „Aplikace je vložená do stránky webu“. Hlavička se zúží na jeden řádek – název knihovny, web a jen podstatné štítky – a vlastní značka aplikace v levém panelu se nekreslí, protože ji už nese stránka. Nad výpisem dokumentů tím přibude místo. Nad nadpisem se v tomhle vzhledu nekreslí řádek drobečků ani hřebínek – zpět na celý přehled vede šipka v nadpisu.",
+          "en": "Settings → On this site → Look: “The app is embedded in a site page”. The header shrinks to a single line — library name, site and only the facts that matter — and the app drops its own brand in the left panel, because the page already carries one. That leaves more room above the document list. In this look the breadcrumb row and the eyebrow above the title are gone as well — the arrow in the title takes you back to the whole overview."
+        },
+        {
+          "type": "fixed",
+          "cs": "V hlavičce knihovny je vidět web, na kterém knihovna leží. Dřív tam u některých knihoven svítilo obecné „SharePoint“ místo názvu webu.",
+          "en": "The library header shows the site the library lives on. For some libraries it used to display a generic “SharePoint” instead of the site name."
+        },
+        {
+          "type": "improved",
+          "cs": "Anglický název typu dokumentu se konečně i ukazuje. Vyplní-li ho správce v Nastavení → Typy dokumentů, vidí ho anglický uživatel v průvodci uložením, ve shrnutí i v matici ukládání; bez něj zůstane český. Evidence využití a titulky pravidel se nemění – zapisují se dál v jednom jazyce, aby šly přehledy porovnávat v čase.",
+          "en": "The English name of a document type is now actually shown. When an administrator fills it in under Settings → Document types, an English user sees it in the filing guide, in the summary and in the filing matrix; without it the Czech name stays. The usage records and rule titles do not change — they are still written in one language so that the overviews stay comparable over time."
+        },
+        {
+          "type": "new",
+          "cs": "Aplikace mluví česky i anglicky. Jazyk se vybere sám podle nastavení organizace, hubu EP365 a prostředí Microsoft 365 – a každý si ho může přepnout přepínačem CS/EN v hlavičce obrazovky. Volba se pamatuje pro příští otevření. Anglicky mluví i nápověda a průvodce aplikací, takže anglický uživatel v nich najde všechny odpovědi i kroky ve svém jazyce.",
+          "en": "The app speaks both Czech and English. The language is picked automatically from the organization settings, the EP365 hub and the Microsoft 365 environment — and anyone can switch it with the CS/EN toggle in the screen header. The choice is remembered for next time. The help and the guided tour speak English too, so an English user finds every answer and every step in their own language."
+        },
+        {
+          "type": "fixed",
+          "cs": "Aplikace zase dědí nastavení z hubu EP365 (motiv, firemní údaje, odkazy na podporu, centrální typy dokumentů) i tam, kde hub aplikací není zároveň registrovaný jako hub SharePointu. Dřív takovou adresu zahodila a tvářila se, že hub nemá.",
+          "en": "The app inherits settings from the EP365 hub again (theme, company details, support links, central document types) even where the app hub is not also registered as a SharePoint hub. Previously it discarded such an address and behaved as if there were no hub."
+        },
+        {
+          "type": "fixed",
+          "cs": "Při ukládání do vybrané knihovny jde zase vybrat složku: výběr místa se po kliknutí na knihovnu nezavře, ukáže složky v ní (a umí založit novou) a zavřete ho tlačítkem Hotovo.",
+          "en": "When saving to a chosen library you can pick a folder again: the place picker no longer closes the moment you click a library — it shows the folders inside it (and can create a new one) and you close it with Done."
+        },
+        {
+          "type": "improved",
+          "cs": "Na webu, kde aplikace začíná jeho obsahem, je tenhle web v panelu Místa nahoře a rovnou rozbalený – knihovny webu vidíte hned, bez hledání a rozklikávání.",
+          "en": "On a site where the app starts with that site’s content, the site now sits at the top of the Places panel, already expanded — its libraries are visible straight away, with no searching or clicking."
+        },
+        {
+          "type": "improved",
+          "cs": "Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje místo řádku textu přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem – je hned vidět, že se pracuje.",
+          "en": "When the app creates or completes its lists (on a new site or after an update), it now shows a clear “Preparing the app” card with the app icon and a progress indicator instead of a line of text — so you can see right away that work is in progress."
+        },
+        {
+          "type": "fixed",
+          "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
+          "en": "Dates in forms follow the app format (e.g. 3. 12. 2026) instead of the browser settings, and can also be typed in."
+        },
+        {
+          "type": "fixed",
+          "cs": "Výběr místa v levém panelu výpis dokumentů opravdu zúží i tehdy, když je rozsah hledání nastavený na vybrané weby nebo na hub – dřív se k výsledkům přidaly i dokumenty z ostatních webů rozsahu.",
+          "en": "Choosing a place in the left panel now really narrows the document list even when the search scope is set to selected sites or a hub — before, documents from the other sites in the scope were added to the results."
+        },
         {
           "type": "new",
           "cs": "Nová část Nastavení → Na tomto webu: pro každý web zvlášť si vyberete, čím aplikace začne – Mými soubory, knihovnami toho webu, nebo jednou konkrétní knihovnou. Na týmovém webu tak lidé rovnou vidí dokumenty, se kterými pracují.",
