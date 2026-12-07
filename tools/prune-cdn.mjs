@@ -51,6 +51,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
@@ -74,6 +75,9 @@ function konec(m) { console.error('\nPROREZ ZASTAVEN\n  ' + m); process.exit(1);
 //   EP365_PUBLISH_LOCK_HELD=1  zamek drzi volajici obal - prorez ho nezaklada ani nemaze
 //   PRUNE_LOCK_WAIT_MIN=<n>    jak dlouho cekat na cizi zamek (vychozi 40 min jako publikace)
 const LOCK = path.join(ROOT, '.publish.lock');
+// #639: zamek MRTVEHO procesu na tomto stroji se prevezme – sdileny kod `@ep365/provisioning`
+// (scripts/build/publish-lock.js), kdyz je ep365-shared vedle; bez nej se ceka jako dosud.
+const pubLock = (() => { try { return createRequire(import.meta.url)(path.join(path.dirname(ROOT), 'ep365-shared', 'packages', 'provisioning', 'scripts', 'build', 'publish-lock.js')); } catch (e) { return null; } })();
 let zamekId = null;
 function zamekInfo() {
   try {
@@ -109,6 +113,8 @@ function vezmiZamek() {
       return;
     } catch (e) {
       if (e.code !== 'EEXIST') konec('zamek .publish.lock nejde zalozit: ' + e.message);
+      const dead = pubLock ? pubLock.takeOverDead(LOCK) : null;
+      if (dead) { console.log('Zamek .publish.lock po mrtvem procesu PREVZAT: ' + dead); continue; }
       const i = zamekInfo();
       const kdo = i ? i.text + ' (' + i.ageMin.toFixed(1) + ' min)' : '?';
       if (Date.now() >= deadline) konec('zamek .publish.lock drzi ' + kdo + ' - prave publikuje jina session. Prorez pust az po ni; kdyz nikdo nepublikuje a zamek je stary, smaz ho rucne.');

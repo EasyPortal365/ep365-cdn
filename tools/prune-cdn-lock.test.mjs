@@ -15,9 +15,15 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prune-lock-'));
-fs.mkdirSync(path.join(tmp, 'tools'));
+// Kopie v <tmp>/ep365-cdn; vedle kopie `ep365-shared/.../publish-lock.js` (#639: zamek MRTVEHO procesu se prevezme).
+const base = fs.mkdtempSync(path.join(os.tmpdir(), 'prune-lock-'));
+const tmp = path.join(base, 'ep365-cdn');
+fs.mkdirSync(path.join(tmp, 'tools'), { recursive: true });
 fs.copyFileSync(path.join(TOOLS, 'prune-cdn.mjs'), path.join(tmp, 'tools', 'prune-cdn.mjs'));
+const kitSrc = path.join(TOOLS, '..', '..', 'ep365-shared', 'packages', 'provisioning', 'scripts', 'build', 'publish-lock.js');
+const kitDir = path.join(base, 'ep365-shared', 'packages', 'provisioning', 'scripts', 'build');
+const haveKit = fs.existsSync(kitSrc);
+if (haveKit) { fs.mkdirSync(kitDir, { recursive: true }); fs.copyFileSync(kitSrc, path.join(kitDir, 'publish-lock.js')); }
 const LOCK = path.join(tmp, '.publish.lock');
 const policy = path.join(tmp, 'neni-politika.json');
 
@@ -31,7 +37,8 @@ function run(args, env) {
 
 try {
   // 1. cizi zamek (bezici publikace) -> --apply skonci, zamek necha byt
-  fs.writeFileSync(LOCK, 'publish-cdn documents 1.18.0.99 pid=1 2026-11-17T08:00:00Z\n');
+  // (drzitel = tento test, tedy ZIVY proces – mrtvy by se prevzal, viz 5.)
+  fs.writeFileSync(LOCK, 'publish-cdn documents 1.18.0.99 pid=' + process.pid + ' 2026-11-17T08:00:00Z\n');
   let r = run(['--apply']);
   ok(r.status === 1 && /zamek \.publish\.lock drzi publish-cdn documents/.test(r.out), 'cizi zamek zastavi --apply');
   ok(!/politika/.test(r.out), '--apply s cizim zamkem nezacne nic delat (ani cist politiku)');
@@ -51,8 +58,17 @@ try {
   r = run(['--apply']);
   ok(/Zamek \.publish\.lock ziskan \(prune-cdn pid=/.test(r.out), '--apply zamek zalozi');
   ok(!fs.existsSync(LOCK), '--apply svuj zamek po skonceni smaze');
+
+  // 5. #639: zamek MRTVEHO procesu (skonceny podproces) -> --apply ho prevezme a pokracuje
+  if (haveKit) {
+    const dead = Number(spawnSync(process.execPath, ['-e', 'process.stdout.write(String(process.pid))'], { encoding: 'utf8' }).stdout);
+    fs.writeFileSync(LOCK, 'publish-cdn crm 1.18.0.1 pid=' + dead + ' 2026-12-06T22:23:00Z\n');
+    r = run(['--apply']);
+    ok(/po mrtvem procesu PREVZAT/.test(r.out) && /Zamek \.publish\.lock ziskan/.test(r.out) && /politika prorezu nenalezena/.test(r.out), 'mrtvy drzitel: zamek prevzat, --apply pokracuje');
+    ok(!fs.existsSync(LOCK), 'mrtvy drzitel: po skonceni zadny zamek');
+  } else console.log('preskoceno: mrtvy drzitel (ep365-shared vedle neni)');
 } finally {
-  fs.rmSync(tmp, { recursive: true, force: true });
+  fs.rmSync(base, { recursive: true, force: true });
 }
 
 if (fails) { console.error('\nprune-cdn-lock: ' + fails + ' selhani'); process.exit(1); }
