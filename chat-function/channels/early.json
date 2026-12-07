@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "channel": "early",
-  "version": "1.15.2",
-  "zip": "ep365-chat-function-1.15.2.zip",
-  "sha256": "ccba1dd51ded0376e8a17a92410fc4b15b1107f3b66696ce3dbf82dafafc0055",
-  "size": 9205802,
-  "published": "2026-12-05T08:46:53.500Z",
+  "version": "1.16.0",
+  "zip": "ep365-chat-function-1.16.0.zip",
+  "sha256": "6ba10acb6ef1beb84ee5eb3ec23a5072bb44ca7536f5e6c9e7b2e4f073ab09eb",
+  "size": 9206223,
+  "published": "2026-12-07T22:33:59.604Z",
   "rollback": false,
   "kid": "ep365-16a5328498af0c7b",
-  "sig": "OelBDi+5o7ZTmo8LPQvnHsMzVh3kx8yX6x9iB/k3cyKzt4ryoDC4qfh6ftUtRIBcj9pj3cwu3LmGyGuT65v+Cw=="
+  "sig": "Dkb8G7KTTuaMetMew406atiJfzZOfZyOfeTSWVM/4V6AsvX+5IBBAtgfasfS2UkUjO2X4m98Uf6FtM6hZ1oyBg=="
 }
