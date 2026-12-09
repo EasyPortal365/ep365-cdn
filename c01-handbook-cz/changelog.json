@@ -9,6 +9,16 @@
       "changes": [
         {
           "type": "fixed",
+          "cs": "Připomínky a dokument otevřený ve Wordu: když poslední zpracovatel odesílá připomínky a dokument má někdo otevřený ve Wordu, aplikace nic neuloží a poprosí o zavření Wordu. Kolo připomínek, které se dřív kvůli tomu neuzavřelo, uzavře opakované odeslání nebo tlačítko „Uzavřít kolo připomínek“ v detailu dokumentu (autor, zpracovatel, QT nebo správce).",
+          "en": "Comments and a document open in Word: when the last reviewer sends comments while someone has the document open in Word, the app saves nothing and asks to close Word. A comment round that did not close because of this is closed by sending again or by the “Close comment round” button in the document detail (author, reviewer, QT or administrator)."
+        },
+        {
+          "type": "fixed",
+          "cs": "Hlášení o poli šablony v hranatých závorkách má správné jednotné a množné číslo („zůstalo pole“ / „zůstala pole“).",
+          "en": "The message about template fields in square brackets now uses the correct singular or plural form."
+        },
+        {
+          "type": "fixed",
           "cs": "Vyhledávání dokumentů hledá v obsahu jen v platných dokumentech, i když dotaz obsahuje slovo OR, AND nebo NOT – dřív mohla část dotazu vrátit soubory odjinud a skutečné shody v obsahu se pak nezobrazily. Hledají se všechna zadaná slova.",
           "en": "Document search now looks in the content of valid documents only, even when the query contains OR, AND or NOT. Before, part of the query could return files from elsewhere and real content matches were then not shown. All the words you enter are searched for."
         },
@@ -19,8 +29,8 @@
         },
         {
           "type": "fixed",
-          "cs": "Vydání se už nezasekne na úklidu pracovní kopie na webu s pravidly uchovávání Microsoft Purview: aplikace odstraní nejdřív soubory a pak složky, a když úklid přesto selže, dokument vydá a úklid dokončí později. Vydání přerušené na úklidu dokončíte tlačítkem „Vydat do Publikovaných“.",
-          "en": "Releasing no longer gets stuck on cleaning up the working copy on sites with Microsoft Purview retention: the app removes files first and then folders, and if the cleanup still fails, the document is released and the cleanup finishes later. A release interrupted at cleanup is completed with the “Release to Published” button."
+          "cs": "Vydání se už nezasekne na úklidu pracovní kopie na webu s pravidly uchovávání Microsoft Purview: aplikace odstraní nejdřív soubory a pak složky, a když úklid přesto selže, dokument vydá a úklid dokončí později. Vydání přerušené na úklidu se dokončí samo, jakmile aplikaci nebo detail dokumentu otevře člen QT nebo správce; tlačítko „Vydat do Publikovaných“ zůstává jako záloha.",
+          "en": "Releasing no longer gets stuck on cleaning up the working copy on sites with Microsoft Purview retention: the app removes files first and then folders, and if the cleanup still fails, the document is released and the cleanup finishes later. A release interrupted at cleanup completes on its own as soon as a QT member or administrator opens the app or the document detail; the “Release to Published” button remains as a fallback."
         },
         {
           "type": "improved",
