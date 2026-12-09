@@ -5,8 +5,28 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-02",
+      "date": "2026-12-09",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Vyhledávání dokumentů hledá v obsahu jen v platných dokumentech, i když dotaz obsahuje slovo OR, AND nebo NOT – dřív mohla část dotazu vrátit soubory odjinud a skutečné shody v obsahu se pak nezobrazily. Hledají se všechna zadaná slova.",
+          "en": "Document search now looks in the content of valid documents only, even when the query contains OR, AND or NOT. Before, part of the query could return files from elsewhere and real content matches were then not shown. All the words you enter are searched for."
+        },
+        {
+          "type": "fixed",
+          "cs": "Dokument otevřený ve Wordu: když ho má někdo otevřený a jiný uživatel ve stejnou chvíli klikne na akci (Kontrola QT, Schválit a další), aplikace řekne, kdo dokument drží, a poprosí o jeho zavření. Do Průběhu se už nezapíše krok, který se neprovedl, a dvojí kliknutí akci nespustí dvakrát.",
+          "en": "Document open in Word: when someone has the document open and an action is clicked (QT check, Approve and others), the app says who holds the document and asks to close it. The document history no longer records a step that did not happen, and a double click does not run the action twice."
+        },
+        {
+          "type": "fixed",
+          "cs": "Vydání se už nezasekne na úklidu pracovní kopie na webu s pravidly uchovávání Microsoft Purview: aplikace odstraní nejdřív soubory a pak složky, a když úklid přesto selže, dokument vydá a úklid dokončí později. Vydání přerušené na úklidu dokončíte tlačítkem „Vydat do Publikovaných“.",
+          "en": "Releasing no longer gets stuck on cleaning up the working copy on sites with Microsoft Purview retention: the app removes files first and then folders, and if the cleanup still fails, the document is released and the cleanup finishes later. A release interrupted at cleanup is completed with the “Release to Published” button."
+        },
+        {
+          "type": "improved",
+          "cs": "Vysvětlivky návrhu šablony a hranaté závorky kolem věty v zápatí odstraní publikace z vydávané kopie sama a Průběh řekne, co odstranila. Publikaci zastaví jen pole v hranatých závorkách, která aplikace vyplnit neumí, a zpráva řekne, kde jsou (tělo, záhlaví, zápatí).",
+          "en": "Publishing removes the template draft notes and the square brackets around the footer sentence from the released copy itself, and the history says what was removed. Publishing stops only for bracketed fields the app cannot fill, and the message says where they are (body, header, footer)."
+        },
         {
           "type": "new",
           "cs": "Migrace dokumentů odstraní ze sešitů Excelu list „Review“ – historie revizí zůstává v archivní verzi. Zdrojový soubor se nemění, zpráva o migraci to u dokumentu uvede už v suchém běhu a sešit, ve kterém je „Review“ jediný list, zůstane, jak je.",
