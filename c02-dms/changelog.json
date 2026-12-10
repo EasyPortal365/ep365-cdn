@@ -8,6 +8,16 @@
       "date": "2026-12-10",
       "changes": [
         {
+          "type": "fixed",
+          "cs": "Správa dokumentů – „Nedokončená archivace“ a tlačítko Dokončit se ukazují jen u archivace nebo obnovy spuštěné v aplikaci; potvrzení ukáže, co přesně se zapíše. Dokumenty, které se do Archivu dostaly jinak a nemají datum archivace, aplikace jen označí a nic do nich nezapisuje.",
+          "en": "Document management — “Unfinished archiving” and the Finish button appear only for archiving or a restore started in the app; the confirmation shows exactly what will be written. Documents that got into the Archive some other way without an archive date are only marked; the app writes nothing to them."
+        },
+        {
+          "type": "improved",
+          "cs": "Nastavení – Datové seznamy: před doplněním chybějící knihovny nebo sloupců aplikace vypíše, co přesně založí, a počká na potvrzení.",
+          "en": "Settings — Data lists: before adding a missing library or columns, the app lists exactly what it will create and waits for confirmation."
+        },
+        {
           "type": "new",
           "cs": "Nastavení – Motiv aplikace: osm připravených barevných motivů a vlastní barva vaší firmy. Dost tmavá firemní barva obarví i nadpisy a hlavní tlačítka; náhled se projeví hned, po uložení platí pro celou organizaci.",
           "en": "Settings — App theme: eight ready-made colour themes and your own company colour. A dark enough company colour also colours headings and main buttons; the preview applies at once and, once saved, applies to the whole organisation."
