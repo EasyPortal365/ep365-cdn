@@ -9,6 +9,16 @@
       "changes": [
         {
           "type": "new",
+          "cs": "Nastavení – Motiv aplikace: osm připravených barevných motivů a vlastní barva vaší firmy. Dost tmavá firemní barva obarví i nadpisy a hlavní tlačítka; náhled se projeví hned, po uložení platí pro celou organizaci.",
+          "en": "Settings — App theme: eight ready-made colour themes and your own company colour. A dark enough company colour also colours headings and main buttons; the preview applies at once and, once saved, applies to the whole organisation."
+        },
+        {
+          "type": "improved",
+          "cs": "Řazení tabulek dokumentů podle české abecedy a čísel v názvu podle hodnoty – „Směrnice 2“ je před „Směrnice 10“, stejně jako v dřívějším zobrazení.",
+          "en": "Document tables sort by the Czech alphabet and by the value of numbers in titles — “Directive 2” comes before “Directive 10”, as in the earlier view."
+        },
+        {
+          "type": "new",
           "cs": "První vydání aplikace ISO Dokumentace: seznam platných dokumentů s hledáním, řazením a otevřením dokumentu; pro správce Správa dokumentů (úprava názvu, archivace a obnova s potvrzením, koncepty), Archiv, historie synchronizace s posledním během nahoře, správa skupiny správců a Nastavení (jazyk, skupina správců, sloupce tabulky, kontrola knihoven a měření oprávnění). Rozhraní česky a anglicky, na telefonu karty.",
           "en": "First release of ISO Documentation: a list of valid documents with search, sorting and opening; for administrators Document management (title editing, archiving and restoring with confirmation, drafts), Archive, synchronisation history with the latest run on top, administrator group management and Settings (language, administrator group, table columns, library check and permission measurement). Czech and English interface, cards on phones."
         }
