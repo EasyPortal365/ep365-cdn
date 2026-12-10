@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "app": "ep365-c02-dms",
+  "name": "EP365 ISO Dokumentace",
+  "entries": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "type": "new",
+          "cs": "První vydání aplikace ISO Dokumentace: seznam platných dokumentů s hledáním, řazením a otevřením dokumentu; pro správce Správa dokumentů (úprava názvu, archivace a obnova s potvrzením, koncepty), Archiv, historie synchronizace s posledním během nahoře, správa skupiny správců a Nastavení (jazyk, skupina správců, sloupce tabulky, kontrola knihoven a měření oprávnění). Rozhraní česky a anglicky, na telefonu karty.",
+          "en": "First release of ISO Documentation: a list of valid documents with search, sorting and opening; for administrators Document management (title editing, archiving and restoring with confirmation, drafts), Archive, synchronisation history with the latest run on top, administrator group management and Settings (language, administrator group, table columns, library check and permission measurement). Czech and English interface, cards on phones."
+        }
+      ]
+    }
+  ]
+}
