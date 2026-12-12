@@ -5,8 +5,558 @@
   "entries": [
     {
       "version": "2.0",
-      "date": "2026-12-02",
+      "date": "2026-12-12",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Navazující otázka na více dokumentů už neodpovídá jen z jednoho z nich. Když předchozí odpověď vycházela z několika dokumentů a vy se zeptáte například „Seřaď je podle ceny“, asistent pracuje se všemi, i když v předchozí odpovědi citoval jen jeden z nich.",
+          "en": "A follow-up question about several documents no longer answers from just one of them. When the previous answer drew on several documents and you ask, for example, “Sort them by price”, the assistant works with all of them, even if the previous answer cited only one."
+        },
+        {
+          "type": "fixed",
+          "cs": "Kódy a slova se spojovníkem z odpovědi asistenta jdou zkopírovat a použít dál. Slevový kód nebo číslo dokladu, které asistent napíše, obsahují obyčejný spojovník jako v dokumentu, takže je e-shop nebo jiný systém přijme a hledání je najde.",
+          "en": "Codes and hyphenated words in the assistant’s answer can now be copied and used elsewhere. A discount code or document number written by the assistant contains a regular hyphen as in the source document, so an online shop or another system accepts it and search finds it."
+        },
+        {
+          "type": "fixed",
+          "cs": "Doplnění sloupce podle obsahu a označení dokumentu „mimo AI“ fungují i v knihovně se schvalováním nebo s vedlejšími verzemi. Zapsaná hodnota nevytvoří novou verzi dokumentu a nezmění, kdo a kdy ho naposledy upravil.",
+          "en": "Filling a column from content and marking a document “not for AI” now also work in libraries with approval or minor versions. A written value does not create a new document version and does not change who last modified it and when."
+        },
+        {
+          "type": "improved",
+          "cs": "Slovník organizace jde vyzkoušet hned: Nahrát ukázková data přidá do slovníku řádek „home office = práce z domova“ a nová lekce v Prompt Studiu ukáže, jak asistent najde směrnici i podle slova, které v ní vůbec není.",
+          "en": "You can try the organization glossary right away: Load sample data adds the row “WFH = working from home” to the glossary, and a new Prompt Studio lesson shows how the assistant finds the policy even by a word it never uses."
+        },
+        {
+          "type": "fixed",
+          "cs": "Výběr data v naplánování schůzky a v rutinách se zobrazuje v jazyce aplikace, ne podle nastavení prohlížeče. Výpočty nad tabulkou CSV vynechávají prázdné řádky a mezery kolem hodnot.",
+          "en": "Date pickers in meeting scheduling and routines follow the app language instead of the browser settings. Calculations over CSV tables skip empty rows and spaces around values."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky na schůzky k tématu za určité období („kolik hodin jsem měl schůzky k DMS za listopad“) počítají se schůzkami právě z toho období a asistent zná i jejich délku.",
+          "en": "Questions about meetings on a topic in a given period (“how many hours of DMS meetings did I have in November”) now use meetings from that period, and the assistant also knows how long they lasted."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když hledání v poště, kalendáři nebo Teams podle všech slov otázky nic nenajde, asistent zkusí hledat volněji podle jednotlivých slov. Netvrdí už, že prohledal konkrétní složku, a nevymýšlí důvody, proč se něco nenašlo – místo toho poradí přesnější zadání.",
+          "en": "When searching mail, calendar or Teams by all words of the question finds nothing, the assistant tries a looser search by single words. It no longer claims to have searched a specific folder or makes up reasons why nothing was found — it suggests a more precise question instead."
+        },
+        {
+          "type": "improved",
+          "cs": "Asistent mluví o dokumentech, které sám dohledal, jako o nalezených zdrojích, ne jako o podkladech, které jste vložili. Neslibuje, že vám něco pošle nebo nastaví připomínku, nepoužívá emoji a na dotaz po dokumentu dá odkaz s krátkým popisem místo dlouhého shrnutí.",
+          "en": "The assistant refers to documents it found itself as found sources, not as material you attached. It does not promise to send you anything or set a reminder, does not use emoji, and when you ask for a document it gives the link with a short description instead of a long summary."
+        },
+        {
+          "type": "fixed",
+          "cs": "Počet dokumentů z hledání už asistent nevydává za počet knihoven nebo webů. Krátký dotaz o jednom slově dostane odpověď ve stejném jazyce jako předchozí otázky, ne v jazyce dokumentů, a v češtině asistent nepíše tvary jako „udělal/a“.",
+          "en": "The assistant no longer presents the number of documents from a search as the number of libraries or sites. A one-word question gets an answer in the same language as your previous questions, not in the language of the documents, and Czech answers no longer use forms like “udělal/a”."
+        },
+        {
+          "type": "fixed",
+          "cs": "Přehled konverzací uživatelů ukazuje v náhledu text odpovědi bez technických značek a u odpovědi s kartou (například Můj týden) uvádí, že její obsah vidí jen uživatel. Verdikt v odpovědi už nezobrazí holé slovo „warn“.",
+          "en": "The user conversations overview shows the answer text in the preview without technical markers, and for an answer with a card (such as My week) it says that only the user sees its content. A verdict in an answer no longer shows the bare word “warn”."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nová otázka v konverzaci se už nepřichytí k dokumentu z předchozí odpovědi jen proto, že se v jeho názvu objeví stejný rok nebo obecné slovo – asistent v takovém případě hledá znovu.",
+          "en": "A new question in a conversation no longer latches onto a document from the previous answer just because its title contains the same year or a common word — the assistant searches again instead."
+        },
+        {
+          "type": "fixed",
+          "cs": "Citace zdrojů zapsané jako rozsah nebo výčet (například [4–8]) se zobrazí jako samostatné odkazy. Když se dokumenty našly jen podle jednotlivých slov otázky, odpověď už neuvádí zavádějící počet „nejrelevantnějších z celkem…“.",
+          "en": "Source citations written as a range or a list of numbers are shown as separate links. When documents were found only by individual words of the question, the answer no longer shows a misleading “most relevant of … found” count."
+        },
+        {
+          "type": "improved",
+          "cs": "Asistent lépe pozná, na co se navazující otázka ptá. Na „a kdo ho napsal?“, „co je v něm o dovolené?“ nebo „který z nich je nejnovější?“ odpoví z dokumentu nebo dokumentů své minulé odpovědi, i když je nejmenujete – česky i anglicky. Když napíšete „prohledej SharePoint“, hledá znovu.",
+          "en": "The assistant better recognises what a follow-up question refers to. “And who wrote it?”, “what does it say about leave?” or “which of them is the newest?” are answered from the document or documents of its previous answer, even when you do not name them — in Czech and in English. When you write “search SharePoint”, it searches again."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když hledání v SharePointu najde jen dokumenty, které s otázkou skoro nesouvisejí (shoda v jednom obecném slově), asistent z nich neodpovídá a řekne, že k dotazu nic nenašel. Dřív mohl odpovědět z nesouvisejícího dokumentu.",
+          "en": "When a SharePoint search only finds documents that barely relate to the question (a match on one general word), the assistant does not answer from them and says it found nothing for the question. Previously it could answer from an unrelated document."
+        },
+        {
+          "type": "improved",
+          "cs": "Správce v Dohledu nad konverzacemi vidí u každé odpovědi, jak asistent dotaz zpracoval: jestli navázal na dokument z minulé odpovědi, nebo hledal, jakými slovy hledal a kolik dokumentů použil. Reklamaci „proč odpověděl z jiného dokumentu“ tak jde dohledat.",
+          "en": "In Conversation oversight, the administrator sees for every answer how the assistant handled the question: whether it followed up on a document from the previous answer or searched, which words it searched for and how many documents it used. A complaint like “why did it answer from a different document” can now be traced."
+        },
+        {
+          "type": "fixed",
+          "cs": "Okno asistenta na stránkách zapne poštu, Teams nebo OneDrive samo jen tehdy, když se na ně otázka opravdu ptá – stejně jako aplikace. Citace z e-mailů a přepisů schůzek jsou v aplikaci proklikávací, i když SharePoint v konverzaci zapnutý není. Na otázku jako „připrav mi přehled schůzek na zítřek“ okno prohledá kalendář stejně jako aplikace.",
+          "en": "The assistant window on pages turns on mail, Teams or OneDrive by itself only when the question really asks about them — the same as the app. Citations from e-mails and meeting transcripts are clickable in the app even when SharePoint is not turned on in the conversation. For a question like “prepare an overview of tomorrow’s meetings”, the window searches the calendar the same way as the app."
+        },
+        {
+          "type": "fixed",
+          "cs": "Shrnutí knihovny z okna asistenta už nenabízí zapnout SharePoint, ve kterém právě hledá. Pokyny pro asistenta o stavu SharePointu, citacích a o tom, čím odpověď začíná, se už neopakují ani si neodporují.",
+          "en": "Summarising a library from the assistant window no longer offers to turn on SharePoint while it is searching it. The assistant’s instructions about the SharePoint state, citations and how an answer starts are no longer repeated or contradictory."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na otázku k obsahu dokumentů z minulé odpovědi („co z nich platí pro sklad?“, „kolik dní dovolené z nich vyplývá?“) asistent odpovídá z jejich textu, ne jen podle názvů, a řekne, u kterého dokumentu text přečíst nešel. Když dokument z minulé odpovědi nejde přečíst (například starý formát .doc nebo .xls), na otázku „a co v něm stojí?“ to otevřeně řekne a nabídne odkaz místo odpovědi z jiných dokumentů; otázka s vlastním tématem („co v něm stojí o stravném?“) hledá znovu. Hledání lépe pozná kódy s pomlčkou (například MCZ-8200) a nepustí do odpovědi dokument jen kvůli shodě v roce nebo v obecném slově jako „postup“ či „seznam“.",
+          "en": "When you ask about the content of documents from the previous answer (“which of them apply to the warehouse?”, “how many days of leave do they give?”), the assistant answers from their text, not just their titles, and says which document could not be read. If a document from the previous answer cannot be read (for example an old .doc or .xls file), it says so for “what does it say?” and offers the link instead of answering from other documents; a question with its own topic (“what does it say about meal allowances?”) searches again. Search better recognizes codes with a hyphen (such as MCZ-8200) and no longer lets a document into the answer just because the year or a generic word like “procedure” or “list” matches."
+        },
+        {
+          "type": "improved",
+          "cs": "V nové konverzaci asistent lépe pozná otázku na údaje vaší organizace – ceny a sazby, lhůty, pracovní doby, kontakty, postupy a instrukce, i krátký dotaz o jednom dvou slovech („Reklamace“) – a rovnou je hledá v dokumentech místo obecné odpovědi nebo doptávání.",
+          "en": "In a new conversation the assistant better recognizes questions about your organization’s own information — prices and rates, deadlines, working hours, contacts, procedures and instructions, even a short one- or two-word query (“Complaints”) — and searches your documents right away instead of giving a general answer or asking you to clarify."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky na čas strávený na schůzkách („kolik hodin schůzek jsem měl tento měsíc“, „za minulý měsíc“) sčítá aplikace ze všech schůzek daného období a odliší proběhlé od naplánovaných. Celodenní a zrušené schůzky do součtu nepočítá a „minulý měsíc“ končí jeho posledním dnem.",
+          "en": "Questions about time spent in meetings (“how many hours of meetings did I have this month”, “last month”) are now totalled by the app from all meetings in that period, separating past from upcoming ones. All-day and cancelled meetings are not counted, and “last month” ends on its last day."
+        },
+        {
+          "type": "fixed",
+          "cs": "Krátké doplňující otázky bez nového tématu („A kdo ho vedl?“, „Kdo ji schválil?“) se vztahují k tomu, o čem byla poslední odpověď, místo nového hledání. Anglicky položená otázka na sazbu nebo lhůtu najde i české dokumenty organizace. Na „který z nich je nejnovější?“ rozhoduje rok nebo verze v názvu dokumentu, ne jen datum poslední změny souboru.",
+          "en": "Short follow-up questions without a new topic (“Who led it?”, “Who approved it?”) now refer to what the last answer was about instead of starting a new search. A question about a rate or deadline asked in English also finds the organization’s Czech documents. For “which of them is the newest?” the year or version in the document name decides, not just the date the file was last changed."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky na obsah dokumentů z minulé odpovědi („co říká nejnovější ceník o dopravě?“, „kolik jich zmiňuje home office?“) asistent zodpoví z jejich textu, ne jen z názvů, a nejnovější dokument určí podle roku nebo verze v názvu. Na „O čem je?“, „Shrň ho.“ nebo „Přelož ho do angličtiny.“ nad dokumentem, který nejde přečíst, otevřeně řekne, že text nemá, místo odpovědi z náhodně nalezených dokumentů. Otázky s částkou („kdo schvaluje objednávky nad 25 000 Kč?“) najdou i dokument, který částku v názvu nemá.",
+          "en": "Questions about the content of documents from the previous answer (“what does the latest price list say about transport?”, “how many of them mention home office?”) are answered from their text, not just their names, and the newest document is chosen by the year or version in its name. For “What is it about?”, “Summarize it.” or “Translate it.” about a document that cannot be read, the assistant openly says it does not have the text instead of answering from randomly found documents. Questions with an amount (“who approves orders above 25,000 CZK?”) also find documents without the amount in their name."
+        },
+        {
+          "type": "fixed",
+          "cs": "Navazující otázky na více dokumentů („kolik z nich zmiňuje dopravu?“, „co mají všechny společného?“) se vztahují k dokumentům, o kterých byla řeč, i když předchozí odpověď citovala jen jeden z nich nebo když pod ní byly i další nalezené dokumenty. Otázky s částkou („které služby stojí víc než 1 000 Kč?“) najdou i ceník, kde přesně tato částka není. Anglické otázky spolehlivěji najdou česky psané dokumenty.",
+          "en": "Follow-up questions about several documents (“how many of them mention transport?”, “what do they all have in common?”) now refer to the documents under discussion, even if the previous answer cited only one of them or listed other found documents as well. Questions with an amount (“which services cost more than 1,000 CZK?”) also find price lists that do not contain that exact amount. English questions find documents written in Czech more reliably."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když asistentka dokument nedokáže přečíst, nabídne ho k otevření přímo citací s jeho názvem – bez technických slov o hlavičce nebo metadatech. A když si v zadání výslovně řeknete o emotikony, ikony nebo tučné písmo (třeba u karty do e-mailu), asistentka je použije přesně podle zadání.",
+          "en": "When the assistant can’t read a document, it offers it to open straight from a citation with its title — no technical talk about headers or metadata. And when you explicitly ask for emoji, icons or bold text (say, for a card in an email), the assistant uses exactly what you asked for."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na otázku, kolik dokumentů je v konkrétní knihovně (např. „kolik dokumentů je v knihovně Smlouvy“), asistent knihovnu najde a spočítá jen ji – s odkazem na knihovnu. Když ji mezi místy, ze kterých smí čerpat, nenajde, řekne to, místo aby uvedl počet všech dokumentů. Nenabízí už hledání, které by po odpovědi sám nespustil.",
+          "en": "When asked how many documents a specific library holds (e.g. “how many documents are in the Contracts library”), the assistant finds that library and counts only it, with a link to the library. If it is not among the places the assistant may use, it says so instead of giving the count of all documents. It no longer offers a search it would not run after the answer."
+        },
+        {
+          "type": "improved",
+          "cs": "Asistent u každého podkladu rozlišuje, zda text dokumentu přečetl, nebo zná jen jeho název a údaje souboru. O dokumentech, které přečíst nešly, netvrdí, co obsahují ani neobsahují.",
+          "en": "For each source the assistant distinguishes whether it read the document text or only knows its name and file details. It makes no claims about what documents it could not read do or do not contain."
+        },
+        {
+          "type": "improved",
+          "cs": "Když asistentovi řeknete, jak má odpověď vypadat – emoji nebo ikony, tučné písmo, prostý text, počet řádků, bez úvodu –, řídí se vaším zadáním místo svého obvyklého stylu. Údaje, které jste nezadali a nejsou v podkladech (třeba úrovně priority nebo data), si přitom nedomýšlí.",
+          "en": "When you tell the assistant how the answer should look — emoji or icons, bold text, plain text, number of lines, no introduction — it follows your instructions instead of its usual style. It does not make up details you did not provide and that are not in the sources (such as priority levels or dates)."
+        },
+        {
+          "type": "improved",
+          "cs": "Počty v odpovědích (dokumenty v knihovně, položky seznamu, soubory ve výpisu) vždy říkají, čeho se týkají, a asistent na stránce SharePointu počítá stejně jako v aplikaci. Pod odpověď už nepřidává vlastní výpis zdrojů s údaji souborů – zdroje ukazují karty pod odpovědí.",
+          "en": "Counts in answers (documents in a library, list items, files in a listing) always say what they refer to, and the assistant on a SharePoint page counts the same way as in the app. It no longer adds its own source list with file details below the answer — the source cards below the answer show the sources."
+        },
+        {
+          "type": "improved",
+          "cs": "Přesnější hledání ve firemních dokumentech: otázky s částkou („služby nad 1 000 Kč“) a otázky na místo bez tématu („knihovny tohoto webu“) už nepřinášejí náhodné dokumenty a asistent pozná knihovnu i pod jejím běžným názvem, například „Dokumenty“ nebo „Documents“.",
+          "en": "More precise search in company documents: questions with an amount (“services over CZK 1,000”) and questions about a place without a topic (“libraries on this site”) no longer bring up unrelated documents, and the assistant recognises a library by its everyday name too, such as “Documents”."
+        },
+        {
+          "type": "improved",
+          "cs": "Pod odpovědí už není zdvojený seznam zdrojů – zdroje ukazují jen karty pod odpovědí. O nalezených dokumentech asistent nemluví jako o textu, který jste vložili.",
+          "en": "The answer no longer repeats a list of sources — the source cards below the answer show them. The assistant does not refer to found documents as text you pasted."
+        },
+        {
+          "type": "fixed",
+          "cs": "Text odpovědi, který odchází z asistenta jinam, už nenese značky formátování. Koncept e-mailu v Outlooku má tučné písmo a odrážky místo hvězdiček, úkol v To Do a Planneru, připomínka v kalendáři, pozvánka, karta do Teams, zápis ze schůzky, pole šablony Word, hodnota sloupce i zkopírovaný text jsou čisté – bez „**“, „#“ a odkazů [1] na zdroje, které tam nic neznamenají.",
+          "en": "Answer text that leaves the assistant no longer carries formatting marks. An email draft in Outlook shows bold text and bullets instead of asterisks; a task in To Do and Planner, a calendar reminder, an invitation, a Teams card, meeting notes, Word template fields, a column value and copied text are clean — without “**”, “#” and source references [1] that mean nothing there."
+        },
+        {
+          "type": "improved",
+          "cs": "Asistent pomáhá i se SharePointem samotným: na „Vypiš knihovny tohoto webu“ knihovny vypíše a u každé spočítá dokumenty, na „Kolik souborů je v knihovně Dokumenty?“ spočítá knihovnu webu, na kterém jste. Slovo „web“ bez dalšího znamená web, kde asistenta používáte; knihovnu z jiného webu asistent spočítá jen v místech, ze kterých smí čerpat, a řekne, z kterého webu je.",
+          "en": "The assistant now helps with SharePoint itself: “List the libraries on this site” lists the libraries with a document count for each, and “How many files are in the Documents library?” counts the library on the site you are on. “Site” on its own means the site where you use the assistant; a library on another site is counted only within the places the assistant may draw from, and the answer says which site it is on."
+        },
+        {
+          "type": "fixed",
+          "cs": "Asistent v SharePointu odpovídá na stejné otázky stejně jako aplikace. Otevřená knihovna jen zužuje hledání – otázka na jinou pojmenovanou knihovnu nebo web ji najde i odtud, vždy jen v místech, ze kterých asistent smí čerpat. Otázky na knihovny a obsah místa, kde jste, asistent hledá ve firemních dokumentech, místo aby odkazoval na nabídky.",
+          "en": "The assistant in SharePoint now answers the same questions the same way as the app. An open library only narrows the search — a question about another named library or site finds it from there too, always within the places the assistant may draw from. Questions about the libraries and content of the place you are on are searched in company documents instead of pointing you to the menus."
+        },
+        {
+          "type": "improved",
+          "cs": "Navazující otázky: „Kolik z nich…?“ pracuje i v SharePointu s celou sadou dokumentů z předchozí odpovědi. U dokumentu, který asistent neumí přečíst (například starší formát .doc nebo .xls), odpoví z úryvku, který našlo hledání, a řekne, že vychází jen z úryvku.",
+          "en": "Follow-up questions: “How many of them…?” also works with the whole set of documents from the previous answer in SharePoint. For a document the assistant cannot read (for example the older .doc or .xls format), it answers from the excerpt found by the search and says it is based on the excerpt only."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka s konkrétním tématem, které ve firemních dokumentech není (například „pravidla používání dronů“), už nepřinese nesouvisející dokumenty jen kvůli obecnému slovu – asistent řekne, že nic nenašel. Odpovědi také nevypisují, co v dokumentech chybí, pokud se na to neptáte.",
+          "en": "A question about a specific topic that is not in company documents (for example “rules for using drones”) no longer brings unrelated documents just because of a common word — the assistant says it found nothing. Answers also no longer list what the documents lack unless you ask."
+        },
+        {
+          "type": "fixed",
+          "cs": "Sdílení odpovědi e-mailem, do Teams, kopírování i export mají seznam zdrojů jen jednou.",
+          "en": "Sharing an answer by email or to Teams, copying it and exporting it now include the list of sources only once."
+        },
+        {
+          "type": "fixed",
+          "cs": "Počet položek v knihovně odpovídá číslu, které ukazuje SharePoint v Obsahu webu. Otázky omezené na web, knihovnu nebo období hledání skutečně zúží – dřív mohl asistent místo jedné knihovny spočítat celý web. Odkaz na knihovnu s mezerou v adrese se v odpovědi zobrazí celý.",
+          "en": "The number of items in a library now matches what SharePoint shows in Site contents. Questions limited to a site, library or period really narrow the search — previously the assistant could count the whole site instead of one library. A link to a library with a space in its address is now shown in full."
+        },
+        {
+          "type": "improved",
+          "cs": "Otázky, které vybírají podle ceny („které služby stojí víc než 1 000 Kč“, „co je nejdražší“), počítá aplikace přímo z textu ceníku – odpověď nevynechá žádnou položku. Když ceny v dokumentu nejdou spolehlivě přečíst, asistent to řekne a výběr si nedomýšlí.",
+          "en": "Questions that select by price (“which services cost more than CZK 1,000”, “what is the most expensive”) are now calculated by the app straight from the price list text — the answer leaves no item out. When prices in a document cannot be read reliably, the assistant says so instead of guessing."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky na schůzky v minulém čase („kolik hodin schůzek jsem měl tento měsíc“) počítají jen schůzky, které už proběhly; otázky na budoucnost („co mě ještě čeká“) jen ty naplánované.",
+          "en": "Questions about meetings in the past tense (“how many hours of meetings did I have this month”) count only meetings that have already taken place; questions about the future (“what is still ahead”) count only the scheduled ones."
+        },
+        {
+          "type": "improved",
+          "cs": "Pod odpovědí se ukazují jen zdroje, ze kterých odpověď opravdu vychází. Na otázku „kolik dokumentů je v knihovně…“ asistent odpoví číslem a kartou knihovny, bez dlouhého výpisu dokumentů.",
+          "en": "Only the sources the answer actually relies on are shown below it. A question like “how many documents are in the library…” gets the number and the library card, without a long list of documents."
+        },
+        {
+          "type": "improved",
+          "cs": "Když na název z otázky sedí víc dokumentů (například dva provozní řády), asistent je vyjmenuje a odpoví k tomu, ke kterému se otázka vztahuje – nevybere tiše jen jeden.",
+          "en": "When the name in a question matches several documents (for example two operating rules), the assistant lists them and answers about the one the question refers to — it no longer silently picks just one."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když hledaný dokument ve firemních dokumentech není, asistent to řekne a pod odpověď nepřidá dokumenty, které se tématu jen podobají.",
+          "en": "When the document you are looking for is not in the company documents, the assistant says so and no longer adds documents that are only similar to the topic below the answer."
+        },
+        {
+          "type": "fixed",
+          "cs": "Účet bez poštovní schránky dostane na otázku po e-mailu pravdivou odpověď – že schránku nemá –, ne „v e-mailech jsem nic nenašla“.",
+          "en": "An account without a mailbox now gets a truthful answer to an e-mail question — that it has no mailbox — instead of “I found nothing in your e-mails”."
+        },
+        {
+          "type": "improved",
+          "cs": "U ročníků téhož dokumentu (například ceník 2025 a 2026) asistent rovnou odpoví z nejnovějšího a nevypisuje všechny shody názvu. Odpovědi zdůvodňuje údaji z dokumentů.",
+          "en": "For yearly editions of the same document (for example the 2025 and 2026 price lists) the assistant answers straight from the newest one instead of listing every match on the name. It justifies answers with details from the documents."
+        },
+        {
+          "type": "improved",
+          "cs": "V Dohledu nad konverzacemi správce u odpovědi vidí, co spočítala aplikace (výběr podle ceny, součet schůzek), a jestli to odpověď uvedla.",
+          "en": "In Conversation oversight the administrator now sees what the app calculated for an answer (price selection, meeting totals) and whether the answer stated it."
+        },
+        {
+          "type": "improved",
+          "cs": "Na otázku „Odkud to je?“ po počtu nebo souhrnu asistent řekne, že číslo spočítala aplikace z výsledků hledání, a ukáže prohledaná místa. Za zdroj čísla už nevydává náhodný dokument.",
+          "en": "When you ask “Where is this from?” after a count or summary, the assistant explains that the app calculated the number from search results and shows the places it searched. It no longer presents an unrelated document as the source of the number."
+        },
+        {
+          "type": "improved",
+          "cs": "Zřejmý úkol asistent rovnou udělá – zjevný překlep opraví, chybějící podobu zvolí rozumně – a upřesnění nabídne až za výsledkem. Když nic nenajde, řekne, co a kde hledal, a místo vyptávání nabídne jedno konkrétní hledání.",
+          "en": "The assistant now does an obvious task right away — it fixes an obvious typo and picks a sensible default — and offers refinements after the result. When it finds nothing, it says what and where it searched and offers one specific search instead of asking you questions."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky na schůzky a poštu za období řečené slovy („za posledních 14 dní“, „tento týden“, „minulý měsíc“, „zítra“) počítají přesně s tímto obdobím a součet hodin spočítá aplikace. Do odpovědi na minulé schůzky se už nepřičítají schůzky, které teprve budou.",
+          "en": "Questions about meetings and mail for a period given in words (“in the last 14 days”, “this week”, “last month”, “tomorrow”) now use exactly that period, and the app calculates the total hours. Answers about past meetings no longer add meetings that are still to come."
+        },
+        {
+          "type": "fixed",
+          "cs": "Krátký anglický doplněk v české konverzaci („a internal documents“) už nepřepne odpověď do angličtiny. Celá anglická otázka dostane odpověď anglicky jako dosud.",
+          "en": "A short English addition in a Czech conversation no longer switches the answer to English. A full English question is still answered in English."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka „Která služba je nejdražší?“ hledá podle tématu a nejdražší položku vybere aplikace z ceníku. Dokumenty jiného názvu („Plán provozu“ u otázky na „Provozní řád“) se už nenabízejí jako dokumenty stejného názvu.",
+          "en": "A question like “Which service is the most expensive?” now searches by topic and the app picks the most expensive item from the price list. Documents with a different name (an operations plan when you ask for the operating rules) are no longer offered as documents with the same name."
+        },
+        {
+          "type": "improved",
+          "cs": "Pokyn „Najdi …“ asistent vždy hledá v dokumentech organizace, i když téma zní obecně nebo má překlep. Pokyn bez vlastního tématu („prohledej interní dokumenty“) hledá téma předchozí otázky místo doptávání.",
+          "en": "An instruction like “Find …” now always searches your organization’s documents, even when the topic sounds general or has a typo. An instruction without its own topic (“search the internal documents”) searches the topic of the previous question instead of asking you what to look for."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pokyn „Ověř to“ po počtu dokumentů asistent splní tak, že počet spočítá znovu. Už neodpovídá z ukázkových dokumentů, které byly u čísla jen jako příklad, a nežádá vás o upřesnění.",
+          "en": "“Verify that” after a document count now makes the assistant count again. It no longer answers from the sample documents that were shown next to the number only as examples, and it does not ask you to clarify."
+        },
+        {
+          "type": "fixed",
+          "cs": "Delší úkoly, například výstup pro tisk nebo podrobný návod, už nekončí po pár větách. AI služba 1.15.2 nechává modelu na přemýšlení rezervu i při běžné úrovni, takže na samotnou odpověď zbude místo.",
+          "en": "Longer tasks, such as print-ready output or a detailed guide, no longer stop after a few sentences. AI service 1.15.2 leaves the model room to think even at the standard level, so there is space left for the answer itself."
+        },
+        {
+          "type": "fixed",
+          "cs": "Asistentka o sobě píše vždy v ženském rodě („našla jsem“, „připravila jsem“), i když se model přeřekne. Text v uvozovkách, citace, kód a dopis psaný vaším jménem zůstávají beze změny.",
+          "en": "The Czech assistant now always refers to herself in the feminine form, even when the model slips. Quoted text, citations, code and a letter written on your behalf stay unchanged."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka na knihovny webu nebo na počet dokumentů v pojmenované knihovně dostane výpis a počty z aplikace i ve chvíli, kdy je AI služba přetížená. Dřív se v takové chvíli hledalo v textech dokumentů a odpověď počty neměla. Výpis knihoven nově řekne, že systémové knihovny (Prostředky webu, Knihovna stylů, Šablony formulářů) nevypisuje.",
+          "en": "A question about the site’s libraries or the number of documents in a named library now gets the list and counts from the app even when the AI service is busy. Before, such a moment led to a search in document texts and the answer had no counts. The list of libraries now says that system libraries (Site Assets, Style Library, Form Templates) are not listed."
+        },
+        {
+          "type": "improved",
+          "cs": "Dohled nad konverzacemi u odpovědi ukáže, proč pomocný krok AI selhal (vypršel čas, chyba služby, nečitelný výstup) a jak dlouho plánování trvalo. Stejně tak u přeřazení nálezů, dotazu do pošty a kalendáře a výpočtu nad tabulkami.",
+          "en": "Conversation oversight now shows why a supporting AI step failed (timed out, service error, unreadable output) and how long planning took. The same applies to re-ranking results, the query to mail and calendar, and calculations over tables."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na otázku „kolik dokumentů je v knihovně“ asistent odpoví přesným počtem souborů, které v knihovně vidíte – bez složek a položek, ke kterým nemáte přístup – a umí ho rozepsat podle typu souboru (Word, PDF…).",
+          "en": "When you ask how many documents a library holds, the assistant gives the exact number of files you can see there — without folders or items you have no access to — and can break it down by file type (Word, PDF…)."
+        },
+        {
+          "type": "improved",
+          "cs": "Na otázku, kde dokument najdete, asistent uvede web, knihovnu i složku, ne jen název webu.",
+          "en": "When you ask where to find a document, the assistant names the site, the library and the folder, not just the site."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky na „poslední“ nebo „nejnovější“ zápis, ceník či poradu dostanou odpověď z dokumentu s nejnovějším datem – i když bylo víc dokumentů nahraných ve stejný den, rozhoduje datum v jejich názvu.",
+          "en": "Questions about the “last” or “latest” minutes, price list or meeting are answered from the document with the newest date — even when several documents were uploaded the same day, the date in their name decides."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se otázka týká tématu, ke kterému máte ve firemním SharePointu dokument, asistent hledání ve firemním obsahu zapne sám, i když se ptáte jen „kdy potřebuji VPN?“ nebo chcete odpověď rovnou jako e-mail či odrážky.",
+          "en": "When a question is about a topic your company SharePoint has a document on, the assistant switches on company content search by itself — even for a short question like “when do I need VPN?” or when you want the answer as an email or bullet points."
+        },
+        {
+          "type": "fixed",
+          "cs": "Doplňující otázka po odpovědi s jediným zdrojem („Odkud to je?“, „Kdo ho napsal?“) se týká právě toho dokumentu a asistent kvůli ní nehledá znovu.",
+          "en": "A follow-up question after an answer with a single source (“Where is this from?”, “Who wrote it?”) refers to that document, and the assistant does not search again."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když hledání ve firemním obsahu selže, hláška je v jazyce vaší otázky a u dočasného výpadku řekne, že stačí to zkusit znovu.",
+          "en": "When company content search fails, the message is in the language of your question, and for a temporary outage it says that trying again is enough."
+        },
+        {
+          "type": "fixed",
+          "cs": "Asistent už nepíše „nic jsem nenašla“, když hledaný dokument existuje a jen jeho název nenese celou otázku – například „Provozní řád skladu“ na otázku po pracovní době ve skladu. Chybějící slovo si v dokumentu ověří, místo aby nález zahodil.",
+          "en": "The assistant no longer answers “I found nothing” when the right document exists but its name does not carry the whole question — such as the warehouse operating rules for a question about warehouse working hours. It checks the missing word in the document instead of dropping the result."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na doplňující otázku „Odkud to je?“ po odpovědi, která citovala dokument, asistent ten dokument jmenuje – už netvrdí, že minulá odpověď žádný zdroj neměla.",
+          "en": "When you follow up with “Where is that from?” after an answer that cited a document, the assistant names that document — it no longer claims the previous answer had no source."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky typu „Kdy byla poslední porada vedení?“ hledají podle tématu, ne podle slov „poslední“ nebo „proběhla“ – zápisy z porad se tak najdou, nejnovější vybere aplikace podle data a odpověď uvede den, kdy se porada konala – ne termín příští porady ze zápisu.",
+          "en": "Questions such as “When was the last management meeting?” search by topic, not by words like “last” or “previous” — meeting minutes are found, the newest one is picked by date, and the answer gives the day the meeting took place — not the next meeting date from the minutes."
+        },
+        {
+          "type": "fixed",
+          "cs": "Počet souborů v knihovně sedí i tehdy, když knihovnu jmenujete v jiném tvaru – „Kolik je ve Firemních dokumentech wordových souborů?“ spočítá přímo tu knihovnu, ne jen nalezené dokumenty.",
+          "en": "The file count of a library is correct even when you name the library in another grammatical form — the assistant counts that library directly, not just the documents it happened to find."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka, na kterou má firma vlastní návod (například „Kdy potřebuji VPN?“), dostane odpověď z firemního dokumentu, ne obecnou radu – když je SharePoint zapnutý a otázka má vlastní téma, asistent hledá vždy a obecně odpoví jen tehdy, když k tématu nic nenajde.",
+          "en": "A question your company has its own guide for (such as “When do I need VPN?”) is answered from the company document, not with generic advice — when SharePoint is on and the question has its own topic, the assistant always searches and answers generally only when it finds nothing on the topic."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na otázku „Ceník servisu“ asistent odpovídá z ceníku servisních služeb, ne z registrovaného seznamu jiného ceníku – seznam se přiloží jen tehdy, když se tématu otázky opravdu týká.",
+          "en": "When you ask for the service price list, the assistant answers from the service price list document, not from a registered list holding a different price list — the list is added only when it really relates to the question."
+        },
+        {
+          "type": "fixed",
+          "cs": "Asistent spolehlivěji najde firemní dokument k otázce na pojmenovanou akci nebo program („Jak funguje soutěž Do práce na kole?“) i k otázce s činností („Jak se zaregistruji…?“ najde návod o registraci). Na holý výpočet („Kolik je 15 % z 2 400?“) odpoví rovnou, bez hledání ve firemním obsahu.",
+          "en": "The assistant finds the company document more reliably for questions about a named event or programme (such as a “Bike to Work” challenge) and for questions about an action (“How do I register…?” finds the registration guide). A plain calculation is answered directly, without searching company content."
+        },
+        {
+          "type": "fixed",
+          "cs": "Dokument, jehož název přesně odpovídá názvu z otázky, se do odpovědi dostane vždy. Navazující prosba („Shrň mi to do tří odrážek“) po odpovědi bez zdrojů hledá dál k původnímu tématu. Počet souborů v knihovně „Dokumenty“ sedí i tehdy, když se v SharePointu jmenuje anglicky „Documents“.",
+          "en": "A document whose name exactly matches the name in your question always makes it into the answer. A follow-up request (“Summarize it in three bullet points”) after an answer without sources keeps searching for the original topic. The file count of the default document library is correct whichever language its name is shown in."
+        },
+        {
+          "type": "improved",
+          "cs": "Průvodce s hlasem v Nastavení ukáže i přepínač Upřednostnit zdroje podle témat dotazů a v Přehledu využití vysvětlí, jak z mezery ve znalostech rovnou založit téma dotazů.",
+          "en": "The voice guide in Settings now also shows the Prefer sources by query topic switch, and in the Usage overview it explains how to create a query topic straight from a knowledge gap."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka položená anglicky najde i firemní dokument psaný česky, i když se jeho název liší od doslovného překladu otázky.",
+          "en": "A question asked in English also finds a company document written in Czech, even when its title differs from a literal translation of the question."
+        },
+        {
+          "type": "fixed",
+          "cs": "Anglická otázka na firemní akci nebo program (třeba soutěž) najde český dokument i tehdy, když se dá zodpovědět i obecně. Otázka na dokumenty k pojmenovanému programu ukáže dokumenty k němu, ne výpis naposledy změněných.",
+          "en": "An English question about a company event or programme (such as a challenge) finds the Czech document even when it could also be answered in general terms. A question about documents for a named programme shows the documents about it, not a list of recently changed ones."
+        },
+        {
+          "type": "fixed",
+          "cs": "Shrnutí navazující na předchozí odpověď („shrň mi to do tří odrážek“) má pod sebou karty dokumentů, ze kterých vychází. Otázka na počet souborů v knihovně pojmenované v jiném tvaru („Kolik je ve Firemních dokumentech wordových souborů?“) dostane číslo spolehlivě. Na „Odkud to je?“ má odpověď kartu dokumentu, ze kterého vychází.",
+          "en": "A summary that follows up on the previous answer (“sum it up in three bullet points”) shows the cards of the documents it is based on. A question about the number of files in a library named in a different grammatical form reliably gets the number. The answer to “Where is this from?” shows the card of the document it is based on."
+        },
+        {
+          "type": "fixed",
+          "cs": "Návod, který cituje stránku dokumentu ve tvaru „strana 3 z 9“ nebo kapitolu, má pod sebou kartu dokumentu – dřív zůstala citace nerozpoznaná a karta chyběla.",
+          "en": "Instructions that cite a document page as “page 3 of 9” or a chapter show the document card underneath — previously the citation went unrecognised and the card was missing."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázky položené volně, jak je člověk řekne („Kdy se fasují hygienické prostředky?“, „Můžu si objednat oběd, i když nemám na kontě peníze?“), najdou firemní stránku k tématu – dřív slovesa a spojky otázky přebila téma a odpověď byla „nenašla jsem“. Úkoly na podobu odpovědi („Udělej tabulku výplatních termínů…“, „Shrň do tří odrážek…“) se teď opírají o firemní dokumenty.",
+          "en": "Questions asked casually, the way people say them, find the company page on the topic — previously the verbs and conjunctions of the question outweighed the topic and the answer was “I didn’t find anything”. Requests about the form of the answer (“Make a table of pay dates…”, “Sum up in three bullet points…”) now rely on company documents."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se k otázce nic nenajde, odpověď to řekne a poradí, na koho se v organizaci obrátit – nepíše obecný postup, který by se dal splést s firemním pravidlem. Otázky v němčině a polštině dostanou celou odpověď v jazyce dotazu.",
+          "en": "When nothing is found for a question, the answer says so and suggests whom to contact in the organisation — it no longer writes a generic procedure that could be mistaken for a company rule. Questions in German and Polish get the whole answer in the language of the question."
+        },
+        {
+          "type": "fixed",
+          "cs": "Prosba o e-mail nebo zprávu s firemním údajem („Napiš kolegům, jakou má sklad pracovní dobu“) i otázka o práci položená jako běžná rada vyhledá údaj ve firemních dokumentech – dřív přišla prázdná šablona nebo obecná rada. Volně položené otázky najdou správnou stránku i tehdy, když se ptají jinými slovy, než jaká jsou v dokumentu. Když nalezené dokumenty na otázku neodpovídají, odpověď to řekne a nepřidá obecný postup. Otázka na poslední poradu nebo jiný dokument z řady („Kdy se naposledy sešlo vedení?“) vybere nejnovější podle data, i když jeho název otázce odpovídá méně.",
+          "en": "A request for an e-mail or message with a company detail (“Write to colleagues what the warehouse opening hours are”) and a work question phrased as everyday advice now look the detail up in company documents — previously they got an empty template or general advice. Casually worded questions find the right page even when they use different words than the document. When the documents found do not answer the question, the answer says so and adds no generic procedure. A question about the latest meeting or another document in a series (“When did the management last meet?”) picks the newest one by date, even when its title matches the question less closely."
+        },
+        {
+          "type": "fixed",
+          "cs": "Výčet („Jaké nové benefity jsme letos zavedli? Vypiš je.“) vezme všechny dokumenty k tématu, ne jen ten, ve kterém náhodou stojí stejné sloveso. Když hledání najde k otázce jediný dokument, přidá k němu i další dokumenty ke stejnému tématu, aby odpověď nestála na náhodném výběru. Otázka na práci, směnu, sklad nebo služební auto se vždy nejdřív podívá do dokumentů organizace, i když zní jako běžná rada.",
+          "en": "A listing request (“Which new benefits did we introduce this year? List them.”) now takes all documents on the topic, not only the one that happens to use the same verb. When the search finds a single document for a question, it adds other documents on the same topic so the answer does not depend on a random pick. A question about work, a shift, the warehouse or a company car always checks the organization's documents first, even when it sounds like everyday advice."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka na práci položená jako běžná rada („Kolik vody bych měl v práci za směnu vypít?“) odpoví z nalezeného firemního předpisu, i když ten se jmenuje jinak, než se ptáte. Dotaz na knihovnu v jiném tvaru („Kolik je ve Firemních dokumentech wordových souborů?“) najde správnou knihovnu. Otázka položená jinými slovy než dokument („…když si zákazník stěžuje na vadné zboží“) najde dokument podle výkladu otázky. Koncept e-mailu z firemních údajů ukazuje, ze kterého dokumentu údaje jsou.",
+          "en": "A work question phrased as everyday advice (“How much water should I drink during a shift at work?”) is answered from the company rule that was found, even when its title uses different words. A question naming a library in a different grammatical form finds the right library. A question worded differently from the document (“…when a customer complains about faulty goods”) finds the document by the meaning of the question. An e-mail draft built from company details shows which document the details come from."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka s hovorovým slovem, které v dokumentech není („Dá se na služební cestě proplatit ubytování…?“), najde předpis k tématu (cestovní náhrady) a odpoví z něj. Otázka položená jinými slovy než dokument najde i dokument, ze kterého hledání ukáže jen krátký úryvek.",
+          "en": "A question using a colloquial word that the documents do not contain (“Can accommodation on a business trip be reimbursed…?”) finds the rule on the topic (travel expenses) and answers from it. A question worded differently from the document also finds a document for which search shows only a short excerpt."
+        },
+        {
+          "type": "improved",
+          "cs": "Konverzace uživatelů (dohled správců): Cesta dotazu u odpovědi ukazuje navíc použitý model, časy jednotlivých kroků, délku odpovědi v tokenech, ukončení limitem délky a verzi aplikace. Rozbalovací Dokumenty vypíší použité dokumenty i ty, které asistent našel a vyřadil, s důvodem. Tlačítko Kopírovat zkopíruje záznam pro prošetření odpovědi, bez textu odpovědi i dokumentů.",
+          "en": "User conversations (admin oversight): the Query route under an answer now also shows the model used, the time of each step, the answer length in tokens, an end at the length limit and the app version. The expandable Documents list shows the documents used and those the assistant found and dropped, with the reason. The Copy button copies the record for investigating the answer, without the answer text or document content."
+        },
+        {
+          "type": "fixed",
+          "cs": "Součet z kalendáře platí: když odpověď uvede jiný počet schůzek nebo jinou celkovou dobu, než spočítala aplikace, doplní pod ni správné číslo. Pokyn „vyhledej znovu“ nebo „najdi“ ve vašich zdrojích hledá vždy a asistent netvrdí, že hledal, když hledání neproběhlo. „Posledních 5 souborů na OneDrivu“ vypíše nejnovější soubory. Soubor zmíněný názvem („Kalkulace.xlsx“) asistent hledá rovnou – i v OneDrivu kolegy, který vám ho poslal do chatu Teams. Hledání v poště a Teams zkusí při prázdném výsledku i jednotlivá slova a „poslední e-mail od …“ vrací opravdu nejnovější zprávu.",
+          "en": "Calendar totals hold: when an answer states a different number of meetings or total time than the app counted, the correct figure is added below it. “Search again” or “find” in your sources always runs a search, and the assistant no longer claims it searched when no search took place. “The last 5 files on OneDrive” lists the newest files. A file mentioned by name (“Calculation.xlsx”) is searched for straight away — also in the OneDrive of a colleague who sent it to you in a Teams chat. Mail and Teams searches retry with single words when nothing is found, and “the last e-mail from …” returns the newest message."
+        },
+        {
+          "type": "new",
+          "cs": "SharePoint asistent: nad seznamem nebo knihovnou ukáže a nechá přepnout nastavení – verze a jejich počet, schvalování, kdo vidí rozpracované, rezervaci a zobrazení ve výsledcích hledání. Před uložením řekne, co se tím stane a co pak nepůjde vrátit. Novou úlohou přidá seznam nebo knihovnu do navigace webu. Obrazovka Moje zásahy ukazuje každou změnu, kterou asistent v SharePointu na váš pokyn provedl, i tlačítko Vrátit; totéž je přímo v kartě u zobrazení, barev, sloupců, nastavení i navigace. Když tutéž věc mezitím změnil někdo jiný, asistent se před vrácením zeptá.",
+          "en": "SharePoint assistant: for a list or library it shows the settings and lets you switch them — versions and how many to keep, approval, who sees drafts, check-out and appearing in search results. Before saving it tells you what will happen and what cannot be undone afterwards. A new task adds the list or library to the site navigation. The My changes screen shows every change the assistant made in SharePoint at your request, with an Undo button; the same button is right on the card for views, colors, columns, settings and navigation. If someone else changed the same thing in the meantime, the assistant asks before undoing."
+        },
+        {
+          "type": "new",
+          "cs": "Snímek obrazovky vložíte do pole zprávy klávesami Ctrl+V – přiloží se jako obrázek stejně jako nahraný soubor. Text ze schránky se vkládá jako dřív.",
+          "en": "Paste a screenshot into the message box with Ctrl+V — it is attached as an image, just like an uploaded file. Text from the clipboard is pasted as before."
+        },
+        {
+          "type": "fixed",
+          "cs": "Firemní znalosti (SharePoint), které odznačíte ve Zdrojích ještě před první zprávou, se po odeslání do nové konverzace samy nevrátí.",
+          "en": "Company knowledge (SharePoint) that you untick in Sources before the first message is no longer switched back on in the new conversation after sending."
+        },
+        {
+          "type": "improved",
+          "cs": "Hranice zdrojů (odpovídat jen z povolených míst) omezuje jen SharePoint. Váš OneDrive je – stejně jako pošta – vaše vlastní data a řídí se výběrem Zdrojů v konverzaci, takže s hranicí už nevypadne. Soubory označené „mimo AI“ se vynechají dál.",
+          "en": "The source boundary (answer only from allowed places) now restricts SharePoint only. Your OneDrive — like your mail — is your own data and follows the Sources picker in the conversation, so it is no longer left out under the boundary. Files marked “not for AI” are still left out."
+        },
+        {
+          "type": "new",
+          "cs": "Správce může v Nastavení aplikace → Obecné zapnout „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“. Kdo si aplikaci zmenší, tomu se příště otevře zmenšená.",
+          "en": "Admins can turn on “Open the app maximized for all users” in App settings → General. Anyone who shrinks the app gets it shrunk next time."
+        },
+        {
+          "type": "fixed",
+          "cs": "Důkladná rešerše prohledá i poštu, kalendář, Teams a OneDrive, když je máte v konverzaci zapnuté – dřív hledala jen ve Firemních znalostech. V poště hledá podle krátkých výrazů, jako je jméno firmy, a ve zprávě uvádí jen zdroje, ze kterých opravdu čerpala.",
+          "en": "Deep research now also searches mail, calendar, Teams and OneDrive when they are switched on in the conversation — before, it searched Company knowledge only. In mail it searches by short terms such as a company name, and the report lists only the sources it actually drew on."
+        },
+        {
+          "type": "new",
+          "cs": "Upravit sloupec – asistent změní existující sloupec seznamu nebo knihovny podle popisu: název, popis, povinnost, výchozí hodnotu, nové volby nebo index. Karta ukáže před → po a u povinnosti i počet položek, které sloupec zatím nemají vyplněný; změnu jde vrátit a zapíše se do Mých zásahů.",
+          "en": "Edit a column — the assistant changes an existing list or library column from your description: name, description, required, default value, new choices or an index. The card shows before → after and, when making it required, how many items don’t have it filled in yet; the change can be undone and is recorded in My changes."
+        },
+        {
+          "type": "new",
+          "cs": "Založit složky – asistent založí v knihovně nebo seznamu složky po měsících či čtvrtletích roku, nebo podle výčtu názvů. Strom uvidíte předem, co už existuje, přeskočí; rozpoznané pravidlo nestojí AI úkon. Prázdné složky jde zase odebrat a zásah se zapíše do Mých zásahů.",
+          "en": "Create folders — the assistant creates folders in a library or list by month or quarter of a year, or from a list of names. You see the tree first and existing folders are skipped; a recognised rule costs no AI action. Empty folders can be removed again and the change is recorded in My changes."
+        },
+        {
+          "type": "new",
+          "cs": "Co umím se SharePointem – rozcestník všech akcí se SharePointem po skupinách, s hledáním a se štítky, jestli návrh stojí AI úkon a jestli půjde vrátit. V plovoucím asistentovi ho otevře ikona mřížky nebo „/“ v prázdném poli a nabídne jen to, co na daném místě smíte; v aplikaci je ikona v hlavičce konverzace a klik otevře úlohu rovnou v Prompt Studiu.",
+          "en": "What I can do in SharePoint — a menu of every SharePoint action, grouped and searchable, with labels showing whether a proposal costs an AI action and whether it can be undone. In the floating assistant the grid icon or “/” in an empty box opens it and offers only what you may do in that place; in the app the icon is in the conversation header and a click opens the task straight in the Prompt Studio."
+        },
+        {
+          "type": "new",
+          "cs": "Zkontrolovat knihovnu – asistent projde knihovnu a ukáže, co by mohlo dělat potíže: vypnuté verze, přes 5 000 položek bez indexu, dlouhé cesty a hluboké složky, zapomenuté rezervace, položky s vlastními oprávněními a nevyplněné povinné sloupce. U každého nálezu řekne, čím ho opravit. Nic nemění a AI úkon nespotřebuje.",
+          "en": "Check a library — the assistant goes through a library and shows what could cause trouble: versions turned off, over 5,000 items without an index, long paths and deep folders, forgotten check-outs, items with their own permissions and empty required columns. For each finding it says how to fix it. It changes nothing and uses no AI action."
+        },
+        {
+          "type": "improved",
+          "cs": "Založení knihovny nebo seznamu ukáže předem náhled – jak bude vypadat seznam s ukázkovým řádkem, formulář a adresa výchozího zobrazení. Založený seznam se zapíše do Mých zásahů a dokud je prázdný, jde tlačítkem Vrátit přesunout do koše.",
+          "en": "Creating a library or list now shows a preview first — the list with a sample row, the form and the default view address. The new list is recorded in My changes and, while it is still empty, Undo moves it to the recycle bin."
+        },
+        {
+          "type": "fixed",
+          "cs": "Využití AI – v přehledu Po dnech sedí dny v týdnu s datem a týden začíná pondělím (dřív byl posunutý o den).",
+          "en": "AI usage — in By day, weekdays match their dates and the week starts on Monday (it was shifted by a day)."
+        },
+        {
+          "type": "improved",
+          "cs": "Zkontrolovat knihovnu přehledně ukáže i nastavení knihovny – historii verzí s počtem, podverze, schvalování, vynucenou rezervaci, kdo vidí koncepty a zda je knihovna ve výsledcích hledání. Kdo smí knihovnu spravovat, změní nastavení rovnou z karty: odkaz Změnit přepne kartu na přepínače, uloží se až po potvrzení a jde vrátit.",
+          "en": "Check a library now also lays out the library settings — version history with its limit, minor versions, approval, required check-out, who sees drafts and whether the library shows in search results. People who can manage the library change them right from the card: Change switches the card to toggles, nothing is saved until you confirm, and it can be undone."
+        },
+        {
+          "type": "improved",
+          "cs": "Otázka na nastavení knihovny nebo seznamu („je v Dokumentech zapnuté schvalování?“) se odpoví živě ze SharePointu – věcně, s kartou nastavení a bez AI úkonu; dřív šla do hledání v dokumentech. Navazující otázka míří na tutéž knihovnu a pokyn („zapni schvalování“) rovnou připraví změnu ke schválení.",
+          "en": "A question about library or list settings (“is approval turned on in Documents?”) is now answered live from SharePoint — to the point, with a settings card and no AI action; it used to go to a document search. A follow-up goes to the same library, and an instruction (“turn on approval”) prepares the change for you to confirm."
+        },
+        {
+          "type": "improved",
+          "cs": "Denní limit, výjimky a Znalostní příprava platí pro celou firmu a jdou spravovat z kterékoli instalace AI Asistenta – změna se uloží tam, odkud ji AI služba čte. Na webu, kde je nemůžete měnit, je Nastavení ukáže jen ke čtení s odkazem. Firemní limit a počet odpovědí na všech webech bere aplikace přímo od AI služby. Web si může nastavit přísnější limit, který počítá jen odpovědi na tomto webu.",
+          "en": "The daily limit, its exceptions and Knowledge preparation apply to the whole company and can be managed from any AI Assistant installation — a change is saved where the AI service reads it. On a site where you cannot change them, Settings shows them read-only with a link. The app takes the company limit and the answers used across all sites straight from the AI service. A site can set a stricter limit that counts only answers on that site."
+        },
+        {
+          "type": "fixed",
+          "cs": "Výpis souborů z OneDrivu a další podklady z vašich zdrojů už neobsahují tutéž položku dvakrát – počet souborů v odpovědi sedí. AI Asistent také neříká, že prohledal celý soubor, když z hledání dostal jen úryvek; řekne, že to v dostupném úryvku nevidí, a nabídne soubor otevřít.",
+          "en": "OneDrive file lists and other material from your sources no longer contain the same item twice — the number of files in the answer is right. The AI Assistant also no longer says it searched a whole file when the search gave it only an excerpt; it says it can’t see it in the excerpt it has and offers to open the file."
+        },
+        {
+          "type": "improved",
+          "cs": "Prohlídku knihovny spustí i věta napsaná do pole, třeba „Zkontroluj knihovnu Smlouvy“ – dřív se spouštěla jen z nabídky „Co umím se SharePointem“. Náhled nového seznamu ukazuje ve sloupci Název ukázkovou položku místo jména seznamu.",
+          "en": "You can now start a library check-up by typing, for example “Check the Contracts library” — before, it started only from “What I can do with SharePoint”. The new-list preview shows a sample item in the Title column instead of the list name."
+        },
+        {
+          "type": "fixed",
+          "cs": "Plovoucí okno AI Asistenta ukazuje stejný denní limit jako aplikace – firemní limit, případně přísnější limit webu, a počet odpovědí použitých dnes na všech webech.",
+          "en": "The floating AI Assistant window shows the same daily limit as the app — the company limit, or a stricter site limit, and the answers used today across all sites."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když hledání v SharePointu vrátilo i soubory z OneDrivu, mohla se stránka uprostřed odpovědi sama znovu načíst. To se už neděje.",
+          "en": "When a SharePoint search returned OneDrive files as well, the page could reload itself in the middle of an answer. This no longer happens."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka na poslední nebo nejnovější dokument z řady (například poslední zápis z porady) už nekončí odpovědí, že se nic nenašlo, když ve firmě mezitím někdo upravil jiné soubory se stejnými slovy.",
+          "en": "A question about the last or latest document in a series (for example the most recent meeting minutes) no longer ends with a nothing-found answer just because other files containing the same words were edited in the meantime."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na otázku k firemním dokumentům už asistent neodpoví jen technickou značkou v hranatých závorkách. Stávalo se to u některých jazykových modelů; hledání v SharePointu se teď spustí, jak má.",
+          "en": "A question about company documents no longer gets a bare technical marker in square brackets as the answer. This happened with some language models; the SharePoint search now starts as it should."
+        },
+        {
+          "type": "improved",
+          "cs": "Odpovědi z firemních dokumentů pracují s větší částí dlouhého dokumentu: asistent si z něj vybere pasáže k otázce (i u příloh a souborů vybraných v knihovně), ne jen jeho začátek. Ví, jestli má celý text, nebo jen výběr, a u výběru netvrdí, že v dokumentu něco není.",
+          "en": "Answers from company documents use more of a long document: the assistant picks the passages relevant to the question (also for attachments and files selected in a library), not just the beginning. It knows whether it has the full text or only a selection, and with a selection it does not claim that something is missing from the document."
+        },
+        {
+          "type": "improved",
+          "cs": "Asistent přesně ví, jestli v daném kroku konverzace hledal ve firemních dokumentech, co a kde – netvrdí, že hledal, když nehledal. Dokument, který se nepodařilo otevřít, nahradí dalším nalezeným.",
+          "en": "The assistant knows exactly whether it searched company documents in a given turn, for what and where — it no longer claims to have searched when it did not. A document that cannot be opened is replaced with the next one found."
+        },
+        {
+          "type": "fixed",
+          "cs": "Otázka s obdobím („loni“, „letos“, „za poslední měsíc“) už nekončí odpovědí „nic jsem nenašla“ jen proto, že dokument v tom období nikdo neupravil: asistent hledá i mimo období a řekne, že podklad je z jiného období.",
+          "en": "A question with a period (“last year”, “this year”, “in the last month”) no longer ends with “I found nothing” just because nobody edited the document in that period: the assistant also searches outside the period and says the source is from a different time."
+        },
+        {
+          "type": "fixed",
+          "cs": "Navazující otázka na stránku SharePointu z minulé odpovědi čte obsah stránky, ne jen její kostru. Čísla na začátku hledaných výrazů („2026 výplatní termíny“, „3D tisk“) zůstávají a slova jako „poradit“ nebo „poradce“ už nespouštějí hledání přepisu schůzky v Teams.",
+          "en": "A follow-up question about a SharePoint page from the previous answer reads the page content, not just its frame. Numbers at the start of search terms (“2026 pay dates”, “3D printing”) are kept, and words like “advise” or “advisor” in Czech no longer trigger a Teams meeting transcript search."
+        },
+        {
+          "type": "improved",
+          "cs": "Záznam cesty odpovědi v Dohledu ukazuje, kolik času zabraly jednotlivé kroky – příprava, hledání, přeřazení, čtení dokumentů, zdroje uživatele, první znak odpovědi a celý krok konverzace.",
+          "en": "The answer route record in Supervision shows how long each step took — preparation, search, re-ranking, reading documents, user sources, the first character of the answer and the whole turn."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když se k dotazu ve firemních dokumentech nic nenajde, asistent to řekne jednou větou a nepíše obecný návod. Když správce v hranici zdrojů nepovolil žádné místo, asistent uvede tento důvod a nenabízí hledání, které nastavení nedovolí.",
+          "en": "When nothing is found in company documents, the assistant says so in one sentence and does not write generic instructions. When the source boundary allows no location, the assistant gives that reason and does not offer a search the settings do not allow."
+        },
         {
           "type": "new",
           "cs": "Slovník organizace (Nastavení › Znalosti organizace › Slovník): správce zapíše výrazy, které u vás znamenají totéž – zkratky, názvy poboček, hovorové tvary („OST“ = „Ostrava“). Kdo se zeptá kterýmkoli z nich, asistent hledá i podle ostatních a pod odpovědí (i nad seznamem výsledků hledání) to řekne řádkem „Hledala jsem i jako …“ s odkazem „Hledat bez slovníku“. Rozsah hledání ani hranici zdrojů slovník nerozšíří. Zkušební otázka ukáže výsledky se slovníkem a bez něj.",
