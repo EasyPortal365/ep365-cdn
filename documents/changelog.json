@@ -5,8 +5,38 @@
   "entries": [
     {
       "version": "1.18",
-      "date": "2026-12-05",
+      "date": "2026-12-12",
       "changes": [
+        {
+          "type": "improved",
+          "cs": "Schválení ve více krocích se dá doložit krok po kroku: v detailu dokumentu v oddílu Původ je u každého kroku, kdo ho předal dál podle historie verzí v SharePointu – a to už během schvalování. Když předání uložil někdo jiný, než uvádí záznam kroku, detail na to upozorní stejně jako u posledního schválení. Kde historie verzí záznam kroku nemá, stojí u kroku „Nelze ověřit“.",
+          "en": "Approval in several steps can now be traced step by step: in the document detail, the Origin section shows for each step who passed it on according to the SharePoint version history — already while the approval is running. If the hand-over was saved by someone other than the person in the step record, the detail points it out just as it does for the final approval. Where the version history does not hold the step record, the step says “Cannot be verified”."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data nově vyplní u kategorií pravidelnou revizi a pokyny pro vydavatele a u dokumentů vlastníka a oblasti – filtr podle oblastí i připomínky revize jde vyzkoušet hned. Vlastní číselník oblastí se nepřepisuje.",
+          "en": "Sample data now fill in a regular review and guidance for publishers on categories, and an owner and areas on documents — the area filter and review reminders can be tried right away. Your own list of areas is not overwritten."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data předvedou i číslování: schválené dokumenty kategorie HR dostanou číslo z číselné řady podle masky v Nastavení. „Smazat ukázková data“ odstraní i tuto řadu, pokud ji nepoužívá žádný váš dokument – vaše kategorie se stejným prefixem pak začne číslovat od jedničky.",
+          "en": "Sample data now show numbering too: approved documents in the HR category get a number from the number series according to the mask in Settings. “Delete the sample data” also removes this series unless one of your documents uses it — your category with the same prefix then starts numbering from one."
+        },
+        {
+          "type": "fixed",
+          "cs": "Verze aplikace, kterou správce připne v kartě Správa verzí, teď platí pro všechny zaměstnance – i pro ty, kdo nastavení aplikace nevidí. Dřív jim mohla běžet nejnovější verze místo připnuté.",
+          "en": "The app version an administrator pins in Version management now applies to every employee — including those who cannot see the app settings. Previously they could get the newest version instead of the pinned one."
+        },
+        {
+          "type": "fixed",
+          "cs": "Číslování dokumentů: druhý a každý další schválený dokument v kategorii s číselnou řadou už nekončí hláškou „současně schvaluje víc lidí“ a číslo dostane.",
+          "en": "Document numbering: the second and every further approved document in a category with a number series no longer fails with “several people are approving at the same time” and gets its number."
+        },
+        {
+          "type": "fixed",
+          "cs": "Počty v přehledech a nastavení mají správný tvar slova („1 soubor“, „3 položky“, „5 položek“).",
+          "en": "Counts in overviews and settings use the correct word form."
+        },
         {
           "type": "new",
           "cs": "Schválení ve více krocích: v kategorii zvolíte místo jednoho schvalovatele 2–3 kroky za sebou, třeba Kontrola → Schválení. Každý krok má svého schvalovatele nebo skupinu Entra ID, zástup na zvolené období a lhůtu, která upozorní. Mezikrok dokument předá dál, zveřejní ho až poslední krok. „Vrátit k přepracování“ v kterémkoli kroku pošle dokument vydavateli s důvodem a po opravě jde znovu od prvního kroku; stejně tak každá nová verze. Ve frontě Ke schválení vidí každý jen dokumenty, které čekají na jeho krok, se sloupcem Krok a termínem; detail dokumentu ukazuje průběh kroků i předchozí vrácení a připomínka jde lidem aktuálního kroku. Kategorie s jedním schvalovatelem fungují beze změny.",
