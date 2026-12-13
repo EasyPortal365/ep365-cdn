@@ -5,8 +5,58 @@
   "entries": [
     {
       "version": "1.31",
-      "date": "2026-12-02",
+      "date": "2026-12-13",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
+          "en": "Dates in forms follow the app format (e.g. 3. 12. 2026) instead of the browser settings, and can also be typed in."
+        },
+        {
+          "type": "fixed",
+          "cs": "Můj den ukazuje novinky ze sledovaných míst i tam, kde je nastavení Quick Actions v katalogu aplikací – čte odběry ze stejného místa, kam je Quick Actions ukládají.",
+          "en": "My day shows news from followed places also where the Quick Actions settings live in the app catalog — it reads follows from the same place Quick Actions stores them."
+        },
+        {
+          "type": "fixed",
+          "cs": "Návrh novinky s pomocí AI hledá podklady opravdu jen v povolených místech, i když v zadání uvedete adresu webu nebo knihovny – dřív ji hledání k povoleným místům přičetlo. Období jako „za poslední měsíc“ teď hledání skutečně omezí.",
+          "en": "Drafting news with AI now looks for sources only in the allowed places even when your request contains a site or library address — before, search added that address to the allowed places. A period such as “last month” now really limits the search."
+        },
+        {
+          "type": "improved",
+          "cs": "Návrh novinky s pomocí AI vybírá podklady přesněji: hledání pozná víc tvarů slov (například „objednávky“ i „objednávek“) a použije jen dokumenty, které se týkají tématu zadání. Dokument, který se shoduje jen v obecném slově jako „směrnice“ nebo „dokument“, už mezi podklady nepřibude.",
+          "en": "Drafting news with AI now picks sources more precisely: search recognises more word forms and uses only documents that match the topic of your request. A document that matches only a generic word such as “policy” or “document” is no longer added to the sources."
+        },
+        {
+          "type": "fixed",
+          "cs": "Karty v „Můj den“ (například rozpracované výkazy nebo požadavky čekající na řešitele) se ukážou i tehdy, když má seznam aplikace přes 5 000 odpovídajících záznamů – dřív v takové chvíli karta zmizela, právě když bylo na stole nejvíc práce.",
+          "en": "Cards in “My day” (such as draft timesheets or requests waiting for an agent) now appear even when the app list has more than 5,000 matching records — before, the card disappeared exactly when there was the most work waiting."
+        },
+        {
+          "type": "fixed",
+          "cs": "Úkoly v „Mé úkoly“ vidí, zakládají a dokončují všichni zaměstnanci, nejen členové intranetu. Úpravu provede Workplace sám, jakmile ho otevře správce. Hosté z jiných organizací přístup nedostanou.",
+          "en": "Everyone in the organisation can now see, create and complete tasks in “My tasks”, not only intranet members. Workplace makes the change itself the next time an administrator opens it. Guests from other organisations get no access."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data nesou u oznámení a rychlých odkazů i anglický překlad – po přepnutí jazyka je hned vidět, jak vícejazyčný obsah funguje.",
+          "en": "Sample data now include an English translation of announcements and quick links — switch the language to see multilingual content in action right away."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data předvedou i cílení: rychlý odkaz „Nástěnka oddělení“ je určený pro oddělení z vašeho profilu Microsoft 365, takže ho vidíte vy a kolegové z téhož oddělení. Když oddělení v profilu nemáte, vidí ho všichni.",
+          "en": "Sample data now show targeting too: the “Department board” quick link is meant for the department in your Microsoft 365 profile, so you and colleagues from the same department see it. If your profile has no department, everyone sees it."
+        },
+        {
+          "type": "fixed",
+          "cs": "Verze aplikace, kterou správce připne v kartě Správa verzí, teď platí pro všechny zaměstnance – i pro ty, kdo nastavení aplikace nevidí. Dřív jim mohla běžet nejnovější verze místo připnuté.",
+          "en": "The app version an administrator pins in Version management now applies to every employee — including those who cannot see the app settings. Previously they could get the newest version instead of the pinned one."
+        },
+        {
+          "type": "fixed",
+          "cs": "Počty v přehledech a nastavení mají správný tvar slova („1 soubor“, „3 položky“, „5 položek“).",
+          "en": "Counts in overviews and settings use the correct word form."
+        },
         {
           "type": "new",
           "cs": "Nová část Správa aplikace → Nasazení EP365: přehled aplikací EP365 na všech webech, ke kterým máte přístup – u každé aplikace verze datových struktur na webu a verze, kterou potřebuje kód, který web skutečně načítá. Čekající weby dorovnáte jedním tlačítkem Aktualizovat vše: přidávají se jen seznamy a sloupce, nic se nemaže, a zastavit jde po aktuálním webu. Název webu v tabulce otevře web v nové kartě.",
