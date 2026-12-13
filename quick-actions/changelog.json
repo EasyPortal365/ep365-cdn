@@ -5,8 +5,23 @@
   "entries": [
     {
       "version": "1.3",
-      "date": "2026-12-04",
+      "date": "2026-12-13",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Uložit jako PDF a Sloučit do PDF se po převodu zeptají, co s hotovým PDF: uložit do počítače, uložit do knihovny vedle původního souboru, nebo poslat e-mailem jako přílohu či jako odkaz. Při ukládání do knihovny si zvolíte název; když soubor téhož názvu už existuje, rozhodnete, jestli ho nahradit (nová verze), nebo uložit pod jiným názvem – nic se nepřepíše potichu. Po uložení jde PDF rovnou otevřít nebo zkopírovat odkaz. Kde v knihovně nemáte právo zápisu, volba to řekne předem; povinné sloupce, schvalování obsahu a rezervování dialog po uložení vysvětlí.",
+          "en": "Save as PDF and Merge into PDF now ask what to do with the finished PDF: save it to your computer, save it to the library next to the original file, or send it by email as an attachment or as a link. When saving to the library you choose the name; if a file with that name already exists, you decide whether to replace it (a new version) or save under a different name — nothing is overwritten silently. After saving, you can open the PDF or copy its link right away. Where you are not allowed to add files to the library, the option says so beforehand; required columns, content approval and check-out are explained after saving."
+        },
+        {
+          "type": "improved",
+          "cs": "Odeslat e-mailem teď vždy založí koncept ve vašem Outlooku – s odkazem na dokument, nebo s dokumentem v příloze až do 25 MB. Koncept se otevře v Outlooku na webu a najdete ho i ve složce Koncepty v Outlooku na počítači; doplníte příjemce a odešlete sami, nic se neodesílá automaticky. Stahování rozepsané zprávy jako souboru .eml i volba „kde zprávu otevřít“ jsou pryč. Koncept potřebuje správcem schválené oprávnění Mail.ReadWrite (stejné jako dosud pro přílohu v prohlížeči); bez něj nebo bez schránky Exchange Online akce řekne proč a nabídne nový e-mail s odkazem ve vašem poštovním programu.",
+          "en": "Send by email now always creates a draft in your Outlook — with a link to the document, or with the document attached, up to 25 MB. The draft opens in Outlook on the web and is also in the Drafts folder of Outlook on your computer; you add the recipients and send it yourself, nothing is sent automatically. Downloading the message as an .eml file and the choice of where to open the message are gone. The draft needs the Mail.ReadWrite permission approved by your administrator (the same one used for attachments in the browser so far); without it, or without an Exchange Online mailbox, the action says why and offers a new email with a link in your mail program."
+        },
+        {
+          "type": "new",
+          "cs": "Quick Actions mluví i německy – nabídka, dialogy, hlášky, předmět a text e-mailu i stránka správy. Uživatel s německým prostředím Microsoft 365 (Německo, Rakousko, Švýcarsko) ji dostane sám; správce ji může na stránce správy v sekci Jazyk nastavit i všem.",
+          "en": "Quick Actions now speaks German as well — the menu, dialogs, messages, the email subject and text, and the administration page. Users whose Microsoft 365 language is German (Germany, Austria, Switzerland) get it automatically; the administrator can also set it for everyone in the Language section of the administration page."
+        },
         {
           "type": "new",
           "cs": "Bez Workplace teď správce katalogu aplikací zvolí verzi Quick Actions pro celý tenant na kartě Správa verzí – stejně jako tenanty s Workplace. Volba vyžaduje nový balíček Quick Actions v katalogu aplikací (prosinec 2026); se starším balíčkem běží dál nejnovější vydaná verze.",
