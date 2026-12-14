@@ -5,8 +5,23 @@
   "entries": [
     {
       "version": "1.3",
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Koncept e-mailu (příloha i odkaz, i z dialogu Co s PDF) se v Outlooku na webu otevře rovnou k úpravě – příjemce a text píšete hned, bez klikání na tužku.",
+          "en": "The email draft (attachment or link, also from the What to do with the PDF dialog) opens in Outlook on the web ready to edit — you type the recipients and text right away, without clicking the pencil."
+        },
+        {
+          "type": "fixed",
+          "cs": "Po uložení PDF do knihovny (i při posílání odkazem) nabídne dialog tlačítko „Obnovit seznam“ – nový soubor pak v seznamu uvidíte hned. Sám se seznam neobnoví, abychom vám nepřenačetli stránku s rozdělanou prací.",
+          "en": "After the PDF is saved to the library (also when sending it as a link), the dialog offers a Refresh the list button so the new file appears in the list right away. The list is not refreshed automatically, so a page with unfinished work is never reloaded under you."
+        },
+        {
+          "type": "fixed",
+          "cs": "Dotaz, jestli soubor téhož názvu přepsat, nebo uložit pod jiným názvem, má nadpis podle zvolené cesty – „Uložit do knihovny“, nebo „Poslat e-mailem jako odkaz“.",
+          "en": "The question whether to replace a file with the same name or save under a different name is now titled after the chosen path — Save to the library, or Send by e-mail as a link."
+        },
         {
           "type": "new",
           "cs": "Uložit jako PDF a Sloučit do PDF se po převodu zeptají, co s hotovým PDF: uložit do počítače, uložit do knihovny vedle původního souboru, nebo poslat e-mailem jako přílohu či jako odkaz. Při ukládání do knihovny si zvolíte název; když soubor téhož názvu už existuje, rozhodnete, jestli ho nahradit (nová verze), nebo uložit pod jiným názvem – nic se nepřepíše potichu. Po uložení jde PDF rovnou otevřít nebo zkopírovat odkaz. Kde v knihovně nemáte právo zápisu, volba to řekne předem; povinné sloupce, schvalování obsahu a rezervování dialog po uložení vysvětlí.",
