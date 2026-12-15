@@ -5,8 +5,358 @@
   "entries": [
     {
       "version": "1.20",
-      "date": "2026-11-22",
+      "date": "2026-12-15",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Faktura se dá poslat zákazníkovi přímo z detailu: vyberete koncept do Outlooku (doladíte a odešlete sami), nebo odeslání rovnou po kontrole adresáta, předmětu a příloh. Adresa se předvyplní z fakturačního kontaktu firmy, text je česky, anglicky nebo německy a na faktuře pak vidíte, kdy a komu odešla; u firmy přibude záznam v aktivitách. PDF a ISDOC jdou uložit přímo k faktuře, takže je najde každý, kdo fakturu smí vidět, a je jasné, co zákazník dostal. Detail faktury je nově široký – vlevo souhrn dokladu, vpravo záložky Položky, Dokumenty, Odeslání a Historie – a předem řekne, jestli bude v PDF QR Platba, nebo co k ní v nastavení chybí. Do patičky PDF lze v Nastavení → Fakturační údaje doplnit vlastní řádek.",
+          "en": "An invoice can now be sent to the customer straight from its detail: choose a draft in Outlook (you finish and send it yourself) or direct sending after checking the recipient, subject and attachments. The address is prefilled from the company’s billing contact, the text is in Czech, English or German, and the invoice then shows when and to whom it was sent; the company gets an entry in its activities. The PDF and ISDOC can be saved to the invoice itself, so everyone allowed to see the invoice finds them and it is clear what the customer received. The invoice detail is now wide — a document summary on the left and the tabs Items, Documents, Sending and History on the right — and tells you in advance whether the PDF will carry a QR payment code or what is missing in settings. A custom line can be added to the PDF footer in Settings → Billing details."
+        },
+        {
+          "type": "fixed",
+          "cs": "Změna v detailu otevřeném z jiné obrazovky se hned ukáže: když nabídku (stejně tak kontakt nebo produkt) upravíte z detailu firmy, z Mého dne, z Pomocníka nebo z reportu, obrazovka pod ním se po uložení přenačte a další otevření ukáže uloženou fázi, ne stav z doby před úpravou. Uložení fungovalo i dřív, jen to tak nevypadalo – a návrat na původní fázi se pak nezapsal.",
+          "en": "A change made in a detail opened from another screen shows up right away: when you edit a deal (likewise a contact or product) from a company detail, My day, the Assistant or a report, the screen underneath reloads after saving and the next time you open it you see the saved stage, not the state from before the edit. Saving worked before too, it just did not look like it — and switching back to the original stage was then not saved."
+        },
+        {
+          "type": "improved",
+          "cs": "Finanční přehledy jsou jen bez DPH: na obrazovce Faktury zmizel přepínač na částky s DPH – dlaždice, souhrn, sloupec i řazení počítají vždy bez DPH, stejně jako Příjmy a reporty. Bez DPH jsou nově i faktury po splatnosti v Mém dni, v úloze upomínek Pomocníka a v bloku Tento týden fakturačního plánu. Částka s DPH zůstává tam, kde patří – v detailu dokladu, PDF, ISDOC a upomínce.",
+          "en": "Financial overviews are excl. VAT only: the Invoices screen no longer has the switch to amounts incl. VAT — the tiles, summary, column and sorting always use amounts excl. VAT, just like Revenue and the reports. Overdue invoices in My day, in the Assistant reminder task and in the This week block of the billing plan are now excl. VAT too. The amount incl. VAT stays where it belongs — in the document detail, PDF, ISDOC and the reminder."
+        },
+        {
+          "type": "improved",
+          "cs": "Diktát je vidět i na počítači: v „Zapsat schůzku“ u firmy, kontaktu i v Pomocníkovi se karta jmenuje „Poznámky nebo diktát“ a otevře zápis rovnou na poli pro diktát s osnovou, na co nezapomenout. Pod každým polem pro zápis schůzky – i v ručním zápisu aktivity – je nápověda: ve Windows 11 klávesy Win + H, na telefonu mikrofon na klávesnici. Hlas převádí na text Windows nebo telefon, do CRM přijde jen text.",
+          "en": "Dictation is now visible on a computer too: in “Log a meeting” on a company, a contact and in the Assistant the card is called “Notes or dictation” and opens the record right at the dictation field with the outline of what not to forget. Every field for a meeting record — including a manually logged activity — shows a hint: Win + H in Windows 11, the keyboard microphone on a phone. Windows or the phone turns your voice into text; only the text reaches the CRM."
+        },
+        {
+          "type": "new",
+          "cs": "Porada v Reportech: otázka „Co projít na poradě?“ je rozcestník pro týdenní, měsíční a čtvrtletní poradu – u každého bodu report, který se otevře s vybraným rozsahem a rovnou s aktuálním měsícem nebo čtvrtletím. Pod ním opatření z porad: kdo je řeší, do kdy a jak ověříme, že zabrala. Opatření jsou úkoly nové kategorie Opatření s vlastní záložkou v Úkolech.",
+          "en": "Team review in Reports: the question “What to go through in the team review?” is a guide for the weekly, monthly and quarterly review — each point is a report that opens with the selected scope and straight with the current month or quarter. Below it are the actions from reviews: who owns them, by when and how we will check they worked. Actions are tasks in the new Action category with their own tab in Tasks."
+        },
+        {
+          "type": "new",
+          "cs": "Definice fází: u fáze nabídky a kontaktu se ukáže, co fáze znamená – v jakém stavu je zákazník, co o něm víme, kdy postoupit dál a co dělat, když připravený není. Výchozí definice mají lead, příležitost, předložená nabídka, zakázka a ztráta; správce je upraví v Nastavení › Číselníky tlačítkem Definice.",
+          "en": "Stage definitions: deal and contact stages now show what the stage means — the customer’s state, what we know, when to move on and what to do if they are not ready. Lead, opportunity, proposal submitted, order and loss have default definitions; an admin edits them in Settings › Lists with the Definition button."
+        },
+        {
+          "type": "improved",
+          "cs": "Marže podle produktů: report „Jak si vedou jednotlivé produkty?“ má sloupec Marže – obrat produktu minus nákupní cena nabídky rozpočtená podle podílu produktu. Počítá se ze zakázek s vyplněnou nákupní cenou a report ukáže, z kolika. Testovací data mají nákupní cenu u většiny vyhraných zakázek, takže marži jde vyzkoušet hned.",
+          "en": "Margin by product: the report “How are the individual products doing?” has a Margin column — the product’s revenue minus the deal’s purchase price split by the product’s share. It is calculated from orders with a purchase price filled in, and the report shows from how many. The test data have a purchase price on most won orders, so you can try the margin right away."
+        },
+        {
+          "type": "new",
+          "cs": "Reporty po čtvrtletích a měsících: obchodní cyklus, důvody prohry a produkty mají vedle roku i volbu Čtvrtletí a Měsíc. Srovnáte je s předchozím obdobím, nebo se stejným obdobím loni – u sezónního obchodu férovější. U běžícího období je poznámka, že ještě běží.",
+          "en": "Reports by quarter and month: the sales cycle, loss reasons and products now offer Quarter and Month next to Year. Compare with the previous period or with the same period last year — fairer for seasonal business. A running period carries a note that it is still running."
+        },
+        {
+          "type": "new",
+          "cs": "Komu prohráváme: u prohrané nabídky s důvodem z kategorie Konkurence nabídne formulář nepovinné pole Konkurent. Report „Proč zákazníci nenakoupili?“ z toho ukáže, ke komu obchody odcházejí, a kolik prohraných s konkurencí konkurenta nemá. Seznam konkurentů upravíte v Nastavení › Číselníky.",
+          "en": "Who we lose to: for a lost deal with a reason in the Competition category the form offers an optional Competitor field. The report “Why did customers not buy?” shows where deals go and how many deals lost to competition have no competitor. Edit the list of competitors in Settings › Lists."
+        },
+        {
+          "type": "improved",
+          "cs": "Podtypy důvodů prohry: pojmenujete-li důvod „Kategorie: podtyp“ (třeba „Cena: nad rozpočet“), report ho sečte pod kategorii a řádek kategorie jde rozbalit na podtypy.",
+          "en": "Loss reason subtypes: name a reason “Category: subtype” (for example “Price: over budget”) and the report adds it up under the category; the category row expands into subtypes."
+        },
+        {
+          "type": "improved",
+          "cs": "Důvod odložení: odložená nabídka má vedle data dalšího kontaktu i povinný důvod – rozpočet na příští rok, čeká na interní rozhodnutí, jiná priorita, sezónnost nebo jiné (číselník jde upravit). Report „Kolik máme rozpracováno?“ podle něj rozdělí odložené nabídky. U starších odložených nabídek si ho formulář vyžádá při dalším uložení.",
+          "en": "Reason for postponing: a postponed deal now has a required reason next to the next contact date — budget next year, waiting for an internal decision, another priority, seasonality or other (the list can be edited). The report “How much do we have in progress?” splits postponed deals by it. For older postponed deals the form asks for it at the next save."
+        },
+        {
+          "type": "new",
+          "cs": "Řez v Reportech: vedle rozsahu zúžíte všechny reporty najednou podle zdroje, obchodní linie, produktu, segmentu firmy (odvětví, počet zaměstnanců, kraj) nebo štítku. Řezy jdou kombinovat a aktivní řez je vidět jako štítek s křížkem. Volba „bez štítku“ dovolí porovnat pilot nebo novou kampaň s ostatními obchody – postup je v nápovědě k Reportům.",
+          "en": "Cut in Reports: next to the scope you can narrow all reports at once by source, sales line, product, company segment (industry, employees, region) or tag. Cuts combine and the active cut shows as a tag with a cross. The “without tag” option lets you compare a pilot or a new campaign with the other deals — the steps are in the Reports help."
+        },
+        {
+          "type": "new",
+          "cs": "Report Kanály končí u peněz: pod konverzemi kontaktů podle zdroje nebo linie je nově tabulka „Až po peníze“ – kolik nabídek z kanálu vzniklo, kolik se vyhrálo, hodnota vyhraných v Kč a medián dní od vzniku nabídky do výhry.",
+          "en": "The Channels report now goes down to money: below the contact conversions by source or line there is a new “Down to money” table — how many deals came from the channel, how many were won, the won value in CZK and the median days from the deal being created to the win."
+        },
+        {
+          "type": "improved",
+          "cs": "Obchodní cyklus ukáže i medián (přepínač Průměr / Medián) a u každého úseku počet případů. Čísla z méně než 5 případů v cyklu, důvodech prohry, produktech a kanálech mají hvězdičku s vysvětlením, že jsou jen orientační.",
+          "en": "The sales cycle now also shows the median (Average / Median switch) and the number of cases for each part. Numbers based on fewer than 5 cases in the cycle, loss reasons, products and channels carry an asterisk explaining they are only indicative."
+        },
+        {
+          "type": "improved",
+          "cs": "Důvod prohry je u prohrané nabídky povinný – bez něj nabídku jako prohranou neuložíte ani nepřetáhnete do sloupce Prohráno. Volba „Odloženo na později“ z důvodů prohry zmizela, odložení je fáze Odloženo s datem dalšího kontaktu. Starší nabídky s tímto důvodem ho dál ukazují.",
+          "en": "A lost deal now requires a loss reason — without it you cannot save the deal as lost or drag it to the Lost column. The “Postponed” option is gone from the loss reasons; postponing is the Postponed stage with a next contact date. Older deals with this reason still show it."
+        },
+        {
+          "type": "fixed",
+          "cs": "Vrátit po zpracování schůzky vrátí kontaktu i datum posledního kontaktu. Dřív zůstalo posunuté na vrácenou schůzku, takže kontakt vypadal jako čerstvě obsloužený a chyběl ve follow-upech.",
+          "en": "Undo after processing a meeting now also restores the contact’s last contact date. Before, it stayed on the undone meeting, so the contact looked freshly handled and was missing from follow-ups."
+        },
+        {
+          "type": "new",
+          "cs": "Nadiktovat zápis po schůzce: v Mém dni má proběhlá schůzka vedle „Zpracovat schůzku“ i tlačítko „Nadiktovat zápis“. Otevře se rovnou pole pro diktát s osnovou, na co nezapomenout (o čem byla řeč, co zákazník potřebuje, co jsme slíbili, kdo rozhoduje, další krok), s počtem slov a upozorněním, když je textu málo. Na telefonu diktujete mikrofonem na klávesnici – CRM dostane jen text, zvuk se nenahrává. AI z textu připraví zápis, úkoly a návrhy změn a na telefonu jde z kroku Úkoly rovnou k uložení. Rozpracovaný diktát si pamatuje prohlížeč, takže se neztratí, když telefon zamknete. Tlačítko má i schůzka s hostem zvenku, kterého CRM ještě nezná – firmu nebo kontakt vyberete v prvním kroku.",
+          "en": "Dictate the record after a meeting: in My day a past meeting now has a “Dictate the record” button next to “Process the meeting”. It opens straight at a dictation field with an outline of what not to forget (what was discussed, what the customer needs, what we promised, who decides, the next step), a word count and a warning when there is little text. On a phone you dictate with the keyboard microphone — the CRM receives only text, no audio is recorded. AI prepares the record, tasks and suggested changes from the text, and on a phone the Tasks step leads straight to saving. The browser remembers an unfinished dictation, so it is not lost when you lock the phone. A meeting with an outside guest the CRM does not know yet has the button too — you choose the company or contact in the first step."
+        },
+        {
+          "type": "improved",
+          "cs": "Zapsat schůzku bez kalendáře: vedle dne zadáte i čas, kdy schůzka začala – dřív se ukládala vždy na 9:00. U dnešní schůzky je předvyplněná hodina před teď. Follow-up, který při zpracování schůzky přeskočíte, se neposílá a v Outlooku nevznikne prázdný koncept.",
+          "en": "Log a meeting without the calendar: next to the day you now enter the time the meeting started — before, it was always saved at 9:00. For today’s meeting the time is prefilled one hour before now. A follow-up you skip while processing a meeting is not sent, and no empty draft appears in Outlook."
+        },
+        {
+          "type": "improved",
+          "cs": "E-mail, který kontaktu odešlete z Outlooku, uvidíte v detailu kontaktu: panel Pošta z Outlooku v záložce E-maily ukazuje vedle přijaté i odeslanou poštu a jedním klikem ji zapíšete do CRM. Koncept připravený při zpracování schůzky se po odeslání zapíše do E-mailů kontaktu sám – při příštím otevření kontaktu.",
+          "en": "An e-mail you send a contact from Outlook now shows in the contact detail: the Mail from Outlook panel on the E-mails tab lists sent mail next to received mail, and one click logs it in the CRM. A draft prepared while processing a meeting is added to the contact’s E-mails automatically once sent — the next time you open the contact."
+        },
+        {
+          "type": "improved",
+          "cs": "Zpracovat schůzku, krok Follow-up: volba „Koncept v Outlooku“ nebo „Odeslat z CRM“ teď hned pod sebou říká, že se koncept vytvoří, nebo e-mail odešle, až po „Uložit do CRM“ v posledním kroku – dřív vypadala jako tlačítko, které má něco udělat hned.",
+          "en": "Process a meeting, Follow-up step: the “Draft in Outlook” or “Send from the CRM” choice now says right below it that the draft is created, or the e-mail sent, only after “Save to the CRM” in the last step — before, it looked like a button that should act at once."
+        },
+        {
+          "type": "new",
+          "cs": "V Nastavení → Obecné nastavíte adresu webu s aplikací AI Chat – stejně jako vazbu na Marketing. Hodí se, když AI Chat běží na jiném webu nebo web CRM není připojený k hubu; CRM pak nabídne zápis ze schůzky, doplnění kontaktu z textu a další pomoc AI. Pod polem je vidět, jestli CRM AI Chat našlo, a když ne, proč.",
+          "en": "In Settings → General you can set the address of the site with the AI Chat app — just like the link to Marketing. It helps when AI Chat runs on another site or the CRM site is not connected to a hub; CRM then offers meeting records, filling in a contact from text and other AI help. Below the field you see whether the CRM found AI Chat and, if not, why."
+        },
+        {
+          "type": "new",
+          "cs": "Zapsat schůzku umí i přepis z jiného nástroje: v kroku Podklad (nebo kartou „Vložit přepis“ u schůzky mimo kalendář) vložíte přepis ze Zoomu, Google Meet, souboru staženého z Teams nebo diktafonu a AI z něj připraví zápis, úkoly a návrhy změn stejně jako z přepisu z Teams. Když přepis obsahuje časy, půjde každou položku zápisu dohledat v přepisu. Přepis se do CRM neukládá, jen zápis.",
+          "en": "Log a meeting now also takes a transcript from another tool: in the Source step (or with the “Paste a transcript” card for a meeting outside the calendar) you paste a transcript from Zoom, Google Meet, a file downloaded from Teams or a voice recorder, and AI prepares the record, tasks and suggested changes just as from a Teams transcript. If the transcript has times, every record item can be traced in it. The transcript is not stored in the CRM, only the record is."
+        },
+        {
+          "type": "new",
+          "cs": "Kopírovat kontakt: v detailu kontaktu založíte dalšího člověka ze stejné firmy jedním klikem. Nový kontakt převezme firmu, obchodní linie se stavy, zákaznický status, kategorii, zdroj, vlastníka, obchodníky, štítky, poznámku a vlastní pole – vyplníte jen jméno, e-mail, telefon, pozici a LinkedIn. Souhlas ani oslovení se nekopírují.",
+          "en": "Copy contact: from a contact’s detail you add another person from the same company in one click. The new contact takes over the company, sales lines with their states, customer status, category, source, owner, sales reps, tags, note and custom fields — you fill in only the name, email, phone, position and LinkedIn. Consent and salutation are not copied."
+        },
+        {
+          "type": "new",
+          "cs": "Novou českou firmu najdete v ARES i podle názvu: stačí začít psát název a CRM nabídne až deset firem s IČO, sídlem a právní formou. Výběrem doplníte IČO, sídlo, DIČ i právní formu najednou. U platného IČO je ve formuláři i v detailu firmy odkaz „Výpis z obchodního rejstříku“ na justice.cz.",
+          "en": "You can now find a new Czech company in ARES by its name: start typing the name and CRM suggests up to ten companies with their Company ID, registered address and legal form. Picking one fills in the Company ID, address, VAT ID and legal form at once. A valid Company ID gets a link to the commercial register extract on justice.cz, in the form and in the company detail."
+        },
+        {
+          "type": "new",
+          "cs": "Kontakt a LinkedIn: v prvním kroku nového kontaktu otevře tlačítko „Hledat na LinkedInu“ hledání osoby v nové kartě a vložený odkaz na profil CRM zkontroluje a sjednotí. „Doplnit z textu“ z vloženého podpisu e-mailu nebo textu z profilu navrhne pozici, firmu, telefon, e-mail a odkaz na profil – prázdná pole doplní, vyplněná přepíše jen na vaše přání; co z profilu zkopírovat, radí krátký návod přímo v panelu. Z LinkedInu se nic automaticky nestahuje.",
+          "en": "Contacts and LinkedIn: in the first step of a new contact, Search on LinkedIn opens the people search in a new tab, and CRM checks and tidies the profile link you paste. Fill in from text suggests the position, company, phone, email and profile link from a pasted email signature or profile text — it fills in empty fields and replaces filled ones only when you say so, and a short guide in the panel tells you what to copy from a profile. Nothing is downloaded from LinkedIn automatically."
+        },
+        {
+          "type": "new",
+          "cs": "Rozpracovaná kampaň se ukládá jako koncept do přehledu Kampaně – při přechodu na další krok, tlačítkem Uložit koncept i při zavření průvodce. Koncept si pamatuje obsah, odesílatele, podpis, filtry i vybrané příjemce, takže v něm můžete pokračovat z jiného počítače. Přehled má nový sloupec Stav (Koncept, Odesílá se, Odesláno, Přerušeno) a koncepty jsou nahoře; v detailu konceptu v něm pokračujete nebo ho smažete – smí jeho autor a správce CRM. Rozesláním se z konceptu stane kampaň, druhý záznam nevznikne.",
+          "en": "An unfinished campaign is saved as a draft in the Campaigns overview — when you move to the next step, with Save draft and when you close the wizard. The draft remembers the content, sender, signature, filters and selected recipients, so you can continue from another computer. The overview has a new Status column (Draft, Sending, Sent, Interrupted) with drafts at the top; in a draft’s detail you continue it or delete it — its author and the CRM administrator can. Sending turns the draft into the campaign, no second record is created."
+        },
+        {
+          "type": "improved",
+          "cs": "V kroku Příjemci průvodce kampaní ukáže u každého kontaktu, jak ho e-mail osloví, pokud text používá {osloveni}. Nejistý tvar – jméno bez diakritiky, příjmení, které pravidla neskloní, nebo rod jen podle křestního jména – označí Zkontrolovat a nad seznamem spočítá, kolik takových oslovení je mezi vybranými.",
+          "en": "In the Recipients step, the campaign wizard shows how the e-mail will greet each contact when the text uses {osloveni}. An uncertain form — a name without diacritics, a surname the rules do not decline, or gender based only on the first name — is marked Check, and the list header counts how many of them are among the selected recipients."
+        },
+        {
+          "type": "improved",
+          "cs": "Filtr Štítek v průvodci kampaní nabízí i štítky, které kontakty skutečně nesou, nejen ty z číselníku – a porovnává je bez ohledu na velká a malá písmena.",
+          "en": "The Tag filter in the campaign wizard also offers tags the contacts actually carry, not just those from the code list — and compares them regardless of upper and lower case."
+        },
+        {
+          "type": "fixed",
+          "cs": "Při odesílání za kolegu se jméno skloňuje: „Odesláno za Patrícii Horákovou“, „smí posílat za …“, „Podpis za …“. Tvar, kterým si CRM není jisté, zůstane v 1. pádě. Oslovení příjmení končících na -th (Barth) má správný tvar „pane Barthe“.",
+          "en": "When sending as a colleague, the Czech interface now declines the name: “Odesláno za Patrícii Horákovou”. A form the CRM is not sure of stays in the nominative. The vocative of surnames ending in -th (Barth) is now correct: “pane Barthe”."
+        },
+        {
+          "type": "improved",
+          "cs": "Oslovení {osloveni} se skloňuje jen tam, kde si je CRM tvarem jisté. Jméno bez diakritiky, příjmení, které pravidla neskloní, nebo rod určený jen podle křestního jména zůstanou v 1. pádě („pane Kovarik“), aby e-mail neodešel se špatným tvarem. Ruční oslovení u kontaktu má dál přednost.",
+          "en": "The {osloveni} salutation is declined only where CRM is sure of the form. A name without diacritics, a surname the rules do not decline, or gender based only on the first name stays in the nominative (“pane Kovarik”), so no e-mail goes out with a wrong form. A salutation entered on the contact still takes precedence."
+        },
+        {
+          "type": "new",
+          "cs": "Nový titul pro obchodní sdělení Oprávněný zájem (B2B). Nabízí se jen tehdy, když ho správce zapne v Nastavení › GDPR – výchozí je vypnuto. Zákon 480/2004 Sb. § 7 uznává souhlas a vlastního zákazníka; oprávněný zájem je rozhodnutí a riziko vaší organizace. Průvodce kampaní takové kontakty pustí a v souhrnu příjemců je ukáže zvlášť; odhlašovací věta a volba „Nezasílat hromadné e-maily“ platí i pro ně.",
+          "en": "New basis for commercial messages: Legitimate interest (B2B). It is offered only when an administrator turns it on in Settings › GDPR — off by default. Czech Act 480/2004 Coll., Section 7, recognizes consent and your own customer; legitimate interest is your organization’s decision and risk. The campaign wizard lets these contacts through and shows them separately in the recipient summary; the opt-out sentence and the “No bulk e-mails” option apply to them too."
+        },
+        {
+          "type": "new",
+          "cs": "Kampaň si před rozesláním vyzkoušíte: v posledním kroku tlačítko Poslat testovací e-mail pošle jednu zprávu na zadanou adresu (výchozí je vaše) přesně tak, jak odejde příjemcům – se stejným odesílatelem i za kolegu, podpisem, vzhledem a proměnnými prvního vybraného příjemce, jen s [TEST] v předmětu. Kampaň nezaloží, u kontaktu nic nezapíše a do statistik se nepočítá.",
+          "en": "Try a campaign before sending it: in the last step, Send test email sends one message to an address you enter (yours by default) exactly as recipients will get it — with the same sender, also when sending as a colleague, signature, look and the variables of the first selected recipient, only with [TEST] in the subject. It creates no campaign, records nothing on the contact and does not count in statistics."
+        },
+        {
+          "type": "fixed",
+          "cs": "Šablony e-mailů, akce a webináře v českém rozhraní ukazují rozpracovaný stav jako Koncept, ne anglickým slovem Draft – v seznamu, ve formuláři, v nápovědě polí i v průvodci.",
+          "en": "In the Czech interface, e-mail templates, events and webinars now show the unfinished status as Koncept instead of the English word Draft — in the list, the form, the field help and the guide."
+        },
+        {
+          "type": "new",
+          "cs": "Šablony a kampaně umí oslovit v 5. pádě: proměnná {osloveni} dosadí „pane Kovaříku“ nebo „paní Nováková“, takže e-mail může začínat „Dobrý den, {osloveni},“. Rod a tvar CRM odvodí ze jména a tituly vynechá; když tvar nesedí – třeba u jména bez diakritiky –, opravíte ho u kontaktu v novém poli Oslovení v e-mailu. Kontakt bez příjmení dostane jen „Dobrý den,“.",
+          "en": "Templates and campaigns can greet in the Czech vocative: the {osloveni} variable fills in “pane Kovaříku” or “paní Nováková”, so an e-mail can start “Dobrý den, {osloveni},”. The CRM derives the gender and form from the name and leaves out titles; when the form is wrong — for example for a name without diacritics — you correct it on the contact in the new Salutation in emails field. A contact without a surname gets just “Dobrý den,”."
+        },
+        {
+          "type": "new",
+          "cs": "E-maily a kampaně můžete posílat za kolegu nebo za sdílenou schránku. Správce v Nastavení › Oprávnění určí, kdo smí posílat za kterou schránku (osoby i skupiny Entra ID), a u schránky nastaví její podpis. V kampani, šabloně i jednotlivém e-mailu pak vyberete Odesílatele – použije se podpis a jméno vybrané schránky a u e-mailu i kampaně zůstane stopa, za koho odešly a kdo je spustil. Odesílání hlídá Exchange: schránka potřebuje oprávnění Odeslat jako nebo Odeslat jménem pro toho, kdo posílá, a aplikace potřebuje souhlas správce s oprávněním Mail.Send.Shared.",
+          "en": "You can send e-mails and campaigns as a colleague or a shared mailbox. In Settings › Permissions the administrator sets who may send as which mailbox (people and Entra ID groups) and the mailbox signature. In a campaign, a template and a single e-mail you then pick the Sender — the signature and name of that mailbox are used, and the e-mail and campaign keep a record of whom they were sent as and who started them. Exchange guards the sending: the mailbox needs the Send As or Send on Behalf permission for the person sending, and the app needs admin consent for the Mail.Send.Shared permission."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pomocník v anglickém a německém rozhraní mluví jazykem rozhraní hned po otevření: skupiny úloh, rozdělané úlohy i pole Pomocníka v seznamech. Dřív tu do prvního dotazu zůstávaly české popisky – například počet úloh ve skupině nebo nápověda „nebo napište“.",
+          "en": "In the English and German interface, the Helper uses the interface language as soon as it opens: task groups, unfinished tasks and the Helper field in lists. Previously some labels stayed in Czech until your first query — such as the number of tasks in a group or the “or type” hint."
+        },
+        {
+          "type": "improved",
+          "cs": "Schůzku zapíšete s AI odkudkoli: u firmy na kartě Schůzky, v Pomocníkovi dlaždicí Zapsat schůzku i ve formuláři aktivity typu Schůzka. Nabídnou se proběhlé schůzky z kalendáře za posledních 14 dní – u schůzky v Teams i s přepisem – nebo zápis z vlastních poznámek. Tlačítkem Najít schůzky s přepisem vyberete i kteroukoli schůzku v Teams s přepisem za posledních 30 dní, i když na ní nebyl nikdo z CRM.",
+          "en": "Log a meeting with AI from anywhere: on a company's Meetings tab, with the Log a meeting tile in the Helper and in a Meeting-type activity. You get the past meetings from your calendar for the last 14 days — with the transcript for a Teams meeting — or a record from your own notes. With Find meetings with a transcript you can also pick any Teams meeting with a transcript from the last 30 days, even if nobody from the CRM attended."
+        },
+        {
+          "type": "fixed",
+          "cs": "Záložka Schůzky u firmy a Aktivita u kontaktu ukazují počet záznamů dřív, než je otevřete. Odrážky v panelech mají stejné písmo jako okolní text a příprava na další schůzku neopakuje tutéž otázku dvakrát.",
+          "en": "The Meetings tab on a company and the Activity tab on a contact show the number of records before you open them. Bullet lists in panels use the same font size as the text around them, and the preparation for the next meeting no longer repeats the same question."
+        },
+        {
+          "type": "improved",
+          "cs": "Testovací data teď ukážou i Reporty: zakládají historii fází kontaktů a nabídek za poslední půlrok, další kontakty rozdělené mezi tři ukázkové kolegy, několik zaseknutých záznamů a dvě prohrané nabídky – měsíční srovnání, úspěšnost nabídek, doba ve fázích, zaseknuté záznamy i pohled na tým tak mají s čím počítat. Přibylo i osm zápisů ze schůzek, takže karta Schůzky u firmy a report Ze schůzek mají co ukázat.",
+          "en": "Test data now covers Reports too: it creates the stage history of contacts and deals for the last six months, more contacts split among three sample colleagues, a few stuck records and two lost deals — so the monthly comparison, deal win rate, time in stage, stuck records and the team view have something to work with. It also adds eight meeting records, so the Meetings card on a company and the From meetings report have something to show."
+        },
+        {
+          "type": "new",
+          "cs": "Zpracovat schůzku (s AI Chatem): po schůzce z přepisu v Teams nebo z vašich poznámek připraví zápis – co se dohodlo, co zůstalo otevřené, námitky, potřeby a další krok – a nabídne úkoly ze slibů, posun fáze kontaktu, nové kontakty i follow-up e-mail. Nic se nezapíše bez vašeho potvrzení a hned po uložení jde zpracování vrátit – kromě odeslaného e-mailu.",
+          "en": "Process the meeting (with AI Chat): after a meeting, it prepares a record from the Teams transcript or your notes — what was agreed, what stays open, objections, needs and the next step — and suggests tasks from promises, a contact stage move, new contacts and a follow-up e-mail. Nothing is written without your confirmation, and right after saving the processing can be undone — except an e-mail already sent."
+        },
+        {
+          "type": "new",
+          "cs": "Zápisy ze schůzek u firmy na nové kartě Schůzky, s přípravou na další schůzku (otevřené otázky, sliby, co se ještě nezjistilo), a nový report Ze schůzek – nejčastější námitky, s čím vás srovnávají, co zákazníci potřebují a proč vyhráváte a prohráváte. Typy schůzek a číselníky nastavíte v Nastavení → Schůzky a AI.",
+          "en": "Meeting records on the company's new Meetings tab, with preparation for the next meeting (open questions, promises, what is still unknown), and a new From meetings report — the most common objections, what you are compared with, what customers need and why you win and lose. Meeting types and lists are set in Settings → Meetings and AI."
+        },
+        {
+          "type": "improved",
+          "cs": "Pomocník s AI Chatem: když dotazu nerozumí, nabídne jeho přeformulování; v úlohách napíše návrh e-mailu, pozvánky nebo agendy; v Připravit se shrne vztah a body k probrání; správci navrhne, co znamenají slova, kterým Pomocník nerozuměl. Vždy jen na kliknutí a jako návrh – bez AI Chatu se tato tlačítka neukazují.",
+          "en": "The Helper with AI Chat: when it does not understand a question, it offers to rephrase it; in tasks it drafts an e-mail, invitation or agenda; in Prepare it summarizes the relationship and points to discuss; for admins it suggests what unknown words mean. Always only on click and as a suggestion — without AI Chat these buttons do not appear."
+        },
+        {
+          "type": "new",
+          "cs": "Finanční cíle po letech a účetní rok od libovolného měsíce. Každý rok má vlastní cíle – jednotný měsíční cíl, nebo cíl po měsících – a tlačítkem „Převzít z roku …“ si vezmete loňské cíle jako výchozí bod. V Nastavení → Fakturační údaje zvolíte, kterým měsícem začíná váš účetní rok: podle něj Příjmy počítají Rok a Čtvrtletí (rok od dubna se jmenuje „rok 2026/27“), stejně je bere manažerský report, Pomocník i řádek Příjmů na Přehledu. Dosavadní cíle platí dál beze změny, dokud pro rok neuložíte vlastní.",
+          "en": "Financial targets per year and a financial year starting in any month. Each year has its own targets — a uniform monthly target or a target per month — and the “Copy from …” button takes last year’s targets as a starting point. In Settings → Billing details you choose the month your financial year starts: Revenue calculates Year and Quarter by it (a year starting in April is called “year 2026/27”), and the manager report, the Helper and the Revenue row on the Overview do the same. Existing targets keep working unchanged until you save your own for a year."
+        },
+        {
+          "type": "new",
+          "cs": "Nová sekce Reporty – katalog otázek, na které obchod hledá odpověď. Trychtýř kontaktů i nabídek měsíc po měsíci se srovnáním s minulým měsícem (běžící měsíc proti stejnému počtu dní), jak dlouho trvá cesta mezi fázemi (třeba z MQL do SQL nebo od vzniku nabídky k výhře) s mediánem, průměrem a vývojem po měsících, obvyklá doba v každé fázi a seznam zaseknutých kontaktů a nabídek – těch, které stojí ve fázi déle než dvojnásobek obvyklé doby, nejméně 14 dní, s obchodníkem a poslední aktivitou. Manažer vidí celý tým, obchodníky vedle sebe a každého zvlášť; obchodník vidí svoje čísla a medián týmu bez jmen ostatních. V prvním týdnu měsíce se Reporty otevřou na minulém měsíci, běžící jde přepnout. Čísla jde prokliknout na konkrétní záznamy a tabulky stáhnout jako CSV.",
+          "en": "New Reports section — a catalog of the questions sales keeps asking. The contact and deal funnel month by month compared with the previous month (the running month against the same number of days), how long the path between stages takes (for example from MQL to SQL, or from deal created to won) with median, average and monthly trend, the usual time in each stage, and a list of stuck contacts and deals — those in a stage longer than twice the usual time, at least 14 days — with sales rep and last activity. Managers see the whole team, sales reps side by side and each one separately; sales reps see their own numbers and the team median without other people’s names. In the first week of a month Reports open on the previous month; the running one is a click away. Numbers click through to the records and tables download as CSV."
+        },
+        {
+          "type": "fixed",
+          "cs": "Klávesa Esc v modulu na míru zavře jen panel, který je nahoře – panel CRM pod ním zůstane otevřený.",
+          "en": "In a custom module, Esc now closes only the topmost panel — the CRM panel underneath stays open."
+        },
+        {
+          "type": "improved",
+          "cs": "Synchronizace s Mailchimpem a doplnění historie fází se spustí až po ověření vaší role – kdo o roli správce právě přišel, je už nespustí.",
+          "en": "Mailchimp sync and the stage history backfill start only after your role has been verified — someone who has just lost the administrator role can no longer start them."
+        },
+        {
+          "type": "new",
+          "cs": "Předplatné placené dopředu – vedle měsíčního jde předplatné platit ročně, na několik let nebo na vlastní období od–do. Zadáte cenu za celé období, konec se u roční a víceleté platby dopočítá sám a v Příjmech se platba ukáže celá v měsíci, kdy se platí, ne rozložená po měsících. S prodloužením výhled počítá, dokud u předplatného nezaškrtnete „Neprodlužovat“. Do MRR se předplacené nepočítá – v Příjmech i v Předplatných je vedle něj zvlášť jako „předplaceno … ročně“ a roční hodnota je MRR × 12 plus předplacené. Dva měsíce před koncem období předplatné označí seznam i Můj den a v detailu je tlačítko Prodloužit: další období navazuje bez mezery a dosavadní zůstane v historii předplatného. Roční položka vyhrané nabídky vytvoří roční předplatné placené dopředu. Měsíční předplatná fungují beze změny.",
+          "en": "Subscriptions paid in advance — besides monthly, a subscription can now be paid yearly, for several years or for a custom from–to period. You enter the price for the whole period, the end of a yearly or multi-year period is calculated for you, and in Revenue the payment appears in full in the month it is paid instead of being spread over the months. The forecast counts on renewal until you tick “Do not renew” on the subscription. Prepaid subscriptions do not count towards MRR — in Revenue and Subscriptions they are shown next to it as “prepaid … per year”, and the annual value is MRR × 12 plus prepaid. Two months before the period ends, the list and My day flag the subscription, and the detail has a Renew button: the next period follows without a gap and the current one stays in the subscription history. A yearly item of a won deal creates a yearly subscription paid in advance. Monthly subscriptions work as before."
+        },
+        {
+          "type": "improved",
+          "cs": "Seznam předplatných má sloupec Konec – u běžícího měsíčního předplatného je prázdný, jinak ukazuje datum, kdy předplatné skončilo nebo skončit má (u placeného dopředu konec aktuálního období). Blížící se konec svítí jantarově, předplacené období bez zapsaného prodloužení červeně a podle konce jde seznam seřadit.",
+          "en": "The subscription list has an End column — empty for a running monthly subscription, otherwise it shows the date the subscription ended or is due to end (for a prepaid one, the end of the current period). An approaching end is shown in amber, a prepaid period with no renewal recorded in red, and the list can be sorted by end."
+        },
+        {
+          "type": "fixed",
+          "cs": "Faktura v PDF a předplatné spolehlivěji – QR Platba nevznikne s částkou, která nesedí na uložený doklad, starší faktura se po změně plátcovství DPH nepřepočítá, číslo účtu s překlepem QR nevytvoří a upomínka po splatnosti nenese prošlé datum. Dlouhá poznámka pokračuje na další stránce a dlouhé adresy se zalamují. Očekávané prodloužení předplatného placeného dopředu zůstává ve výhledu i v měsíci, kdy se fakturuje, a Pomocník si před plánováním schůzky přečte čerstvý kalendář.",
+          "en": "More reliable PDF invoices and subscriptions — a QR payment is not created with an amount that does not match the saved document, an older invoice is not recalculated after a change in VAT registration, an account number with a typo creates no QR code, and a reminder after the due date does not carry an expired date. A long note continues on the next page and long addresses wrap. The expected renewal of a prepaid subscription stays in the outlook in the month it is invoiced, and the Helper reads a fresh calendar before scheduling a meeting."
+        },
+        {
+          "type": "new",
+          "cs": "Jméno v úvodním pozdravu: v Nastavení → Obecné zvolíte, jestli pozdrav na Přehledu a v Pomocníkovi oslovuje křestním jménem z profilu Microsoft 365, prvním nebo druhým slovem zobrazovaného jména (formát „Příjmení Jméno“), nebo bez jména. Jméno je vždy v 5. pádě a přípony jako EXT se v pozdravu neobjeví.",
+          "en": "Name in the greeting: in Settings → General you choose whether the greeting on the Overview and in the Helper uses the first name from the Microsoft 365 profile, the first or second word of the display name (“Surname Name” format), or no name. Suffixes such as EXT never appear in the greeting."
+        },
+        {
+          "type": "improved",
+          "cs": "CRM si pamatuje zvětšení na celou obrazovku: když ho zvětšíte, při dalším otevření stránky naběhne rovnou zvětšené, dokud zvětšení nevypnete.",
+          "en": "The CRM remembers full screen: once you enlarge it, it opens enlarged next time until you switch full screen off."
+        },
+        {
+          "type": "improved",
+          "cs": "Když aplikace zakládá nebo doplňuje své seznamy (na novém webu nebo po aktualizaci), ukazuje místo řádku textu přehlednou kartu „Příprava aplikace“ s ikonou aplikace a průběžným ukazatelem – je hned vidět, že se pracuje.",
+          "en": "When the app creates or completes its lists (on a new site or after an update), it now shows a clear “Preparing the app” card with the app icon and a progress indicator instead of a line of text — so you can see right away that work is in progress."
+        },
+        {
+          "type": "fixed",
+          "cs": "Historie změn záznamu, e-maily kontaktu, kampaně a šablony a úkoly u kontaktu, nabídky i dalších záznamů se načtou i ve velké databázi – seznamy dostaly indexy, takže je SharePoint neodmítne ani nad 5 000 položkami.",
+          "en": "A record’s change history, the e-mails of a contact, campaign or template, and the tasks of a contact, deal or other record now load in large databases — the lists got indexes, so SharePoint no longer refuses them above 5,000 items."
+        },
+        {
+          "type": "improved",
+          "cs": "Schůzky jsou s lidmi, ne jen s firmou: při zápisu schůzky zaškrtnete, kdo na ní byl (předvybraní jsou pozvaní z kalendáře), a zápis pak najdete na kartě Schůzky u firmy i u každého z účastníků. Kartu Schůzky má nově i kontakt.",
+          "en": "Meetings are with people, not just companies: when you log a meeting you tick who attended (invitees from the calendar are preselected), and the record then appears on the Meetings tab of the company and of every attendee. Contacts now have a Meetings tab too."
+        },
+        {
+          "type": "fixed",
+          "cs": "Data v polích se ukazují česky i s dnem v týdnu (pá 4. 12. 2026) bez ohledu na jazyk prohlížeče – dřív anglický prohlížeč ukazoval 12/04/2026 a termín se dal přečíst jako 12. dubna. Datum jde napsat i vybrat v kalendáři. Při zápisu schůzky AI navíc přiřadí každému úkolu jen termín, který zazněl právě k němu.",
+          "en": "Date fields now show dates in the app language with the weekday (Fri 4 Dec 2026), whatever the browser language — an English browser used to show 12/04/2026, which reads differently in other countries. You can type a date or pick it from the calendar. When logging a meeting, the AI also gives each task only the deadline said about that task."
+        },
+        {
+          "type": "new",
+          "cs": "E-mailový podpis i s logem: u každého e-mailu z CRM (kontakt, kampaň, šablona, follow-up po akci i schůzce, upomínka, Pomocník) vyberete svůj podpis. Podpis převezmete z odeslané pošty, nebo ho zkopírujete z Outlooku – tabulka, barvy, odkazy i obrázky zůstanou. Podpisů můžete mít víc, jeden výchozí se předvybere a obrázky odcházejí přímo v e-mailu.",
+          "en": "Email signature with your logo: pick your signature on every email from the CRM (contact, campaign, template, event and meeting follow-up, payment reminder, Helper). Take it from your sent mail or copy it from Outlook — the table, colours, links and images stay. You can have several signatures, the default one is preselected and images go out inside the email."
+        },
+        {
+          "type": "improved",
+          "cs": "Návrh od AI jde připravit znovu: při zpracování schůzky tlačítkem „Připravit znovu“ (zápis, úkoly a návrhy změn) a „Napsat znovu“ (follow-up e-mail), v Pomocníkovi „Napsat znovu“ a „Shrnout znovu“. Nový návrh je jiný než předchozí, ne jeho kopie.",
+          "en": "You can have AI suggestions prepared again: when processing a meeting with “Prepare again” (record, tasks and suggested changes) and “Write again” (follow-up e-mail), and in the Helper with “Write again” and “Summarize again”. The new suggestion differs from the previous one rather than repeating it."
+        },
+        {
+          "type": "improved",
+          "cs": "Nový výchozí typ schůzky „Technická konzultace“ – AI se v zápisu zaměří na současné prostředí, technické požadavky a omezení, integrace a data, rizika a otevřené technické otázky.",
+          "en": "New default meeting type “Technical consultation” — in the record, AI focuses on the current environment, technical requirements and constraints, integrations and data, risks and open technical questions."
+        },
+        {
+          "type": "improved",
+          "cs": "Zápis schůzky je přehlednější: skupiny námitek, srovnání a potřeb jsou od sebe oddělené a ukazují počet vybraných, kvalifikace obchodu ukazuje celý text bez uříznutí a co se nezjistilo, zabere jen řádek s odkazem „Doplnit“.",
+          "en": "The meeting record is easier to read: the objection, comparison and need groups are set apart and show how many are selected, deal qualification shows the full text without cutting it off, and anything not found out takes just one line with an “Add” link."
+        },
+        {
+          "type": "improved",
+          "cs": "Testovací data nově naplní i náklady na vyhraných nabídkách, zapojení kontaktů do obchodních linií a tři sdílené segmenty – marže, trychtýř a uložené filtry jdou vyzkoušet hned. Mazání testovacích dat odstraní jen ukázkové segmenty, vlastní zůstanou.",
+          "en": "Test data now also fill in costs on won deals, contact engagement in sales lines and three shared segments — margins, the funnel and saved filters can be tried right away. Deleting test data removes only the sample segments; your own stay."
+        },
+        {
+          "type": "new",
+          "cs": "U komentářů v konverzaci úkolu můžete palcem nahoru potvrdit, že jste komentář přečetli – bez psaní odpovědi. Vedle palce je počet a po najetí myší uvidíte, kdo už potvrdil. Opětovným kliknutím potvrzení zrušíte.",
+          "en": "You can now confirm that you have read a comment in a task conversation with a thumbs-up — no reply needed. The count is shown next to the thumb, and hovering over it shows who has already confirmed. Click again to withdraw your confirmation."
+        },
+        {
+          "type": "new",
+          "cs": "Reporty odpovídají na čtyři nové obchodní otázky (cyklus je ve skupině Rychlost, ostatní v nové skupině Výsledky): jak dlouhý je obchodní cyklus a ve kterém úseku (MQL → SQL → SQO → nabídka → rozhodnutí) se zdržuje, proč zákazníci nenakoupili, jak si vedou jednotlivé produkty (příležitosti, zakázky, konverze, průměrná zakázka, obrat a cyklus) a kolik máte rozpracováno. Cyklus, důvody prohry i produkty srovnávají vybraný rok s předchozím. Mezi důvody prohry přibyla „Nedostatečná důvěra v řešení“.",
+          "en": "Reports answer four new sales questions (the cycle is in the Speed group, the others in a new Results group): how long the sales cycle is and which part of it (MQL → SQL → SQO → deal → decision) slows down, why customers did not buy, how individual products are doing (opportunities, orders, conversion, average order, revenue and cycle), and how much you have in progress. The cycle, loss reasons and products compare the selected year with the previous one. A new loss reason, “Not enough trust in the solution”, has been added."
+        },
+        {
+          "type": "new",
+          "cs": "Nabídka má nový stav Odloženo – pro klienta, který rozhodnutí odsunul. U odložené nabídky vyplníte, kdy se mu znovu ozvat. Nabídka se pak nepočítá do aktivního trychtýře ani do výhledu, CRM vám připomene, že je čas se ozvat, a report „Kolik máme rozpracováno?“ ukazuje odložené nabídky podle termínu dalšího kontaktu.",
+          "en": "Deals have a new Postponed stage for a client who has put the decision off. For a postponed deal you enter when to get back to the client. The deal then no longer counts in the active funnel or the forecast, the CRM reminds you when it is time to follow up, and the report “How much do we have in progress?” shows postponed deals by next contact date."
+        },
+        {
+          "type": "improved",
+          "cs": "Testovací data nově obsahují dva roky obchodní historie – kontakty, které prošly od MQL až k nabídce, a vyhrané, prohrané, otevřené i odložené nabídky s položkami, důvody prohry a úkoly. Nové reporty tak mají co ukázat hned po vytvoření testovacích dat, včetně srovnání s loňským rokem.",
+          "en": "Test data now include two years of sales history — contacts that went from MQL all the way to a deal, and won, lost, open and postponed deals with line items, loss reasons and tasks. The new reports have something to show as soon as the test data are created, including the comparison with last year."
+        },
+        {
+          "type": "improved",
+          "cs": "Rozpracovaná úloha Pomocníka se po zavření okna ohlásí zprávou „Uloženo do Rozdělaných“ s tlačítkem Pokračovat a Rozdělané říkají, že jsou jen v tomto prohlížeči a nejvýš 14 dní. Zahodit úlohu (křížkem v Rozdělaných) jde až po potvrzení.",
+          "en": "An unfinished Assistant task now shows the message “Saved to Unfinished” with a Continue button after you close it, and Unfinished says it is kept only in this browser for up to 14 days. Discarding a task (with the cross in Unfinished) now asks for confirmation first."
+        },
+        {
+          "type": "improved",
+          "cs": "Pomocník při úpravě nabídky změní kromě hodnoty, termínu uzavření a šance také fázi, kontaktní osobu a vlastníka – třeba „u Governance auditu změň vlastníka na Karla“. Při změně fáze dostane nabídka výchozí šanci fáze, ručně nastavená šance zůstane.",
+          "en": "When editing a deal, the Assistant now changes the stage, contact person and owner as well as the value, close date and probability — for example “on the Governance audit, change the owner to Karel”. A new stage brings its default probability; a manually set probability stays."
+        },
+        {
+          "type": "new",
+          "cs": "Pomocník nově dokončí úkol, odloží úkol na jiný den nebo o týden a upraví kontakt – e-mail, telefon nebo pozici. Stačí třeba „úkol zavolat Adatum mám hotový“, „sobotní kontrolu hoď na úterý“ nebo „paní Dvořáková je teď generální ředitelka“. Před uložením ukáže, co se změní, a změnu kontaktu zapíše do historie i auditu.",
+          "en": "The Assistant can now complete a task, postpone a task to another day or by a week, and edit a contact — email, phone or position. Just write, for example, “the task call Adatum is done”, “move the Saturday check to Tuesday” or “Ms Dvořáková is now the managing director”. Before saving it shows what will change, and a contact change is recorded in the history and the audit."
+        },
+        {
+          "type": "new",
+          "cs": "Pomocník zapíše schůzku, která už je ve vašem kalendáři – třeba „z kalendáře zapiš tu odpolední schůzku s Fabrikamem“. Najde událost, převezme kontakt, den a předmět a zeptá se jen na výsledek. Firmu se stejným IČO, jaká už v CRM je, znovu nezaloží a řekne, kterou otevřít.",
+          "en": "The Assistant now logs a meeting that is already in your calendar — for example “from my calendar, log this afternoon’s meeting with Fabrikam”. It finds the event, takes over the contact, day and subject and only asks for the outcome. It no longer creates a company whose Company ID (IČO) is already in the CRM and tells you which one to open."
+        },
+        {
+          "type": "new",
+          "cs": "Správce může v Nastavení → Obecné zapnout „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ – CRM se pak všem otevře zvětšené na celou obrazovku, dokud si to někdo sám nezmění. Neplatí v Teams a na telefonu. Volba jména v pozdravu je teď na stejném místě a vypadá stejně jako v ostatních aplikacích EasyPortal 365.",
+          "en": "Administrators can turn on “Open the app maximized for all users” in Settings → General — the CRM then opens full screen for everyone until a user changes it for themselves. This does not apply in Teams or on a phone. The greeting name option now sits in the same place and looks the same as in the other EasyPortal 365 apps."
+        },
+        {
+          "type": "fixed",
+          "cs": "Bez aplikace AI Chat CRM neukazuje nic z AI – ani v Nastavení, nápovědě a průvodci.",
+          "en": "Without the AI Chat app, the CRM shows nothing from AI — not in Settings, help or the guided tour either."
+        },
         {
           "type": "new",
           "cs": "Faktura v PDF s QR Platbou – v detailu faktury je vedle ISDOC tlačítko PDF. Doklad na A4 má náležitosti daňového dokladu a rekapitulaci DPH a vystavená faktura v korunách i QR kód, který klient načte v bankovní aplikaci: účet, částka a variabilní symbol se vyplní samy. Upomínka fakturu v PDF přikládá. Ve Fakturačních údajích přibyla pole pro zápis v rejstříku, e-mail, telefon a web, které se tisknou v hlavičce dokladu.",
