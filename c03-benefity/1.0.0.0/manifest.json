@@ -1,0 +1,20 @@
+{
+  "id": "caf82c3c-3635-45c9-b706-7d045d279658",
+  "alias": "C03BenefityAppLibrary",
+  "componentType": "Library",
+  "version": "1.0.0",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "loaderConfig": {
+    "internalModuleBaseUrls": [
+      "https://cdn.easyportal365.cz/c03-benefity/chunks/"
+    ],
+    "entryModuleId": "ep-365-c03-benefity-app",
+    "scriptResources": {
+      "ep-365-c03-benefity-app": {
+        "type": "path",
+        "path": "ep-365-c03-benefity-app_9028643a48a3964f2540.js"
+      }
+    }
+  }
+}
