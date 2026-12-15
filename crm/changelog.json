@@ -8,6 +8,16 @@
       "date": "2026-12-15",
       "changes": [
         {
+          "type": "improved",
+          "cs": "Graf Příjmy po měsících vysvětlí skok v běžném měsíci: platby vyhraných nabídek, které měly přijít dřív a ještě nejsou vyfakturované, jsou ve sloupci odlišené vodorovnými proužky a pod grafem je věta „z toho po termínu … – N vyhraných nabídek“ s tlačítkem Zobrazit nabídky (název, firma, původní termín, částka; klik otevře nabídku). Ukázková data už takový skok nevyrábějí – vyhrané nabídky obchodní historie mají faktury.",
+          "en": "The monthly Income chart now explains a jump in the current month: payments from won deals that were due earlier and are not invoiced yet are shown with horizontal stripes, and a line under the chart says “of which past due … — N won deals” with a Show deals button (name, company, original due date, amount; click opens the deal). Sample data no longer produce such a jump — won deals in the sales history have invoices."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data předvedou i platbu po termínu: doplatek ukázkové nabídky měl být vyfakturovaný minulý měsíc, takže graf Příjmy ho v běžném měsíci ukáže proužky s větou „z toho po termínu“ a Fakturační plán červeně.",
+          "en": "Sample data now demonstrate a past-due payment too: the balance of a sample deal was due last month, so the Income chart shows it striped with the “of which past due” line in the current month, and the Billing plan shows it in red."
+        },
+        {
           "type": "new",
           "cs": "Faktura se dá poslat zákazníkovi přímo z detailu: vyberete koncept do Outlooku (doladíte a odešlete sami), nebo odeslání rovnou po kontrole adresáta, předmětu a příloh. Adresa se předvyplní z fakturačního kontaktu firmy, text je česky, anglicky nebo německy a na faktuře pak vidíte, kdy a komu odešla; u firmy přibude záznam v aktivitách. PDF a ISDOC jdou uložit přímo k faktuře, takže je najde každý, kdo fakturu smí vidět, a je jasné, co zákazník dostal. Detail faktury je nově široký – vlevo souhrn dokladu, vpravo záložky Položky, Dokumenty, Odeslání a Historie – a předem řekne, jestli bude v PDF QR Platba, nebo co k ní v nastavení chybí. Do patičky PDF lze v Nastavení → Fakturační údaje doplnit vlastní řádek.",
           "en": "An invoice can now be sent to the customer straight from its detail: choose a draft in Outlook (you finish and send it yourself) or direct sending after checking the recipient, subject and attachments. The address is prefilled from the company’s billing contact, the text is in Czech, English or German, and the invoice then shows when and to whom it was sent; the company gets an entry in its activities. The PDF and ISDOC can be saved to the invoice itself, so everyone allowed to see the invoice finds them and it is clear what the customer received. The invoice detail is now wide — a document summary on the left and the tabs Items, Documents, Sending and History on the right — and tells you in advance whether the PDF will carry a QR payment code or what is missing in settings. A custom line can be added to the PDF footer in Settings → Billing details."
