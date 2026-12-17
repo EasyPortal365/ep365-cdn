@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-09",
+      "date": "2026-12-17",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nastavení → Šablony dokumentů: šablonu ke každému typu dokumentu nahrajete, nahradíte, stáhnete nebo odeberete přímo v aplikaci – do skryté knihovny šablon už chodit nemusíte. U typu vidíte název šablony, velikost, verzi a kdo a kdy ji naposledy změnil. Soubor stačí přetáhnout na řádek typu; nahrazení uloží novou verzi (předchozí zůstává v historii knihovny) a odebraná šablona jde do koše webu.",
+          "en": "Settings — Document templates: upload, replace, download or remove the template of each document type right in the app — no need to open the hidden template library. Each type shows the template name, size, version and who changed it last and when. Just drop a file on the type row; replacing saves a new version (the previous one stays in the library history) and a removed template goes to the site recycle bin."
+        },
+        {
+          "type": "new",
+          "cs": "Žádost o řízený výtisk se kvalitě ohlásí i e-mailem: přijde QT závodu dokumentu (když závod ani nadřazený závod QT nemá, celé skupině QT) s odkazem do Mých úkolů, ze schránky žadatele. Když e-mail odeslat nejde nebo v kvalitě není nikdo s e-mailem, žádost platí dál a obrazovka i Průběh to řeknou.",
+          "en": "A controlled copy request now also notifies quality by e-mail: the plant QT of the document (or the whole QT group if neither the plant nor its parent plant has one) gets a link to My tasks, sent from the requester’s mailbox. If the e-mail cannot be sent or nobody in quality has an e-mail address, the request still stands and the screen and History say so."
+        },
+        {
+          "type": "new",
+          "cs": "Kvalita smí žádost o řízený výtisk odmítnout: v úkolu tlačítkem „Odmítnout žádost“ s povinným důvodem, dokud výtisky čekají na tisk. Důvod se zapíše do Průběhu a žadatel ho dostane e-mailem.",
+          "en": "Quality can now reject a controlled copy request: in the task, with “Reject request” and a required reason, while the copies are waiting to be printed. The reason is recorded in History and sent to the requester by e-mail."
+        },
+        {
+          "type": "improved",
+          "cs": "Nová verze dokumentu už nevyžaduje soubor – bez něj vyjde z aktuálního pracovního souboru. Dokument, jehož pracovním souborem je PDF, smí v nové verzi i v revizi PDF nahradit zdrojovým Wordem nebo Excelem; zahozená nová verze vrátí i PDF.",
+          "en": "A new document version no longer requires a file – without one it starts from the current working file. A document whose working file is a PDF can replace it with the source Word or Excel file in a new version or revision; discarding the new version brings the PDF back."
+        },
+        {
+          "type": "fixed",
+          "cs": "E-mail o připraveném výtisku a panel potvrzení popisují připomínky podle toho, kdo je odesílá – aplikace, nebo tok Power Automate.",
+          "en": "The “copy ready” e-mail and the confirmation panel now describe reminders according to who sends them – the app or the Power Automate flow."
+        },
         {
           "type": "fixed",
           "cs": "Připomínky a dokument otevřený ve Wordu: když poslední zpracovatel odesílá připomínky a dokument má někdo otevřený ve Wordu, aplikace nic neuloží a poprosí o zavření Wordu. Kolo připomínek, které se dřív kvůli tomu neuzavřelo, uzavře opakované odeslání nebo tlačítko „Uzavřít kolo připomínek“ v detailu dokumentu (autor, zpracovatel, QT nebo správce).",
