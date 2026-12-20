@@ -1,6 +1,6 @@
 {
  "alg": "ES256",
  "kid": "ep365cdn-8aebedc5bbe949a1",
- "doc": "{\"schema\":1,\"app\":\"c03-benefity\",\"seq\":1,\"issuedAt\":\"2026-12-15T20:50:35.685Z\",\"latest\":\"1.0.0.0\",\"versions\":{\"1.0.0.0\":{\"manifest\":\"sha384-I4AJpzPK5FWJNUvA4KKkRP4uNHDr5cxy7hjbvIHzqoS9uu90pLucFK8t2vcrpt7m\",\"scripts\":{\"ep-365-c03-benefity-app\":\"sha384-3kF/DfvxJ0HMHOtPvDghO8j0UV3qHyo7fz5W2QgK1u1hyI/fE2IWXWWmkxfgjSPt\"}}}}",
- "sig": "jdwbWXxAVTWi9w7w6lutNHJ54eyh2ELOdZ+idb/1wg4ywJ95PWRH83PCNEDdUO3bsbxK55MLWdVXbvif39M4Qg=="
+ "doc": "{\"schema\":1,\"app\":\"c03-benefity\",\"seq\":2,\"issuedAt\":\"2026-12-20T11:08:43.918Z\",\"latest\":\"1.0.0.0\",\"versions\":{\"1.0.0.0\":{\"manifest\":\"sha384-I4AJpzPK5FWJNUvA4KKkRP4uNHDr5cxy7hjbvIHzqoS9uu90pLucFK8t2vcrpt7m\",\"scripts\":{\"ep-365-c03-benefity-app\":\"sha384-3kF/DfvxJ0HMHOtPvDghO8j0UV3qHyo7fz5W2QgK1u1hyI/fE2IWXWWmkxfgjSPt\"}},\"1.0.0.1\":{\"manifest\":\"sha384-xkpLOC9QVqyF1wZmrrMgFCpdIMtxApAbq45d1pYzog5dY/LDfPSVtNyce957zmNJ\",\"scripts\":{\"ep-365-c03-benefity-app\":\"sha384-99oOAv2KgCd4cAQdchKaOMQ0bhTtD8PssdYnMZjCMxfyP8n4IswBVMAAMUl6JoVv\"},\"provisioning\":\"sha384-DJVNAry4KfdnwsfN4TWEhDBX4fyGwksx/koevBLOfQmSRUb0wna1Ugir82I3bedh\"}}}",
+ "sig": "iMpVa5rm+dObdJMLHtTkMc6sK7N8ComOeVNSyxH6ITbh41zmNR9wsnEsCxH0vJBWQCbqqRV1OHMiaJqTRg/gzg=="
 }
