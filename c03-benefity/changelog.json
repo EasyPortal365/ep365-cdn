@@ -8,6 +8,16 @@
       "date": "2026-12-20",
       "changes": [
         {
+          "type": "improved",
+          "cs": "Převod dat nepřevezme zástupné údaje, které dosavadní řešení zapsalo místo skutečných (například neexistující adresu) – kontrola nanečisto na ně upozorní a údaj doplní personální data.",
+          "en": "Data migration skips placeholder details the previous solution stored instead of real ones (such as a non-existent address) – the dry run points them out and personnel data fill them in."
+        },
+        {
+          "type": "fixed",
+          "cs": "Při prvním otevření na novém webu aplikace sama založí úroveň oprávnění pro vyřizování – personalistika a správci benefitů hned vidí i žádosti ostatních, bez ručního zásahu správce.",
+          "en": "On the first opening on a new site the app creates the processing permission level itself – HR and benefit administrators see other people’s requests right away, without a manual fix by the administrator."
+        },
+        {
           "type": "new",
           "cs": "Benefity naostro – místo ukázky skutečná aplikace: žádost o benefit vedeným formulářem s výpočtem ceny, schválení vedoucím podle Entra ID (jen u benefitů, které to vyžadují), fronta personalistiky, přehled benefitů zaměstnanců, náklady po firmách a exporty pro dodavatele a mzdovou účtárnu.",
           "en": "Benefits go live – the real app replaces the preview: guided benefit request with price calculation, manager approval based on Entra ID (only for benefits that need it), HR queue, overview of employee benefits, costs by company and exports for suppliers and payroll."
