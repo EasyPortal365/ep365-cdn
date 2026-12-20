@@ -8,6 +8,26 @@
       "date": "2026-12-20",
       "changes": [
         {
+          "type": "new",
+          "cs": "Zaměstnanecký tarif: v jedné žádosti až tři čísla – u každého tarif, nové nebo převedené číslo (číslo, stávající operátor, OKU kód), číslo SIM a volby jako MMS, prémiové SMS, hlasová schránka nebo upozornění na čerpání dat. Každé další číslo přičte cenu svého tarifu.",
+          "en": "Employee tariff: up to three numbers in one request – for each the tariff, a new or ported number (number, current operator, OKU code), SIM number and options such as MMS, premium SMS, voicemail or data usage alerts. Each additional number adds the price of its tariff."
+        },
+        {
+          "type": "new",
+          "cs": "Dokumenty k podpisu umí údaje firmy (sídlo, IČ, DIČ, jednající osoba, zápis v obchodním rejstříku), děti a telefonní čísla po jednom; MultiSport má e-mail doprovodné osoby. Co v žádosti není, se v dokumentu vyplní pomlčkou.",
+          "en": "Documents to sign include company details (registered office, ID, VAT ID, authorised person, commercial register entry), children and phone numbers one by one; MultiSport has the companion’s e-mail. Anything not in the request is filled with a dash."
+        },
+        {
+          "type": "improved",
+          "cs": "Převod dat převezme u tarifů všechna čísla žádosti i s volbami a převáděnými čísly.",
+          "en": "Data migration takes over all numbers of a tariff request including options and ported numbers."
+        },
+        {
+          "type": "new",
+          "cs": "Word šablony z dosavadního řešení fungují beze změny – aplikace vyplní i jejich značky stejně jako dosavadní tok. Seznam podporovaných značek je v Nastavení → Šablony dokumentů.",
+          "en": "Word templates from the previous solution work unchanged – the app fills their tags the same way the previous flow did. The list of supported tags is in Settings → Document templates."
+        },
+        {
           "type": "improved",
           "cs": "Převod dat nepřevezme zástupné údaje, které dosavadní řešení zapsalo místo skutečných (například neexistující adresu) – kontrola nanečisto na ně upozorní a údaj doplní personální data.",
           "en": "Data migration skips placeholder details the previous solution stored instead of real ones (such as a non-existent address) – the dry run points them out and personnel data fill them in."
