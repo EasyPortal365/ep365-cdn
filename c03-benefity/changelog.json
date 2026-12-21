@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Údaje firmy z personálního systému se v dokumentech píšou na jeden řádek – zalomení řádku na konci údaje se do dokumentu už nepřenese.",
+          "en": "Company details from the HR system are written on one line in documents – a line break at the end of a value no longer carries over into the document."
+        },
         {
           "type": "new",
           "cs": "Zaměstnanecký tarif: v jedné žádosti až tři čísla – u každého tarif, nové nebo převedené číslo (číslo, stávající operátor, OKU kód), číslo SIM a volby jako MMS, prémiové SMS, hlasová schránka nebo upozornění na čerpání dat. Každé další číslo přičte cenu svého tarifu.",
