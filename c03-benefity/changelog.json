@@ -8,6 +8,11 @@
       "date": "2026-12-21",
       "changes": [
         {
+          "type": "new",
+          "cs": "Varianta benefitu může mít vlastní Word šablonu – například datový tarif jiný formulář než hlasový. Bez ní platí šablona benefitu.",
+          "en": "A benefit variant can have its own Word template – for example a data tariff a different form than a voice one. Without it, the benefit template applies."
+        },
+        {
           "type": "improved",
           "cs": "Převod nanečisto u nerozpoznaného tarifu ukazuje název tarifu z dosavadní žádosti, bez vnitřních identifikátorů.",
           "en": "The migration dry run shows the tariff name from the original request for unrecognised tariffs, without internal identifiers."
