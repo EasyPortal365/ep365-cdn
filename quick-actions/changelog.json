@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.3",
-      "date": "2026-12-14",
+      "date": "2026-12-21",
       "changes": [
+        {
+          "type": "improved",
+          "cs": "Karta Licence na stránce správy ukazuje skutečný stav: zdarma, licence s datem konce, nebo licence, která skončila. Quick Actions zůstávají zdarma – organizace s časově omezenou licencí po jejím konci místo akcí uvidí hlášku, na koho se obrátit.",
+          "en": "The Licence card on the administration page shows the actual status: free, a licence with its end date, or a licence that has ended. Quick Actions stay free — organisations with a time-limited licence see a message telling them whom to contact instead of the actions once it ends."
+        },
         {
           "type": "fixed",
           "cs": "Koncept e-mailu (příloha i odkaz, i z dialogu Co s PDF) se v Outlooku na webu otevře rovnou k úpravě – příjemce a text píšete hned, bez klikání na tužku.",
