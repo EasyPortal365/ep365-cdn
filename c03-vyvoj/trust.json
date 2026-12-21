@@ -1,6 +1,6 @@
 {
  "alg": "ES256",
  "kid": "ep365cdn-8aebedc5bbe949a1",
- "doc": "{\"schema\":1,\"app\":\"c03-vyvoj\",\"seq\":1,\"issuedAt\":\"2026-12-21T00:50:16.925Z\",\"latest\":\"1.0.0.1\",\"versions\":{\"1.0.0.1\":{\"manifest\":\"sha384-E84zoTObbVq6ffVDaHfnSCqUY9PWPja4aZutmJkKT1sJfK8loodTR5lv2gtHHDdW\",\"scripts\":{\"ep-365-c03-vyvoj-app\":\"sha384-6hQD8GvGk2/pUFoMEasX8jBzxyyUl8YHckTrNsniuscFC/W/xNsKClgrtiSWA26+\"},\"provisioning\":\"sha384-eSXmPesFXieuKu9xlwAVRXCjOIccHJwAMntNiyvC/ne78m6HNy2JdtAbxnxfgRDa\"}}}",
- "sig": "+4UJv2UlLGpOaFTZJBhQFdsWZB3HcKsP2cj0hV9QOl+6unVU0GRN/AQbBftUDsDRjWEaGD8JfOsz1sY5nZkofw=="
+ "doc": "{\"schema\":1,\"app\":\"c03-vyvoj\",\"seq\":2,\"issuedAt\":\"2026-12-21T00:58:13.822Z\",\"latest\":\"1.0.0.1\",\"versions\":{\"1.0.0.1\":{\"manifest\":\"sha384-E84zoTObbVq6ffVDaHfnSCqUY9PWPja4aZutmJkKT1sJfK8loodTR5lv2gtHHDdW\",\"scripts\":{\"ep-365-c03-vyvoj-app\":\"sha384-6hQD8GvGk2/pUFoMEasX8jBzxyyUl8YHckTrNsniuscFC/W/xNsKClgrtiSWA26+\"},\"provisioning\":\"sha384-eSXmPesFXieuKu9xlwAVRXCjOIccHJwAMntNiyvC/ne78m6HNy2JdtAbxnxfgRDa\"},\"1.0.0.2\":{\"manifest\":\"sha384-niNdxf+nzzdrjEr8ms/nwwmlv72+iXFPdFjNiwp/AU71CjWut6qet7pkABdJ1E05\",\"scripts\":{\"ep-365-c03-vyvoj-app\":\"sha384-wJaM6gCZUwh3PwkLtZ92alK/eqoBqjdIst7jkXpKsXxIfsyI4idUjUJc0WM4yp6O\"},\"provisioning\":\"sha384-eSXmPesFXieuKu9xlwAVRXCjOIccHJwAMntNiyvC/ne78m6HNy2JdtAbxnxfgRDa\"}}}",
+ "sig": "BruFEB6Xsz+3PVcbo2DnhaCMvWqVv5L+GAm/lT4ycVzQ0AiMETVvLsVoj0UPSFDJgpam0LXGWigNR7YYZVUYVg=="
 }
