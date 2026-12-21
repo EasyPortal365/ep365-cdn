@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-06",
+      "date": "2026-12-21",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
+        },
+        {
+          "type": "improved",
+          "cs": "Karta Nastavení → Správa verzí ukazuje pod rozbalovací částí „Zkušební verze“ i sestavení novější než poslední vydaná verze. Jsou to verze, které ještě neprošly plným ověřením – aktivujte je jen po dohodě s dodavatelem. Volba „Vždy používat nejnovější vydanou“ teď ukazuje číslo verze, kterou aplikace načte. Ruční zadání čísla verze nahradil tento seznam.",
+          "en": "Settings → Version management now lists builds newer than the latest release under the expandable “Trial versions” section. These have not yet passed full verification — activate one only after agreeing with your supplier. “Always use the latest release” now shows the number of the version the app will load. This list replaces typing a version number by hand."
+        },
+        {
+          "type": "new",
+          "cs": "Aplikace je kromě češtiny a angličtiny nově i v němčině. Jazyk přepnete v hlavičce (CS / EN / DE); výchozí jazyk dědí aplikace z Workplace nebo z jazyka webu. Hlášení úrazu a skoro-nehody z telefonu nabízí vlastní volbu jazyka hlášení. Informaci pro zraněného a protokol o testu na návykové látky lze vytisknout česky, nebo česky s anglickým či německým překladem pod textem – rozhodné zůstává české znění. Úřední výstupy (záznam o úrazu, podání na SÚIP, kniha, dopis pojišťovně, protokol šetření) a uložené hodnoty zůstávají česky, jak vyžaduje česká legislativa.",
+          "en": "Besides Czech and English, the app is now also available in German. Switch the language in the header (CS / EN / DE); by default the app takes its language from Workplace or from the site language. Reporting an injury or a near miss from a phone has its own report-language choice. The information for the injured person and the drug test protocol can be printed in Czech, or in Czech with an English or German translation below the text — the Czech version remains legally binding. Official outputs (the injury record, filings with the labour inspectorate, the book, the letter to the insurer, the investigation protocol) and stored values stay in Czech, as Czech legislation requires."
+        },
+        {
+          "type": "fixed",
+          "cs": "Podpis v testu na návykové látky se kreslí přesně pod prstem nebo myší i poté, co se ve formuláři přidá svědek. Když zaměstnanec podpis odmítne, dříve nakreslený podpis se zahodí – nepočítá se, k testu se neuloží a shrnutí uvede „podpis odmítl“; po zrušení odmítnutí se podepisuje znovu. Totéž platí při změně svědka. V tiscích se dlouhá hodnota už nezužuje sloupec popisků.",
+          "en": "The signature in the drug test is now drawn exactly under the finger or mouse, even after a witness is added to the form. When an employee refuses to sign, a signature drawn earlier is discarded — it is not counted, not saved with the test, and the summary says “refused to sign”; after the refusal is cancelled, the employee signs again. The same applies when the witness changes. In printouts, a long value no longer narrows the label column."
+        },
+        {
+          "type": "improved",
+          "cs": "Osobu z adresáře najdete podle jména i příjmení v libovolném pořadí; pole se jmenuje „Zraněný“ a nenapovídá pořadí. Odkaz „Zapsat ručně (není v adresáři)“ platí pro každého, kdo v adresáři není – i pro vlastního zaměstnance bez účtu Microsoft 365. Detail případu a průvodce podáním mají tlačítko Zavřít v patičce se stejnou kontrolou rozepsaných změn jako křížek. Protokol testu bez svědka tiskne „bez svědka“ a podpisové pole svědka proškrtne. Rodné příjmení a místo narození jdou namapovat do formuláře pojišťovny. „Na vás čeká“ na Přehledu respektuje filtr Lokalita a úkoly z jiných lokalit přizná řádkem s volbou zobrazit vše.",
+          "en": "You can find a person in the directory by first name and surname in any order; the field is now called “Injured person” and does not suggest an order. The link “Enter manually (not in the directory)” applies to anyone who is not in the directory — including your own employee without a Microsoft 365 account. The case detail and the filing guide have a Close button in the footer with the same check for unsaved changes as the cross. The drug test protocol without a witness prints “no witness” and strikes out the witness signature field. The maiden name and place of birth can be mapped into the insurer’s form. “Waiting for you” on the Overview respects the Location filter and shows tasks from other locations in a row with a show-all option."
+        },
         {
           "type": "fixed",
           "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
