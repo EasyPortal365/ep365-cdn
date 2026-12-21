@@ -8,6 +8,14 @@
       "cdnBase": "https://cdn.easyportal365.cz/training/",
       "settingsList": "EP365TrainingSettings",
       "lsPrefix": "ep365tr_rtver_"
+    },
+    {
+      "id": "finance",
+      "feature": "finance",
+      "title": { "cs": "Finance", "en": "Finance", "de": "Finanzen" },
+      "cdnBase": "https://cdn.easyportal365.cz/crm/modules/finance/",
+      "settingsList": "EP365FinSettings",
+      "lsPrefix": "ep365fin_rtver_"
     }
   ]
 }
