@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "app": "ep365-c03-vyvoj",
+  "name": "EP365 Vývoj",
+  "entries": [
+    {
+      "version": "1.0",
+      "date": "2026-12-21",
+      "changes": [
+        {
+          "type": "new",
+          "cs": "Žádost o týmový prostor pro produkt nebo modul přímo v SharePointu – vedený formulář vybere modul z číselníku, tým jako skupinu Entra ID nebo vybrané lidi a upozorní, když modul prostor už má. Web a tým v Teams dál zakládá vaše automatika.",
+          "en": "Request a team space for a product or module right in SharePoint – a guided form picks the module from the code list and the team as an Entra ID group or selected people, and warns when the module already has a space. Your automation still creates the site and the Teams team."
+        },
+        {
+          "type": "new",
+          "cs": "Moje prostory a Všechny prostory: katalog týmových prostorů s vlastníkem, týmem, odkazy na web a do Teams a stavem založení.",
+          "en": "My spaces and All spaces: a catalogue of team spaces with owner, team, links to the site and Teams and the provisioning status."
+        },
+        {
+          "type": "new",
+          "cs": "Provoz pro HelpDesk: provozní listy a havarijní plány ze všech prostorů na jednom místě, dokumenty k revizi a prostory bez provozního listu. Zakládání pro správce: žádosti, které čekají déle než obvykle.",
+          "en": "Operations for HelpDesk: operation sheets and contingency plans from all spaces in one place, documents due for review and spaces without an operation sheet. Provisioning for administrators: requests waiting longer than usual."
+        }
+      ]
+    }
+  ]
+}
