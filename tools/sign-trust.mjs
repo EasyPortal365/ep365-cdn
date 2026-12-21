@@ -40,6 +40,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { isAppFolder } from './pool-lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CDN_REPO = path.resolve(HERE, '..');
@@ -54,7 +55,8 @@ const cmpV = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').ma
 const sri = (buf) => 'sha384-' + createHash('sha384').update(buf).digest('base64');
 
 const app = arg('--app');
-if (!app || !/^[a-z0-9-]+$/.test(app)) fail('chybi --app <app>');
+// <app> nebo modul CRM bez vlastniho balicku crm/modules/<id> (APP_FOLDER_RE v pool-lib.mjs)
+if (!isAppFolder(app)) fail('chybi --app <app> (slozka appky: <app> nebo crm/modules/<id>)');
 const appDir = path.join(CDN_REPO, app);
 if (!fs.existsSync(appDir)) fail('slozka ' + app + '/ neexistuje');
 const trustRel = app + '/trust.json';

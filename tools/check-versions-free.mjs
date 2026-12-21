@@ -27,6 +27,7 @@ import os from 'node:os';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isAppFolder } from './pool-lib.mjs';
 
 const CDN = path.dirname(fileURLToPath(import.meta.url)).replace(/[\\/]tools$/, '');
 const APPS_ROOT = path.resolve(CDN, '..');
@@ -34,7 +35,18 @@ const VERSION_FILE = ['config', 'app-version.json'];
 
 /** Složka na CDN se u některých appek jmenuje jinak než repo. */
 const SLOZKA = { 'ep365-site-manager': 'site-manager', 'ep365-quick-actions': 'quick-actions' };
-function cdnDir(repo) { return SLOZKA[repo] || repo.replace(/^ep365-/, ''); }
+/**
+ * Modul CRM bez vlastního balíčku leží na CDN vnořeně (`crm/modules/<id>`) – ze jména repa se
+ * složka neodvodí. Rozhoduje `cdnBasePath` v config/write-manifests.json (zdroj pravdy .sppkg);
+ * jednoúrovňové appky jdou dál podle jména repa beze změny.
+ */
+function vnorenaSlozka(repoDir) {
+  let text;
+  try { text = fs.readFileSync(path.join(repoDir, 'config', 'write-manifests.json'), 'utf8'); } catch (e) { return null; }
+  const m = /"cdnBasePath"\s*:\s*"https:\/\/[^/"]+\/([^"]+)\/"/.exec(text);
+  return m && m[1].indexOf('/') !== -1 && isAppFolder(m[1]) ? m[1] : null;
+}
+function cdnDir(repo) { return vnorenaSlozka(path.join(APPS_ROOT, repo)) || SLOZKA[repo] || repo.replace(/^ep365-/, ''); }
 
 const zadane = process.argv.slice(2).filter((a) => a.indexOf('--') !== 0);
 const repos = (zadane.length ? zadane : fs.readdirSync(APPS_ROOT))
@@ -64,8 +76,21 @@ if (process.argv.indexOf('--selftest') !== -1) {
   if (!obsazena(tmp, 'demo', '1.2.3.4')) { console.error('  x  selftest: obsazenou verzi NENASEL'); chyb++; }
   if (obsazena(tmp, 'demo', '1.2.3.5')) { console.error('  x  selftest: volnou verzi oznacil za obsazenou'); chyb++; }
   if (obsazena(tmp, 'jina', '1.2.3.4')) { console.error('  x  selftest: plete si appky'); chyb++; }
+  // Vnorena appka (modul CRM bez balicku): slozka z cdnBasePath, ne ze jmena repa.
+  fs.mkdirSync(path.join(tmp, 'crm', 'modules', 'finance', '1.0.0.1'), { recursive: true });
+  const repo = (base) => {
+    const d = fs.mkdtempSync(path.join(tmp, 'repo-'));
+    fs.mkdirSync(path.join(d, 'config'));
+    fs.writeFileSync(path.join(d, 'config', 'write-manifests.json'), '{\n  "cdnBasePath": "' + base + '" // komentar\n}\n');
+    return d;
+  };
+  const vn = vnorenaSlozka(repo('https://cdn.easyportal365.cz/crm/modules/finance/'));
+  if (vn !== 'crm/modules/finance' || !obsazena(tmp, vn, '1.0.0.1')) { console.error('  x  selftest: vnorenou appku crm/modules/finance nenasel (' + vn + ')'); chyb++; }
+  if (vnorenaSlozka(repo('https://cdn.easyportal365.cz/demo/')) !== null) { console.error('  x  selftest: jednourovnova appka nema jit pres cdnBasePath'); chyb++; }
+  const spatne = ['crm/finance', 'crm/modules/finance/x', 'a/b', 'crm/modules/Finance', '../x'].filter((f) => vnorenaSlozka(repo('https://cdn.easyportal365.cz/' + f + '/')) !== null);
+  if (spatne.length) { console.error('  x  selftest: neplatna vnorena slozka prijata: ' + spatne.join(', ')); chyb++; }
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(chyb ? 'check-versions-free --selftest: SELHAL' : 'check-versions-free --selftest: OK (3 tvrzeni vcetne obou polarit)');
+  console.log(chyb ? 'check-versions-free --selftest: SELHAL' : 'check-versions-free --selftest: OK (6 tvrzeni vcetne obou polarit)');
   process.exit(chyb ? 1 : 0);
 }
 

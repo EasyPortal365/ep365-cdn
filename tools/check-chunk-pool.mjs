@@ -430,6 +430,82 @@ console.log('B5) Zbytky a lokalni zmeny: prazdna slozka nic neodkazuje, manifest
   ok(vPoolu(x.root, x.B['1.0.0.6']), 'B5 bundle verze, jejiz manifest chybi jen lokalne (v HEAD je), ZUSTAL');
 }
 
+// ================================== N. VNORENA APPKA crm/modules/<id> (modul CRM) ===
+// Modul CRM bez vlastniho balicku lezi pod slozkou CRM (CSP SharePointu, lekce 86):
+// `--app crm/modules/finance`. Meri se: publikace do vlastniho uloziste modulu, overeni HEAD,
+// protipriklady tvaru --app, a ze publikace ani prorez CRM vnorenou slozku nevidi (neni to
+// verze, uloziste ani smeti) - a prorez modul zatim neprorezava (soupis pinu ho nezna).
+const NEST = 'crm/modules/finance';
+console.log('N) Vnorena appka ' + NEST + ' vedle CRM (pool-version.mjs + prune-versions.mjs)');
+{
+  const root = postavCdn('vnorena');
+  fs.mkdirSync(path.join(root, 'crm'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'crm', 'modules.json'), '{"modules":[]}', 'utf8');
+  fs.writeFileSync(path.join(root, 'crm', 'releases.json'), JSON.stringify([{ version: '1.0.0.2' }]), 'utf8');
+  commit(root, 'crm');
+  const pub = (app, ver, src) => spust(root, 'pool-version.mjs', ['--app', app, '--version', ver, '--src', src, '--apply']);
+  const baseIn = (app, ver) => JSON.parse(read(root, app + '/' + ver + '/manifest.json').toString('utf8')).loaderConfig.internalModuleBaseUrls[0];
+  const strom = (rel) => {
+    const out = [];
+    const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach(e => (e.isDirectory() ? walk(d + '/' + e.name) : out.push(d + '/' + e.name + ':' + read(root, d + '/' + e.name).toString('base64'))));
+    walk(rel);
+    return out.sort().join('|');
+  };
+
+  const cc = chunk('crm', 'CRM-chunk');
+  const c1 = build('1.0.0.1', [cc], { base: versionUrl('crm', '1.0.0.1') });
+  let r = pub('crm', '1.0.0.1', c1.dir);
+  ok(r.kod === 0 && baseIn('crm', '1.0.0.1') === poolUrl('crm'), 'N1 CRM 1.0.0.1 do uloziste crm/chunks/ (exit ' + r.kod + ')');
+  commit(root, 'crm 1.0.0.1');
+
+  const fc = chunk('fin', 'FIN-chunk');
+  const f1 = build('1.0.0.1', [fc], { base: versionUrl(NEST, '1.0.0.1') });
+  r = pub(NEST, '1.0.0.1', f1.dir);
+  ok(r.kod === 0 && baseIn(NEST, '1.0.0.1') === poolUrl(NEST) && poolUrl(NEST) === 'https://cdn.easyportal365.cz/crm/modules/finance/chunks/',
+    'N2 modul 1.0.0.1 -> manifest miri do ' + poolUrl(NEST) + ' (exit ' + r.kod + ')');
+  ok(exists(root, NEST + '/' + POOL_DIR + '/' + fc.file) && exists(root, NEST + '/' + POOL_DIR + '/' + f1.b.file) && !exists(root, 'crm/' + POOL_DIR + '/' + fc.file),
+    'N2 bundle i chunk modulu jsou v ulozisti MODULU, ne v crm/chunks/');
+  commit(root, 'modul 1.0.0.1');
+  r = spust(root, 'pool-version.mjs', ['--app', NEST, '--version', '1.0.0.1', '--src', f1.dir, '--verify-head']);
+  ok(r.kod === 0 && r.out.indexOf('ULOZISTE') !== -1, 'N3 --verify-head modulu (exit ' + r.kod + ')');
+
+  ['crm/finance', 'crm/modules/finance/x', 'a/b', 'crm/modules/Finance', '../x', 'crm/modules/f', 'crm/modules/1abc'].forEach(bad => {
+    const rb = pub(bad, '1.0.0.3', f1.dir);
+    ok(rb.kod === 1 && rb.out.indexOf('neni jmeno slozky appky') !== -1, 'N4 --app ' + bad + ' odmitnuto (exit ' + rb.kod + ')');
+  });
+  ok(cisty(root) && !exists(root, 'crm/finance') && !exists(root, 'a') && !exists(root, NEST + '/x'), 'N4 protipriklady nic nezapsaly');
+
+  // CRM po modulu: vnorena slozka nesmi byt "rozpracovana zmena" ani soucast verze CRM
+  const modulPred = strom(NEST);
+  const c2 = build('1.0.0.2', [cc], { base: versionUrl('crm', '1.0.0.2') });
+  r = pub('crm', '1.0.0.2', c2.dir);
+  ok(r.kod === 0 && r.out.indexOf('1 znovu pouzitych') !== -1, 'N5 CRM 1.0.0.2 vedle modulu: uloziste CRM znovu pouzito (exit ' + r.kod + ')');
+  commit(root, 'crm 1.0.0.2');
+  r = spust(root, 'pool-version.mjs', ['--app', 'crm', '--version', '1.0.0.2', '--src', c2.dir, '--verify-head']);
+  ok(r.kod === 0 && r.out.indexOf('ULOZISTE') !== -1, 'N5 --verify-head CRM s vnorenou slozkou v HEAD (exit ' + r.kod + ')');
+  ok(strom(NEST) === modulPred && exists(root, 'crm/modules.json'), 'N5 modul i crm/modules.json beze zmeny');
+
+  // Prorez: CRM se prorezava normalne (1.0.0.1 a sirotek z crm/chunks pryc), modul ani o bajt.
+  // Modul ma dve verze a sirotka - kdyby ho prorez bral za appku (nebo CRM za svou slozku), --keep 1 by mazal.
+  const f2 = build('1.0.0.2', [fc], { base: versionUrl(NEST, '1.0.0.2') });
+  pub(NEST, '1.0.0.2', f2.dir);
+  const sirotekCrm = chunk('sirotek-crm', 'S-CRM');
+  const sirotekFin = chunk('sirotek-fin', 'S-FIN');
+  fs.writeFileSync(path.join(root, 'crm', POOL_DIR, sirotekCrm.file), sirotekCrm.obsah, 'utf8');
+  fs.writeFileSync(path.join(root, NEST, POOL_DIR, sirotekFin.file), sirotekFin.obsah, 'utf8');
+  commit(root, 'modul 1.0.0.2 + sirotci');
+  const modulPredProrezem = strom(NEST);
+  const ps = path.join(root, 'pin-state.json');
+  fs.writeFileSync(ps, JSON.stringify({ sweptAt: new Date().toISOString(), complete: true, websSeen: 1,
+    cdnSnapshot: { crm: '1.0.0.2' }, pins: [{ web: '/sites/crm', app: 'crm', version: '1.0.0.2' }] }), 'utf8');
+  r = spust(root, 'prune-versions.mjs', ['--keep', '1', '--pin-state', ps, '--apply']);
+  ok(r.kod === 0 && r.out.indexOf('nevim, co odkazuje') === -1 && r.out.indexOf('ROZBITA') === -1, 'N6 prorez s vnorenou appkou dobehl bez nejistoty (exit ' + r.kod + ')' + (r.kod ? '\n' + r.out : ''));
+  ok(!exists(root, 'crm/1.0.0.1') && exists(root, 'crm/1.0.0.2') && !exists(root, 'crm/' + POOL_DIR + '/' + sirotekCrm.file) && exists(root, 'crm/' + POOL_DIR + '/' + cc.file),
+    'N6 CRM prorezano normalne (1.0.0.1 a sirotek pryc, sdileny chunk zustal)');
+  ok(strom(NEST) === modulPredProrezem && exists(root, 'crm/modules.json'), 'N6 modul (2 verze + sirotek) ani crm/modules.json se prorezu NEDOTKLY');
+  ok(r.out.indexOf('Vnorene appky se zatim neprorezavaji') !== -1 && r.out.indexOf(NEST) !== -1, 'N6 prorez nahlas rekne, ze vnorenou appku neprorezava');
+}
+
 // ============================================== AL. LICENCE PRI PUBLIKACI ===
 const P = APP + '/' + POOL_DIR + '/';
 const overHead = (root, ver, src, navic) => spust(root, 'pool-version.mjs', ['--app', APP, '--version', ver, '--src', src, '--verify-head'].concat(navic || []));

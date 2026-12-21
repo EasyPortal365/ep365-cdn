@@ -74,7 +74,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
-import { planPoolSweep, POOL_DIR } from './pool-lib.mjs';
+import { planPoolSweep, POOL_DIR, isAppFolder } from './pool-lib.mjs';
 
 // ⚠ `import.meta.url` je URL — mezera v cestě je v ní `%20`. Ruční ořezávání pathname
 //    dá „EP365%20Apps" a `readdirSync` spadne na ENOENT; dekódovat musí `fileURLToPath`.
@@ -464,6 +464,16 @@ console.table(rows);
 if (poolRows.length) { console.log('Sdilene uloziste <app>/' + POOL_DIR + '/ (soubory, na ktere po prorezu nemiri zadna verze):'); console.table(poolRows); }
 poolProblems.forEach(p => console.log('! ULOZISTE ' + p));
 if (PIN_INFO) console.log(PIN_INFO);
+// Vnorene appky (moduly CRM bez balicku, `crm/modules/<id>`, APP_FOLDER_RE v pool-lib.mjs) prorez
+// zatim NEOBJEVUJE: soupis pinu je nezna (cdnSnapshot), pin guard by jimi zastavil cely prorez.
+// Nic se z nich nemaze (ani je nevidi prorez CRM - `modules` neni verze ani uloziste); jen at je to videt.
+const VNORENE = (() => {
+  try {
+    return fs.readdirSync(path.join(ROOT, 'crm', 'modules'), { withFileTypes: true })
+      .filter(e => e.isDirectory() && isAppFolder('crm/modules/' + e.name)).map(e => 'crm/modules/' + e.name).sort();
+  } catch (e) { return []; }
+})();
+if (VNORENE.length && !ONLY) console.log('i Vnorene appky se zatim neprorezavaji (soupis pinu je nezna): ' + VNORENE.join(', '));
 if (DEAD_PINS.length) {
   console.log('!!! MRTVE PINY (' + DEAD_PINS.length + ') — pin miri na verzi, ktera na CDN NENI: ' + DEAD_PINS.join(', '));
   console.log('    Web na ni bezi pres nahradni volbu (fallback na latest) a sam se to nespravi.');

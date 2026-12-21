@@ -64,7 +64,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { CDN_URL, POOL_DIR, VER_RE, POOL_NAME_RE, hashOf, poolUrl, versionUrl, manifestRefs, reachable, isLicenseName, bundleOfLicense, refersToLicense } from './pool-lib.mjs';
+import { CDN_URL, POOL_DIR, VER_RE, POOL_NAME_RE, isAppFolder, hashOf, poolUrl, versionUrl, manifestRefs, reachable, isLicenseName, bundleOfLicense, refersToLicense } from './pool-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -82,7 +82,7 @@ const MODE = has('--verify-head') ? 'verify-head' : (has('--verify-live') ? 'ver
 function say(m) { console.log(m); }
 function fail(m, code) { say('POOL: CHYBA - ' + m); process.exit(code || 1); }
 
-if (!/^[a-z0-9][a-z0-9-]*$/.test(APP)) fail('--app chybi nebo neni jmeno slozky appky');
+if (!isAppFolder(APP)) fail('--app chybi nebo neni jmeno slozky appky (<app> nebo crm/modules/<id>)');
 if (!VER_RE.test(VER)) fail('--version chybi nebo neni cislo verze');
 if (!SRC || !fs.existsSync(path.join(SRC, 'manifest.json'))) fail('--src chybi nebo v nem neni manifest.json (' + SRC + ')');
 

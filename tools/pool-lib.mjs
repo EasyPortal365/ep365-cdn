@@ -49,6 +49,15 @@ export const HASH_RE = /(?<![0-9a-f])[0-9a-f]{20}(?![0-9a-f])/g;
 /** Do uloziste smi jen jmeno s content hashem a bez cesty. */
 export const POOL_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*_([0-9a-f]{20})\.js$/;
 export const VER_RE = /^\d+(\.\d+){1,3}$/;
+/**
+ * Slozka appky na CDN (`--app` nastroju): jedna uroven `<app>`, nebo modul CRM BEZ vlastniho
+ * balicku `crm/modules/<id>`. CSP SharePointu pousti skripty jen z adresaru nainstalovanych
+ * balicku (lekce 86), modul proto lezi pod adresarem CRM. Tentyz tvar prijima `moduleCdnFolder`
+ * v @ep365/crm-modules a `APP_FOLDER_RE` v @ep365/provisioning build-kit.js. Jine vnoreni neni.
+ * Vnorenou appku prorez (prune-versions, prune-bundles) zatim neobjevuje - nic z ni nemaze.
+ */
+export const APP_FOLDER_RE = /^(?:[a-z0-9][a-z0-9-]*|crm\/modules\/[a-z][a-z0-9-]{1,30})$/;
+export function isAppFolder(s) { return typeof s === 'string' && APP_FOLDER_RE.test(s); }
 
 export function poolUrl(app) { return CDN_URL + app + '/' + POOL_DIR + '/'; }
 export function versionUrl(app, ver) { return CDN_URL + app + '/' + ver + '/'; }

@@ -28,6 +28,7 @@ try {
   git('config', 'core.autocrlf', 'true');
   fs.mkdirSync(path.join(root, 'tools'));
   fs.copyFileSync(path.join(HERE, 'sign-trust.mjs'), path.join(root, 'tools', 'sign-trust.mjs'));
+  fs.copyFileSync(path.join(HERE, 'pool-lib.mjs'), path.join(root, 'tools', 'pool-lib.mjs'));
   const kp = generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const der = kp.publicKey.export({ type: 'spki', format: 'der' });
   const kid = 'ep365cdn-' + createHash('sha256').update(der).digest('hex').slice(0, 16);
@@ -151,6 +152,86 @@ try {
   ok(r.status === 1 && /predchozi trust\.json neprosel/.test(r.stderr), 'podvrzeny predchozi trust.json = stop');
 } finally {
   try { fs.rmSync(root, { recursive: true, force: true }); } catch (e) { /* TEMP */ }
+}
+
+// ── Vnorena appka crm/modules/<id> (modul CRM bez vlastniho balicku) ────────────────────────
+// Mini-CDN SE SKUTECNYM .gitignore repa (allowlist): publikace dela `git add crm/modules/<id>/`
+// a co .gitignore nepusti, do indexu tise nejde - sign-trust by pak verzi nepodepsal.
+console.log('Vnorena appka crm/modules/finance');
+const root2 = fs.mkdtempSync(path.join(os.tmpdir(), 'ep365-sign-trust-nested-'));
+try {
+  const git = (...a) => spawnSync('git', ['-C', root2, '-c', 'core.safecrlf=false', ...a], { encoding: 'utf8' });
+  git('init', '-q', '-b', 'main');
+  git('config', 'core.autocrlf', 'true');
+  git('config', 'user.name', 't'); git('config', 'user.email', 't@t');
+  fs.copyFileSync(path.join(HERE, '..', '.gitignore'), path.join(root2, '.gitignore'));
+  fs.mkdirSync(path.join(root2, 'tools'));
+  ['sign-trust.mjs', 'pool-lib.mjs'].forEach(f => fs.copyFileSync(path.join(HERE, f), path.join(root2, 'tools', f)));
+  const kp = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+  const der = kp.publicKey.export({ type: 'spki', format: 'der' });
+  const kid = 'ep365cdn-' + createHash('sha256').update(der).digest('hex').slice(0, 16);
+  fs.writeFileSync(path.join(root2, 'tools', 'trust-keys.json'), JSON.stringify({ keys: [{ kid, jwk: kp.publicKey.export({ format: 'jwk' }) }] }));
+  const keyFile = path.join(root2, 'k.pem'); // .gitignore (allowlist) ho do indexu nepusti
+  fs.writeFileSync(keyFile, kp.privateKey.export({ type: 'pkcs8', format: 'pem' }));
+  const w = (rel, text) => { const p = path.join(root2, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
+  const manifest = (base, bundle) => JSON.stringify({ id: 'x', version: '10.0.0', loaderConfig: { entryModuleId: 'e', internalModuleBaseUrls: [base], scriptResources: { e: { type: 'path', path: bundle } } } }, null, 2) + '\n';
+  const run = (app, ...a) => spawnSync(process.execPath, [path.join(root2, 'tools', 'sign-trust.mjs'), '--app', app, '--key', keyFile, ...a], { encoding: 'utf8' });
+  const doc = (app) => JSON.parse(JSON.parse(fs.readFileSync(path.join(root2, app, 'trust.json'), 'utf8')).doc);
+  const NEST = 'crm/modules/finance';
+  const NB = 'https://cdn.easyportal365.cz/' + NEST + '/';
+
+  // CRM (rodic): verze 1.0.0.1, katalog modulu crm/modules.json, podepsany index
+  w('crm/releases.json', JSON.stringify([{ version: '1.0.0.1', date: '2026-12-01' }]));
+  w('crm/1.0.0.1/manifest.json', manifest('https://cdn.easyportal365.cz/crm/chunks/', 'e_aaaaaaaaaaaaaaaaaaaa.js'));
+  w('crm/chunks/e_aaaaaaaaaaaaaaaaaaaa.js', 'CRM\n');
+  w('crm/modules.json', '{"modules":[]}\n');
+  git('add', '--', 'crm/');
+  let r = run('crm', '--bootstrap');
+  ok(r.status === 0, 'CRM: prvni index (--bootstrap)\n' + r.stdout + r.stderr);
+  git('add', '--', 'crm/trust.json');
+  git('commit', '-q', '-m', 'crm');
+  const crmPred = doc('crm');
+
+  // Prvni publikace modulu: `git add crm/modules/finance/` jako publikace (.gitignore rozhoduje, co jde do indexu)
+  w(NEST + '/releases.json', JSON.stringify([{ version: '1.0.0.1', date: '2026-12-20' }]));
+  w(NEST + '/1.0.0.1/manifest.json', manifest(NB + 'chunks/', 'f_bbbbbbbbbbbbbbbbbbbb.js'));
+  w(NEST + '/1.0.0.1/provisioning-manifest.json', '{"appId":"x","version":1,"lists":[]}');
+  w(NEST + '/chunks/f_bbbbbbbbbbbbbbbbbbbb.js', 'FIN\n');
+  w(NEST + '/ep-365-crm-finance-loader.js', 'LOADER\n');
+  git('add', '--', NEST + '/');
+  const staged = git('diff', '--cached', '--name-only').stdout.split('\n').filter(Boolean).sort();
+  ok([NEST + '/releases.json', NEST + '/1.0.0.1/manifest.json', NEST + '/1.0.0.1/provisioning-manifest.json'].every(p => staged.indexOf(p) !== -1),
+    '.gitignore pusti releases.json, manifest i manifest schematu modulu do indexu (' + staged.length + ' souboru ve stage)');
+  r = run(NEST);
+  ok(r.status === 0, 'modul: prvni index z verze ve stage\n' + r.stdout + r.stderr);
+  let d = doc(NEST);
+  ok(d.app === NEST && d.latest === '1.0.0.1' && d.versions['1.0.0.1'] && d.versions['1.0.0.1'].scripts.e === sri(Buffer.from('FIN\n')) && !!d.versions['1.0.0.1'].provisioning,
+    'modul: index app=' + d.app + ', latest 1.0.0.1, otisk skriptu z crm/modules/finance/chunks/ a manifestu schematu');
+  git('add', '--', NEST + '/trust.json');
+  ok(git('diff', '--cached', '--name-only').stdout.indexOf(NEST + '/trust.json') !== -1, '.gitignore pusti trust.json modulu do indexu');
+
+  // CRM podepsany s modulem ve stage: `modules` neni verze CRM, index CRM beze zmeny verzi
+  r = run('crm');
+  const crmPo = doc('crm');
+  ok(r.status === 0 && Object.keys(crmPo.versions).join() === Object.keys(crmPred.versions).join() && crmPo.versions['1.0.0.1'].manifest === crmPred.versions['1.0.0.1'].manifest && !/modules/.test(r.stdout + r.stderr),
+    'CRM: rutinni podpis s modulem ve stage - verze CRM beze zmeny, o modules ani slovo');
+  git('checkout', '-q', '--', 'crm/trust.json');
+  git('commit', '-q', '-m', 'modul');
+
+  // Modul nesmi podepsat skript mimo svou slozku (napr. z uloziste CRM)
+  w(NEST + '/1.0.0.2/manifest.json', manifest('https://cdn.easyportal365.cz/crm/chunks/', 'e_aaaaaaaaaaaaaaaaaaaa.js'));
+  git('add', '--', NEST + '/');
+  r = run(NEST);
+  d = doc(NEST);
+  ok(r.status === 0 && !d.versions['1.0.0.2'] && /1\.0\.0\.2: zdroj e mimo CDN appky/.test(r.stdout), 'modul: verze se skriptem z crm/chunks/ (mimo slozku modulu) se nepodepise');
+
+  // Protipriklady tvaru --app
+  ['crm/finance', 'crm/modules/finance/x', 'a/b', 'crm/modules/Finance', '../x', '-x'].forEach(bad => {
+    const rb = run(bad);
+    ok(rb.status === 1 && /chybi --app/.test(rb.stderr), '--app ' + bad + ' odmitnuto');
+  });
+} finally {
+  try { fs.rmSync(root2, { recursive: true, force: true }); } catch (e) { /* TEMP */ }
 }
 console.log(fails ? 'check-sign-trust: ' + fails + ' chyb' : 'check-sign-trust: OK');
 process.exit(fails ? 1 : 0);

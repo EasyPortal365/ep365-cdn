@@ -57,6 +57,17 @@
 # soukromy klic sem nikdy nepatri (zije mimo repa, accounts-inventory v ep365-docs).
 !*/trust.json
 !tools/trust-keys.json
+
+# Moduly CRM BEZ vlastního balíčku (crm/modules/<id>/, @ep365/crm-modules moduleCdnFolder):
+# CSP SharePointu pouští skripty jen z adresářů nainstalovaných balíčků, modul proto leží
+# o dvě úrovně hlouběji pod crm/. Vzory výše (`*/releases.json`, `*/*/manifest.json`…)
+# hvězdičkou lomítko nepřeskočí – bez těchto řádků by `git add crm/modules/<id>/` tiše
+# vynechal releases.json, manifesty verzí i trust.json. Stejný obsah jako u appky výše.
+!crm/modules/*/releases.json
+!crm/modules/*/*/manifest.json
+!crm/modules/*/*/provisioning-manifest.json
+!crm/modules/*/trust.json
+!crm/modules/*/changelog.json
 # Podpis licencnich souboru licenses/*.json (TECH-DEBT #515): VEREJNE klice, kterym appky
 # veri (kopie LICENSE_KEYS z @ep365/license), pro kontrolu v tools/sign-licenses.mjs.
 !tools/license-keys.json
