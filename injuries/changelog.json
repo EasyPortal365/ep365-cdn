@@ -8,6 +8,11 @@
       "date": "2026-12-21",
       "changes": [
         {
+          "type": "fixed",
+          "cs": "Anglické a německé rozhraní už nikde nemluví česky: přepínače Zapnuto/Vypnuto, karta Verze aplikace, rozdělení Nastavení, drobečková navigace, povinnosti a adresáti ve Lhůtách a odeslání, stavy v přehledu případu i kapitoly průvodce jsou v jazyce rozhraní. Úřední tisky zůstávají česky. Německé rozhraní pojmenovává technika BOZP všude stejně – „Fachkraft für Arbeitssicherheit“.",
+          "en": "The English and German interfaces no longer show Czech anywhere: the On/Off switches, the App version card, the Settings groups, breadcrumbs, duties and recipients in Deadlines and submission, statuses in the case overview and the guide chapters are in the interface language. Official printouts stay in Czech. The German interface now names the OSH technician the same way everywhere — “Fachkraft für Arbeitssicherheit”."
+        },
+        {
           "type": "improved",
           "cs": "Soukromý e-mail, rodné příjmení, místo narození a číslo účtu zraněného se ukládají do samostatného seznamu, ke kterému má přístup jen technik BOZP a personalistika – už ne k zápisu v knize úrazů, kterou čte i mistr. Stávající údaje se z knihy převedou samy, jakmile aplikaci otevře technik BOZP nebo personalistika. Práce s údaji se nemění.",
           "en": "The injured person’s private e-mail, maiden name, place of birth and account number are saved to a separate list that only the OSH technician and HR can access — no longer with the entry in the injury book, which supervisors can also read. Existing details are moved from the book automatically as soon as the OSH technician or HR opens the app. Working with the details stays the same."
