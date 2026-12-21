@@ -8,6 +8,66 @@
       "date": "2026-12-21",
       "changes": [
         {
+          "type": "improved",
+          "cs": "Soukromý e-mail, rodné příjmení, místo narození a číslo účtu zraněného se ukládají do samostatného seznamu, ke kterému má přístup jen technik BOZP a personalistika – už ne k zápisu v knize úrazů, kterou čte i mistr. Stávající údaje se z knihy převedou samy, jakmile aplikaci otevře technik BOZP nebo personalistika. Práce s údaji se nemění.",
+          "en": "The injured person’s private e-mail, maiden name, place of birth and account number are saved to a separate list that only the OSH technician and HR can access — no longer with the entry in the injury book, which supervisors can also read. Existing details are moved from the book automatically as soon as the OSH technician or HR opens the app. Working with the details stays the same."
+        },
+        {
+          "type": "improved",
+          "cs": "Číselníky ve formulářích (činnost, druh zranění, část těla, zdroj, příčina a další) mají hledání: stačí napsat kód nebo kus názvu, bez ohledu na diakritiku, a vybrat šipkami. V šetření příčin je pět polí „proč“ jako v protokolu a pole „Co se stalo“ se u nového šetření předvyplní popisem úrazového děje. U testu na návykové látky jde vybrat víc zjištěných látek najednou a přibyl důvod „Po pracovní nehodě (škoda na majetku)“. V Nastavení jde zapnout povinné vyjádření zaměstnance k testu – bez něj pak test nejde zapsat ani vytisknout jeho protokol. U zraněného přibylo číslo účtu pro pojišťovnu, které jde i do formuláře pojišťovny.",
+          "en": "Code lists in forms (activity, injury type, body part, source, cause and others) can be searched: just type a code or part of the name, regardless of diacritics, and choose with the arrow keys. The cause investigation has five “why” fields, as in the protocol, and the “What happened” field of a new investigation is prefilled with the description of the accident. A drug test can record several substances found at once, and a new reason “After a work incident (property damage)” is available. Settings can make the employee’s statement on a test required — without it the test cannot be recorded and its protocol cannot be printed. The injured person now has an account number for the insurer, which also goes into the insurer form."
+        },
+        {
+          "type": "fixed",
+          "cs": "Odkaz „Zapsat ručně (není v adresáři)“ má stejné písmo jako zbytek formuláře. Krok „Koho jste testovali“ v testu na návykové látky říká, že ručně se zapisuje každý, kdo v adresáři není. Přehled s filtrem „Bez lokality“ to píše slovy místo samotné pomlčky.",
+          "en": "The link “Enter manually (not in the directory)” uses the same font as the rest of the form. The “Who did you test” step of the drug test says that anyone not in the directory is entered manually. The Overview with the “No location” filter now says so in words instead of a bare dash."
+        },
+        {
+          "type": "new",
+          "cs": "Údaje zaměstnance ze seznamu zaměstnanců firmy: když firma zpřístupní seznam zaměstnanců přes rozhraní API, formuláře nabídnou tlačítko „Načíst údaje“ podle osobního čísla – v hlášení, opravě zápisu, údajích pro pojišťovnu, nemoci z povolání, testu na návykové látky a v záznamu o úrazu. Doplní jen prázdná pole, odlišné hodnoty jen nabídne k převzetí a odpověď nikam neukládá. Když osobní číslo patří ve zdroji jiné osobě, nic nedoplní a vyzve ke kontrole čísla. U zraněného přibyly údaje Zaměstnavatel a Středisko a Kniha úrazů i statistika podle nich umí filtrovat a třídit. Napojení se zapíná v Nastavení → Zdroj údajů o zaměstnanci; bez nastavení se vše vyplňuje ručně jako dosud.",
+          "en": "Employee details from the company employee list: when the company makes the employee list available through an API, the forms offer a “Load details” button by personal number — in the report, entry correction, details for the insurer, occupational disease, drug test and the injury record. It fills in only empty fields, only offers differing values to take over and does not store the response anywhere. If the personal number belongs to a different person in the source, it fills in nothing and asks you to check the number. The injured person now has Employer and Cost centre fields, and the Injury book and statistics can filter and break down by them. The connection is enabled in Settings → Employee data source; without it, everything is filled in manually as before."
+        },
+        {
+          "type": "new",
+          "cs": "Skoro-nehoda: v hlášení jde nepovinně vybrat, koho se týkala (z adresáře nebo ručně) – hlásící se zapisuje dál sám. Dotčená osoba je vidět v detailu, v přehledu i v tisku. Když se ukáže, že se někdo přece jen zranil, tlačítko „Převést na úraz“ v detailu skoro-nehody otevře hlášení úrazu s předvyplněným datem a časem, pracovištěm, popisem děje a zraněným; po uložení úrazu dostane skoro-nehoda jeho číslo a stav „Nejde o skoro-nehodu“. Tlačítko vidí jen ten, kdo smí hlásit úraz.",
+          "en": "Near miss: the report can optionally say whom it concerned (from the directory or manually) – the reporter is still recorded automatically. The affected person is shown in the detail, the overview and the printout. If it turns out someone was injured after all, the “Convert to injury” button in the near-miss detail opens the injury report with the date and time, workplace, description of the event and the injured person pre-filled; once the injury is saved, the near miss gets its number and the status “Not a near miss”. Only users who may report an injury see the button."
+        },
+        {
+          "type": "new",
+          "cs": "Test na návykové látky: vedle „Odmítl test“ je volba „Žádá lékařské vyšetření (odběr krve)“. Test dostane stav „Čeká na výsledek vyšetření“ a e-mail jde personalistice a technikovi BOZP; výsledek vyšetření doplní personalistika nebo technik BOZP v detailu testu – pozitivní test předá personalistice, negativní ho uzavře. Žádost i výsledek jsou v protokolu a přehled testů má pro ně vlastní filtr.",
+          "en": "Drug test: next to “Refused the test” there is the option “Requests a medical examination (blood test)”. The test gets the status “Awaiting medical result” and an email goes to HR and the OSH technician; HR or the OSH technician adds the examination result in the test detail – a positive result hands the test over to HR, a negative one closes it. The request and the result are in the protocol and the test overview has its own filter for them."
+        },
+        {
+          "type": "new",
+          "cs": "Vlastní klasifikace úrazu (například NM, FA, MTC, RWC, LTI): nový nepovinný číselník „Klasifikace úrazu“ v Nastavení → Číselníky klasifikace. Dokud je prázdný, aplikace se chová jako dřív. Jakmile má položky, nabídne pole Klasifikace úrazu s hledáním v kroku Druh úrazu při hlášení i v zápisu v knize, Kniha úrazů ji ukazuje ve sloupci Druh úrazu a umí podle ní filtrovat a Statistika má rozpad podle klasifikace – všude s kódem a názvem (například „LTI – Úraz se ztrátou pracovní doby“).",
+          "en": "Your own injury classification (for example NM, FA, MTC, RWC, LTI): a new optional “Injury classification” code list in Settings → Classification code lists. While it is empty, the app behaves as before. As soon as it has items, the Injury classification field with search appears in the Injury type step of the report and in the book entry, the Injury book shows it in the Injury type column and can filter by it, and Statistics has a breakdown by classification — everywhere with code and name (for example “LTI — Lost time injury”)."
+        },
+        {
+          "type": "fixed",
+          "cs": "Historie případu u úpravy údajů zraněného pro pojišťovnu uvádí jen pole, která se opravdu změnila.",
+          "en": "The case history for edits to the injured person’s details for the insurer lists only the fields that actually changed."
+        },
+        {
+          "type": "new",
+          "cs": "Důkaz splnění opatření: při splnění opatření (i při předání ke kontrole) jde přiložit fotku, PDF nebo dokument – u opatření z úrazu, šetření i skoro-nehody. Soubor se uloží do Dokumentů případu, u opatření zůstane odkaz a vytiskne se i v přehledu opatření. Nový přepínač v Nastavení → Lhůty a upozornění „Důkaz splnění opatření je povinný“ (výchozí vypnuto): když je zapnutý, opatření bez přílohy nejde označit jako splněné ani předat ke kontrole.",
+          "en": "Proof of measure completion: when a measure is fulfilled (or handed over for review) you can attach a photo, PDF or document – for measures from injuries, investigations and near misses. The file is saved in the case documents, a link stays with the measure and it is also printed in the list of measures. A new switch in Settings → Deadlines and alerts, “Proof of measure completion is required” (off by default): when on, a measure without an attachment cannot be marked as fulfilled or handed over for review."
+        },
+        {
+          "type": "new",
+          "cs": "Ishikawův diagram v šetření příčin: před krokem Proč po proč je nový nepovinný krok, kde v šesti oblastech (člověk, stroj, metoda, materiál, měření, prostředí) zapíšete, co k úrazu mohlo přispět – v každé oblasti i víc položek. Prázdný krok jde přeskočit; protokol o šetření ho vytiskne jako tabulku po oblastech, jen když je vyplněný.",
+          "en": "Ishikawa diagram in the cause investigation: before the Why after why step there is a new optional step where you note in six areas (people, machine, method, material, measurement, environment) what may have contributed to the injury – several items per area if needed. An empty step can be skipped; the investigation protocol prints it as a table by area only when it is filled in."
+        },
+        {
+          "type": "new",
+          "cs": "Statistika testů na alkohol a návykové látky: ve Statistice je nová sekce s testy ročníku po měsících a podle výsledku (žádost o lékařské vyšetření zvlášť), důvodu, zjištěné látky – každá se počítá zvlášť – a lokality, s exportem do CSV. Vidí ji tytéž role jako seznam testů. V seznamu testů nové tlačítko Vytisknout protokoly vytiskne protokoly všech vyfiltrovaných testů najednou, každý na vlastní list.",
+          "en": "Alcohol and drug test statistics: Statistics has a new section with the year’s tests by month and by result (a request for a medical examination separately), reason, substance found – each counted separately – and location, with a CSV export. It is visible to the same roles as the test list. In the test list, the new Print reports button prints the reports of all filtered tests at once, each on its own sheet."
+        },
+        {
+          "type": "new",
+          "cs": "Technici BOZP lokalit: v Nastavení → E-maily a oznámení jde u každé lokality určit techniky (osoby nebo skupiny). Upozornění k úrazu, skoro-nehodě, testu nebo opatření z lokality pak jdou jen jim; lokalita bez techniků, záznam bez lokality a lokalita, jejíž technici nemají poštovní schránku, jdou celé skupině jako dřív. Technik na Přehledu vidí v „Na vás čeká“ ve výchozím stavu svou lokalitu a hlavička karty ji pojmenuje.",
+          "en": "OSH technicians by location: in Settings → Emails and notifications you can set technicians (people or groups) for each location. Notifications about an injury, near miss, test or measure from the location then go only to them; a location without technicians, a record without a location and a location whose technicians have no mailbox go to the whole group as before. On the Overview, a technician sees their own location in “Waiting for you” by default, and the card header names it."
+        },
+        {
           "type": "new",
           "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
           "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
