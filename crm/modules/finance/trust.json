@@ -1,0 +1,6 @@
+{
+ "alg": "ES256",
+ "kid": "ep365cdn-8aebedc5bbe949a1",
+ "doc": "{\"schema\":1,\"app\":\"crm/modules/finance\",\"seq\":1,\"issuedAt\":\"2026-12-21T19:22:00.508Z\",\"latest\":\"1.0.0.0\",\"versions\":{\"1.0.0.0\":{\"manifest\":\"sha384-49HTJORg/6N25+2iyZVHObAbu2OCfdKSfdNobOVEkSwC8sSonql+il9i45fQaK7w\",\"scripts\":{\"ep-365-crm-finance-app\":\"sha384-9xLe3J6rQaTz0Eijy+zISlrS78mzkZXW0ye8H+t2WAHVe9SquEBfd3PFG1+eTcOg\"}}}}",
+ "sig": "VzZ5KcV1bhqr9avSniazUqYz2fKPoHlVoixkrDQS6ssA3U8fXduILP3BW5+zyGlNqcW/qXFIpldDTOiPQYSpXg=="
+}
