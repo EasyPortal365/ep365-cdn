@@ -5,8 +5,28 @@
   "entries": [
     {
       "version": "1.31",
-      "date": "2026-12-13",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "improved",
+          "cs": "Karta Nastavení → Správa verzí ukazuje pod rozbalovací částí „Zkušební verze“ i sestavení novější než poslední vydaná verze. Jsou to verze, které ještě neprošly plným ověřením – aktivujte je jen po dohodě s dodavatelem. Volba „Vždy používat nejnovější vydanou“ teď ukazuje číslo verze, kterou aplikace načte. Ruční zadání čísla verze nahradil tento seznam.",
+          "en": "Settings → Version management now lists builds newer than the latest release under the expandable “Trial versions” section. These have not yet passed full verification — activate one only after agreeing with your supplier. “Always use the latest release” now shows the number of the version the app will load. This list replaces typing a version number by hand."
+        },
+        {
+          "type": "improved",
+          "cs": "Nastavení sekce Pozdrav → „Jméno v úvodním pozdravu“ vypadá a funguje stejně jako v ostatních aplikacích EP365. Uložená volba zůstává beze změny a ukázka respektuje oslovení v 5. pádě.",
+          "en": "Greeting section settings → “Name in the greeting” now looks and works the same as in the other EP365 apps. The saved choice stays unchanged and the example follows the Czech vocative option."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se u některého seznamu nepodaří nastavit oprávnění (typicky při prvním spuštění nebo výpadku), aplikace to při dalším otevření zkusí znovu sama. Pokud to nejde, správce uvidí nahoře upozornění s názvy seznamů.",
+          "en": "If permissions on a list cannot be set (typically on first start or during an outage), the app retries on its own the next time it is opened. If that does not work, the administrator sees a notice at the top with the names of the lists."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nabídka průvodce a upozornění na novinky na úvodní obrazovce se na telefonu čtou celé – tlačítko se posune pod text.",
+          "en": "The guided tour offer and the update notice on the home screen are fully readable on a phone — the button moves below the text."
+        },
         {
           "type": "fixed",
           "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
