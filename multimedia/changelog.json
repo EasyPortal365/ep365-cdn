@@ -5,8 +5,38 @@
   "entries": [
     {
       "version": "1.15",
-      "date": "2026-12-06",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Mediální centrum je nově i v němčině – celé rozhraní, nápověda i průvodce aplikací. Jazyk přepnete tlačítkem DE, nebo se vybere sám podle jazyka hubu či vašeho účtu Microsoft 365.",
+          "en": "The Media Center is now also available in German — the whole interface, help and the app tour. Switch with the DE button, or it is picked automatically from the hub or your Microsoft 365 account language."
+        },
+        {
+          "type": "fixed",
+          "cs": "Počty v přehledech a nastavení mají správný tvar slova („1 soubor“, „3 položky“, „5 položek“).",
+          "en": "Counts in overviews and settings use the correct word form."
+        },
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
+        },
+        {
+          "type": "fixed",
+          "cs": "Úvodní obrazovka na menších monitorech: karty vpravo už nezakrývají text a ikony akcí neleží přes kartu. Rozložení se řídí šířkou aplikace, takže sedí i s otevřeným menu.",
+          "en": "Home screen on smaller monitors: the cards on the right no longer cover the text and the action icons no longer overlap a card. The layout follows the width of the app, so it fits even with the menu open."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nabídka průvodce a upozornění na novinky na úvodní obrazovce se na telefonu čtou celé – tlačítko se posune pod text.",
+          "en": "The guided tour offer and the update notice on the home screen are fully readable on a phone — the button moves below the text."
+        },
+        {
+          "type": "fixed",
+          "cs": "Horní lišta na telefonu už nezakrývá začátek obrazovky s cestou a přepínačem jazyka.",
+          "en": "On a phone, the top bar no longer covers the start of the screen with the breadcrumb and the language switch."
+        },
         {
           "type": "fixed",
           "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
