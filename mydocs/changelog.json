@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.4",
-      "date": "2026-12-07",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Stránkování mezi oddíly Nastavení („Předchozí / Další“) je v angličtině a němčině v jazyce rozhraní, ne česky.",
+          "en": "Paging between Settings sections (“Previous / Next”) now follows the interface language in English and German instead of showing Czech."
+        },
+        {
+          "type": "new",
+          "cs": "Moje dokumenty jsou nově i v němčině – celé rozhraní, průvodce uložením, nápověda i průvodce aplikací. Jazyk přepnete tlačítkem DE, nebo se vybere sám podle jazyka hubu či vašeho účtu Microsoft 365.",
+          "en": "My documents is now also available in German — the whole interface, the saving guide, help and the app tour. Switch with the DE button, or it is picked automatically from the hub or your Microsoft 365 account language."
+        },
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nápověda k odeslání dokumentu e-mailem popisuje dnešní postup: aplikace založí koncept ve vašem Outlooku, příjemce a text dopíšete a odešlete sami. Nově tam najdete i to, co dělat, když koncept vytvořit nejde.",
+          "en": "Help on sending a document by e-mail now describes the current steps: the app creates a draft in your Outlook, you add the recipients and text and send it yourself. It also explains what to do when the draft cannot be created."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se u některého seznamu nepodaří nastavit oprávnění (typicky při prvním spuštění nebo výpadku), aplikace to při dalším otevření zkusí znovu sama. Pokud to nejde, správce uvidí nahoře upozornění s názvy seznamů.",
+          "en": "If permissions on a list cannot be set (typically on first start or during an outage), the app retries on its own the next time it is opened. If that does not work, the administrator sees a notice at the top with the names of the lists."
+        },
         {
           "type": "new",
           "cs": "Nastavení → Na tomto webu → Vzhled: „Aplikace je vložená do stránky webu“. Hlavička se zúží na jeden řádek – název knihovny, web a jen podstatné štítky – a vlastní značka aplikace v levém panelu se nekreslí, protože ji už nese stránka. Nad výpisem dokumentů tím přibude místo. Nad nadpisem se v tomhle vzhledu nekreslí řádek drobečků ani hřebínek – zpět na celý přehled vede šipka v nadpisu.",
