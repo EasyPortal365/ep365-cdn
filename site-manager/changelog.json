@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.7",
-      "date": "2026-12-12",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
+        },
+        {
+          "type": "improved",
+          "cs": "Karta Nastavení → Správa verzí ukazuje pod rozbalovací částí „Zkušební verze“ i sestavení novější než poslední vydaná verze. Jsou to verze, které ještě neprošly plným ověřením – aktivujte je jen po dohodě s dodavatelem. Volba „Vždy používat nejnovější vydanou“ teď ukazuje číslo verze, kterou aplikace načte. Ruční zadání čísla verze nahradil tento seznam.",
+          "en": "Settings → Version management now lists builds newer than the latest release under the expandable “Trial versions” section. These have not yet passed full verification — activate one only after agreeing with your supplier. “Always use the latest release” now shows the number of the version the app will load. This list replaces typing a version number by hand."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pozor, změna přístupů k záznamům aplikace. (1) Správci a schvalovatelé nově vidí odpovědi všech vlastníků v revizi přístupů a všechna roční potvrzení webů, i když nejsou vlastníky webu s aplikací. Dřív viděli jen to, co sami zapsali. Vlastník webu vidí dál jen své. (2) Starší záznamy v evidenci webů a v revizích přístupů se srovnají s oprávněním celého seznamu: kdo má přístup k seznamu, uvidí i je. Přístup, který někdo ručně přidal jen k jednotlivému záznamu, zmizí; vlastník webu, žadatel a revidující svůj záznam uvidí dál. Má-li někdo další číst i dál, přidejte ho do role v Nastavení → Role uživatelů. Přístupů k samotným webům se změna netýká. Proběhne sama, až aplikaci otevře vlastník webu, na kterém běží.",
+          "en": "Please note, access to the app’s records changes. (1) Administrators and approvers now see the answers of all owners in an access review and all yearly site confirmations, even if they are not owners of the site with the app. Previously they saw only what they had written themselves. A site owner still sees only their own. (2) Older records in the site register and in access reviews are aligned with the permissions of the whole list: anyone with access to the list will see them too. Access that someone added by hand to a single record only is removed; the site owner, the requester and the reviewer keep seeing their record. If someone else should keep reading, add them to a role in Settings → User roles. Access to the sites themselves is not affected. The change runs automatically when an owner of the site hosting the app opens it."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se u některého seznamu nepodaří nastavit oprávnění (typicky při prvním spuštění nebo výpadku), aplikace to při dalším otevření zkusí znovu sama. Pokud to nejde, správce uvidí nahoře upozornění s názvy seznamů.",
+          "en": "If permissions on a list cannot be set (typically on first start or during an outage), the app retries on its own the next time it is opened. If that does not work, the administrator sees a notice at the top with the names of the lists."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nabídka průvodce a upozornění na novinky na úvodní obrazovce se na telefonu čtou celé – tlačítko se posune pod text.",
+          "en": "The guided tour offer and the update notice on the home screen are fully readable on a phone — the button moves below the text."
+        },
         {
           "type": "fixed",
           "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
