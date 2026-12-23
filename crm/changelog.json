@@ -5,8 +5,128 @@
   "entries": [
     {
       "version": "1.20",
-      "date": "2026-12-15",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Platby, které vede modul na míru (třeba milníky zakázek), jsou ve Fakturačním plánu ve vlastní skupině a počítají se i do výhledu Příjmů. Zakázka z vyhrané nabídky se nepočítá dvakrát: platební kalendář nabídky se zkrátí o to, co vede zakázka. Z řádku se dostanete rovnou na zakázku.",
+          "en": "Payments managed by a custom module (such as order milestones) now have their own group in the Billing plan and count in the Revenue forecast. An order that came from a won deal is not counted twice: the deal’s payment schedule is shortened by what the order manages. Each row leads straight to the order."
+        },
+        {
+          "type": "new",
+          "cs": "Modul na míru může mít v detailu nabídky svou kartu: ukáže zakázky, které z nabídky vznikly, a u vyhrané nabídky z ní zakázku rovnou založíte.",
+          "en": "A custom module can have its own card in the deal detail: it lists the orders created from the deal, and from a won deal you can create an order right there."
+        },
+        {
+          "type": "fixed",
+          "cs": "Lidé s rolí v CRM otevřou stránku CRM i na webu, kde předtím běžela jiná aplikace EP365. Srovná se samo, jakmile CRM otevře správce. Kdo nevidí částky nabídek, má na Přehledu místo hodnoty pipeline pomlčku. V Nastavení se po výběru sekce ukáže vždy její začátek.",
+          "en": "People with a CRM role can open the CRM page also on a site where another EP365 app was used first. It is aligned automatically as soon as an administrator opens the CRM. Those who cannot see deal amounts get a dash instead of the pipeline value on the Overview. In Settings, choosing a section always shows its beginning."
+        },
+        {
+          "type": "new",
+          "cs": "Faktura v angličtině nebo němčině: jazyk faktury zvolíte při vystavení (předvyplní se podle země odběratele). V tomto jazyce je celé PDF, průvodní e-mail i upomínka. Dřívější faktury zůstávají beze změny.",
+          "en": "Invoices in English or German: you choose the invoice language when issuing it (pre-filled from the customer’s country). The whole PDF, the cover email and the payment reminder are in that language. Earlier invoices stay unchanged."
+        },
+        {
+          "type": "new",
+          "cs": "Vlastní sazby DPH: seznam sazeb nastavíte v Nastavení → Fakturační údaje a nabízí se všude, kde se sazba vybírá – u faktury, položek nabídky, produktů i předplatného.",
+          "en": "Custom VAT rates: set the list of rates in Settings → Billing details, and it is offered wherever a rate is chosen — on invoices, deal items, products and subscriptions."
+        },
+        {
+          "type": "new",
+          "cs": "V Nastavení → Fakturační údaje napíšete vlastní text nad patičkou faktury i vlastní řádek v patičce – s formátováním (tučně, kurzíva, podtržení, odrážky) a delší než dřív, třeba upozornění na jediné platné bankovní účty. K tomu šablonu upomínky s proměnnými (číslo faktury, částka, dny po splatnosti…). Všechno zvlášť pro češtinu, angličtinu a němčinu a s náhledem, jak to bude na faktuře vypadat.",
+          "en": "In Settings → Billing details you can write your own text above the invoice footer and your own footer line — formatted (bold, italic, underline, bullets) and longer than before, for example a notice listing your only valid bank accounts. Plus a payment reminder template with variables (invoice number, amount, days overdue…). All of it separately for Czech, English and German, with a preview of how it will look on the invoice."
+        },
+        {
+          "type": "new",
+          "cs": "Objednávka zákazníka u faktury: číslo objednávky doplníte i po vystavení a soubor objednávky uložíte k faktuře na záložce Dokumenty. Při odeslání ho jedním zaškrtnutím přiložíte k e-mailu.",
+          "en": "Customer purchase order on the invoice: you can add the order number even after issuing, and save the order file to the invoice on the Documents tab. When sending, one tick attaches it to the email."
+        },
+        {
+          "type": "improved",
+          "cs": "Export pro účetní umí kromě jednoho měsíce i celý letošní rok nebo vlastní rozsah měsíců. Při ručním označení faktury jako uhrazené zadáte den, kdy platba přišla.",
+          "en": "The export for your accountant now covers the whole current year or a custom range of months, not just a single month. When you mark an invoice as paid manually, you enter the day the payment arrived."
+        },
+        {
+          "type": "new",
+          "cs": "Položky nabídky přidáte rovnou v průvodci nové nabídky i v její úpravě – z katalogu nebo vlastní položku mimo katalog, každou s vlastní cenou a textem. Text položky se objeví na faktuře pod názvem i ve Word nabídce.",
+          "en": "You can add deal items right in the new deal wizard and when editing a deal — from the catalogue or as a custom item outside it, each with its own price and text. The item text appears on the invoice under the item name and in the Word offer."
+        },
+        {
+          "type": "fixed",
+          "cs": "Kontakty a Firmy se u velkého adresáře (tisíce záznamů) načítají několikanásobně rychleji a už nezamrznou: data se čtou souběžně po menších dávkách a přiřazení kontaktů k firmám se počítá jednou pro celý seznam. Rychleji se otevírají i sestavy a výběr všech záznamů pro hromadné úpravy a o několik sekund rychleji naběhne celá aplikace. Při spuštění se stahuje méně dat: seznamy přenášejí jen to, co ukazují (poznámku si detail záznamu dočte při otevření), počet faktur po splatnosti v menu nečte celé faktury a Nastavení, Příjmy, Reporty, Nápověda, průvodce aplikací a další méně používané části se nestahují při spuštění, ale až po něm nebo při prvním otevření.",
+          "en": "Contacts and Companies now load several times faster with a large address book (thousands of records) and no longer freeze: data is read in parallel in smaller batches, and contacts are matched to companies once for the whole list. Reports and selecting all records for bulk edits also respond faster, and the whole app starts several seconds sooner. Less data is downloaded at startup: lists transfer only what they show (a record’s note is loaded when you open its detail), the overdue-invoice count in the menu no longer reads all invoices, and Settings, Revenue, Reports, Help, the app tour and other less frequently used parts are no longer downloaded at startup, only afterwards or when first opened."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pomocník rozumí částce napsané slovy – „sto třicet tisíc korun“, „dvě stě padesát tisíc eur“ nebo „půl milionu korun“ – stejně jako číslicím.",
+          "en": "The Assistant understands an amount written in words — “one hundred and thirty thousand crowns”, “two hundred and fifty thousand euros” or “half a million crowns” — just like digits."
+        },
+        {
+          "type": "improved",
+          "cs": "Text položky ve Word nabídce: ukázková šablona nabídky nově vypisuje pod názvem položky i její text – jen u položek, které ho mají, bez prázdných řádků. Aktuální ukázkovou šablonu si kdykoli stáhnete v Nastavení → Šablony dokumentů tlačítkem „Stáhnout ukázkovou šablonu“, upravíte ji ve Wordu a nahrajete jako novou; šablony, které už máte uložené, se nemění a text do nich přidáte polem {text}. Jak na to, radí nápověda přímo u položek nabídky, v Nastavení i v Nápovědě.",
+          "en": "Item text in the Word offer: the sample offer template now prints the item text under the item name — only for items that have one, with no empty lines. You can download the current sample template at any time in Settings → Document templates with “Download sample template”, adjust it in Word and upload it as a new one; templates you have already saved stay unchanged, and you add the text to them with the {text} field. Hints are right at the deal items, in Settings and in Help."
+        },
+        {
+          "type": "fixed",
+          "cs": "Rychlejší otevření aplikace pro správce webu, kteří nemají práva ke všem seznamům CRM: přípravné kroky, které na chráněných seznamech skončí odepřením přístupu, se už neopakují při každém otevření, ale nejdřív po několika hodinách – dokončí je správce CRM při své návštěvě.",
+          "en": "Faster opening for site administrators who do not have rights to every CRM list: setup steps that are denied on protected lists are no longer repeated each time the app opens, only after a few hours at the earliest — a CRM administrator completes them on their next visit."
+        },
+        {
+          "type": "new",
+          "cs": "Finanční roli spravujete přímo v aplikaci: v Nastavení → Role uživatelů má vlastní kartu, kam přidáte osobu i skupinu Entra ID – třeba kolegyni, která má vystavovat faktury. Finanční role doplňuje roli o částky nabídek, faktury a sekci Příjmy. Měnit ji smí jen Správce nebo správce webu; role, která jinak spravuje členství, ji vidí jen pro čtení. Když SharePoint změnu odmítne, aplikace řekne proč.",
+          "en": "You manage the finance role right in the app: in Settings → User roles it has its own card where you add a person or an Entra ID group — for example a colleague who is to issue invoices. The finance role adds deal amounts, invoices and the Revenue section to a role. Only an administrator or the site administrator may change it; a role that otherwise manages membership sees it read-only. If SharePoint refuses a change, the app says why."
+        },
+        {
+          "type": "fixed",
+          "cs": "Faktura vystavená z milníku zakázky v modulu na míru se přiřadí k nabídce, ze které zakázka vzešla. Fakturační plán pak ukáže milník nabídky jako vyfakturovaný a výhled v Příjmech ho už nepočítá podruhé vedle vystavené faktury. Když fakturu k nabídce přiřadit nejde (nabídka patří jiné firmě nebo ji spravuje jiný obchodník), průvodce to po vystavení řekne.",
+          "en": "An invoice issued from an order milestone in a custom module is linked to the deal the order came from. The Billing plan then shows the deal’s milestone as invoiced and the Revenue forecast no longer counts it a second time next to the issued invoice. If the invoice cannot be linked to the deal (the deal belongs to another company or is managed by another salesperson), the wizard says so after issuing."
+        },
+        {
+          "type": "new",
+          "cs": "Náklady nabídky rozliší řádky zapsané ručně a řádky převzaté ze schválených přijatých dokladů, pokud je vede modul CRM (s odkazem na doklad). Doklady k přeprodeji doloží nákupní cenu místo odhadu z nabídky, takže se od marže neodečtou dvakrát. Bez takového modulu se nic nemění.",
+          "en": "Deal costs tell apart rows entered by hand from rows taken over from approved received documents when a CRM module manages them (with a link to the document). Documents for resale confirm the purchase price instead of the estimate from the deal, so it is never deducted from the margin twice. Without such a module nothing changes."
+        },
+        {
+          "type": "new",
+          "cs": "Modul pro finanční roli: v Nastavení → Moduly můžete u modulu zaškrtnout i „Finanční role“. Modul pak uvidí členové finanční role, i když nejsou správci CRM.",
+          "en": "Modules for the finance role: in Settings → Modules you can also tick “Finance role” for a module. Members of the finance role then see the module even if they are not CRM administrators."
+        },
+        {
+          "type": "fixed",
+          "cs": "Procenta s desetinným místem se v češtině píšou s čárkou (třeba marže nabídky „47,4 %“), ne s tečkou.",
+          "en": "Percentages with a decimal place now follow the interface language (for example a deal margin of “47.4%”)."
+        },
+        {
+          "type": "fixed",
+          "cs": "Kampaň otevřená ve dvou oknech: když ji v jednom rozešlete, uložení konceptu ve druhém ji už nevrátí mezi koncepty.",
+          "en": "Campaign open in two windows: once you send it from one, saving the draft in the other no longer turns it back into a draft."
+        },
+        {
+          "type": "fixed",
+          "cs": "Přejmenujete-li s Pomocníkem úkol, který máte v kalendáři Outlook, nový název se propíše i tam.",
+          "en": "When you rename a task with the Assistant and the task is in your Outlook calendar, the new name now appears there too."
+        },
+        {
+          "type": "fixed",
+          "cs": "Odkaz na obrazovku otevřený hned po přidělení nové role už neskončí na Přehledu – aplikace počká, až se role ověří.",
+          "en": "A link opened right after a new role was assigned no longer lands on the Dashboard — the app waits until the role is verified."
+        },
+        {
+          "type": "fixed",
+          "cs": "Marže u nabídek bez nákladů: místo 100 % aplikace napíše, že náklady nemusí být úplné. Karta Ziskovost i manažerský report počítají procento jen ze zakázek, u kterých náklady znají, a řeknou, kolika se to netýká.",
+          "en": "Margin of deals without costs: instead of 100% the app says the costs may be incomplete. The Profitability card and the management report calculate the percentage only from deals with known costs and say how many are left out."
+        },
+        {
+          "type": "fixed",
+          "cs": "Příjmy › Skladba a ziskovost: karty se v užším sloupci stránky skládají pod sebe, takže změna proti loňsku už nepřetéká přes okraj karty.",
+          "en": "Revenue › Mix and profitability: in a narrower page column the cards stack below each other, so the change against last year no longer runs over the edge of the card."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pomocník v klidném dni řekne, že nehoří nic u vašich úkolů, nabídek a firem – dřív to znělo, jako by po splatnosti nebyla žádná faktura v celé firmě.",
+          "en": "On a calm day the assistant says that nothing is urgent among your tasks, deals and companies — before, it sounded as if no invoice in the whole company was overdue."
+        },
         {
           "type": "improved",
           "cs": "Graf Příjmy po měsících vysvětlí skok v běžném měsíci: platby vyhraných nabídek, které měly přijít dřív a ještě nejsou vyfakturované, jsou ve sloupci odlišené vodorovnými proužky a pod grafem je věta „z toho po termínu … – N vyhraných nabídek“ s tlačítkem Zobrazit nabídky (název, firma, původní termín, částka; klik otevře nabídku). Ukázková data už takový skok nevyrábějí – vyhrané nabídky obchodní historie mají faktury.",
