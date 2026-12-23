@@ -5,8 +5,28 @@
   "entries": [
     {
       "version": "1.18",
-      "date": "2026-12-12",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
+        },
+        {
+          "type": "improved",
+          "cs": "Karta Nastavení → Správa verzí ukazuje pod rozbalovací částí „Zkušební verze“ i sestavení novější než poslední vydaná verze. Jsou to verze, které ještě neprošly plným ověřením – aktivujte je jen po dohodě s dodavatelem. Volba „Vždy používat nejnovější vydanou“ teď ukazuje číslo verze, kterou aplikace načte. Ruční zadání čísla verze nahradil tento seznam.",
+          "en": "Settings → Version management now lists builds newer than the latest release under the expandable “Trial versions” section. These have not yet passed full verification — activate one only after agreeing with your supplier. “Always use the latest release” now shows the number of the version the app will load. This list replaces typing a version number by hand."
+        },
+        {
+          "type": "fixed",
+          "cs": "Připojená knihovna – přidělení úrovně oprávnění „EP365 Schvalovatel“ schvalovatelům teď projde i na webu, kde tato úroveň ještě není. Dřív se její příprava zastavila chybou a oprávnění se nepřidělilo.",
+          "en": "Linked library — granting the “EP365 Schvalovatel” permission level to approvers now also works on a site where the level does not exist yet. Previously its preparation stopped with an error and the permission was not granted."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nabídka průvodce a upozornění na novinky na úvodní obrazovce se na telefonu čtou celé – tlačítko se posune pod text.",
+          "en": "The guided tour offer and the update notice on the home screen are fully readable on a phone — the button moves below the text."
+        },
         {
           "type": "improved",
           "cs": "Schválení ve více krocích se dá doložit krok po kroku: v detailu dokumentu v oddílu Původ je u každého kroku, kdo ho předal dál podle historie verzí v SharePointu – a to už během schvalování. Když předání uložil někdo jiný, než uvádí záznam kroku, detail na to upozorní stejně jako u posledního schválení. Kde historie verzí záznam kroku nemá, stojí u kroku „Nelze ověřit“.",
