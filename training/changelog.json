@@ -5,8 +5,88 @@
   "entries": [
     {
       "version": "1.0",
-      "date": "2026-11-06",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Z vyhrané nabídky rovnou zakázka: detail nabídky v CRM má kartu „Realizace školení“, ze které zakázku založíte a kde vidíte i ty, které z nabídky už vznikly. Typ školení se předvyplní podle produktů na nabídce. Zakázka má cíl a program školení a lektor je uvidí v projektovém listu.",
+          "en": "From a won deal straight to an order: the deal detail in the CRM has a “Training delivery” card where you create the order and see the ones that already came from the deal. The training type is filled in from the products on the deal. An order has a training goal and programme, and the lecturer sees them in the project sheet."
+        },
+        {
+          "type": "new",
+          "cs": "Typy školení a šablony si vedení spravuje samo v Nastavení: barva v kalendáři, příprava podle typu, nabízená místa a témata lektorů. Typ, který už nenabízíte, vypnete, starší zakázky si ho nechají.",
+          "en": "Management maintains training types and templates in Settings: the calendar colour, preparation by type, suggested places and lecturer topics. A type you no longer offer can be switched off; older orders keep it."
+        },
+        {
+          "type": "new",
+          "cs": "Dokumenty u zakázky: podklady školení vidí i lektor, ale jen u zakázek, na kterých má termín. Interní dokumenty (smlouvy, ceny) jsou v oddělené knihovně jen pro vedení, obchod a účtárnu. Soubory nahrajete tlačítkem nebo přetažením, i celou složku.",
+          "en": "Documents on an order: the lecturer sees the training materials too, but only for orders where they have a date. Internal documents (contracts, prices) are in a separate library for management, sales and accounting only. Upload files with a button or by dragging them in, even a whole folder."
+        },
+        {
+          "type": "new",
+          "cs": "Milníky zakázek jsou i ve Fakturačním plánu CRM a ve výhledu Příjmů. Zakázka z nabídky se nepočítá dvakrát: co vede zakázka, o to se zkrátí platební kalendář nabídky, a záloha vystavená dřív má u zakázky rovnou svůj doklad. Před druhým dokladem na stejnou částku aplikace upozorní.",
+          "en": "Order milestones are also in the CRM billing plan and in the Revenue forecast. An order from a deal is not counted twice: the deal’s payment schedule is reduced by what the order covers, and a deposit issued earlier is already linked to its document. The app warns you before a second document for the same amount."
+        },
+        {
+          "type": "new",
+          "cs": "Napojení na volitelný modul CRM Finance: v detailu zakázky přibude sekce „Náklady a marže akce“ s fakturami lektorů a dalších dodavatelů. Vidí ji jen finanční role CRM. Bez modulu Finance se nic nemění.",
+          "en": "Connection to the optional CRM Finance module: the order detail gets a “Costs and margin” section with invoices from lecturers and other suppliers. Only the CRM finance role sees it. Without the Finance module nothing changes."
+        },
+        {
+          "type": "improved",
+          "cs": "Přehlednější seznamy: Zakázky ukazují typ, lektory, stav přípravy, fakturaci a cenu a dají se řadit i filtrovat. Přehled řekne, co v přípravě chybí a kdo to má dodat. K fakturaci má součty, doklady po splatnosti a očekávané příjmy po měsících. U lektorů je vidět nejbližší termín a chybějící podklady.",
+          "en": "Clearer lists: Orders show the type, lecturers, preparation status, invoicing and price, and can be sorted and filtered. The Overview says what is missing in the preparation and who should supply it. To invoice has totals, overdue documents and expected revenue by month. Lecturers show the nearest date and missing materials."
+        },
+        {
+          "type": "improved",
+          "cs": "Každý vidí jen to, co mu patří: zakázky, termíny a karty lektorů čtou jen lidé s rolí, lektor jen své zakázky a termíny. Zajištění, historie a vyhodnocení s klientem jsou v oddělených seznamech, které lektor nepřečte ani přímo v SharePointu. Starší zakázky a vyhodnocení převede správce tlačítkem v Nastavení. Komu finanční role chybí, tomu aplikace řekne proč něco nevidí a kdo mu roli přidá.",
+          "en": "Everyone sees only what is theirs: orders, dates and lecturer cards are readable only by people with a role, and lecturers see only their own orders and dates. Arrangements, history and client evaluations are in separate lists that a lecturer cannot read even directly in SharePoint. The administrator converts older orders and evaluations with a button in Settings. People without the finance role are told why they cannot see something and who can add the role."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se při prvním otevření nepodaří nastavit oprávnění některého seznamu, aplikace to vedení řekne a vypíše, kterého se to týká. Při dalším otevření to zkusí znovu.",
+          "en": "If the permissions of a list cannot be set when the app is first opened, it tells management and names the list. It tries again the next time the app is opened."
+        },
+        {
+          "type": "fixed",
+          "cs": "Doklad z milníku jde vystavit, jen když ho k fakturaci uvolnil obchod nebo vedení a částka se od té doby nezměnila. Aplikace to ověří z historie; milník, u kterého se to nepotvrdí, je zvlášť i s důvodem.",
+          "en": "A document can be issued from a milestone only when sales or management released it and the amount has not changed since. The app verifies this from the history; a milestone that cannot be confirmed is listed separately with the reason."
+        },
+        {
+          "type": "fixed",
+          "cs": "Číslo zakázky se počítá přesně podle formátu v Nastavení a dvě zakázky založené ve stejnou chvíli nedostanou stejné číslo.",
+          "en": "The order number follows the format in Settings exactly, and two orders created at the same moment do not get the same number."
+        },
+        {
+          "type": "fixed",
+          "cs": "Lektor, kterého odpojíte od uživatelského účtu, ztratí přístup k zakázkám a termínům, který mu aplikace dřív dala.",
+          "en": "A lecturer you disconnect from their user account loses the access to orders and dates that the app gave them earlier."
+        },
+        {
+          "type": "improved",
+          "cs": "Telefon a velká data: přehledy a úprava termínu se vejdou na šířku displeje a zakázky se lektorovi zpřístupní rychle i na webu s tisíci termínů.",
+          "en": "Phone and large data: the overviews and date editing fit the width of the display, and orders become available to the lecturer quickly even on a site with thousands of dates."
+        },
+        {
+          "type": "improved",
+          "cs": "Aplikaci můžete všem otevírat rovnou maximalizovanou (Nastavení → Firma a vzhled) a pamatuje si i vaši vlastní volbu. Nastavení má stejný levý panel jako ostatní aplikace a jeho sekce najdete i přes Ctrl+K.",
+          "en": "You can have the app open maximised for everyone (Settings → Company and appearance), and it also remembers your own choice. Settings have the same left panel as the other apps, and their sections can be found with Ctrl+K."
+        },
+        {
+          "type": "new",
+          "cs": "Nová část Nastavení → Nasazení EP365 ukáže správci, na kterých webech čekají seznamy na doplnění, a dorovná je jedním tlačítkem. Nic se nemaže. Když na doplnění čeká web, běžní uživatelé pracují dál a aplikace jim to klidně oznámí.",
+          "en": "A new section, Settings → EP365 deployment, shows the administrator which sites have lists waiting to be completed and brings them up to date with one button. Nothing is deleted. While a site is waiting, ordinary users keep working and the app simply lets them know."
+        },
+        {
+          "type": "improved",
+          "cs": "Aplikace před spuštěním ověří digitální podpis svého kódu i licenčního souboru. Co podpisem neprojde, se nepoužije a aplikace to srozumitelně řekne.",
+          "en": "Before it starts, the app verifies the digital signature of its code and of the licence file. Anything that fails the check is not used, and the app says so plainly."
+        },
+        {
+          "type": "improved",
+          "cs": "Ukázková data obsahují ceny zakázek, plán fakturace a vyhodnocení s klientem, takže si fakturaci vyzkoušíte hned. Jejich smazání uklidí i to, co jste si na ukázce zkusili, a lektora přiděleného skutečné zakázce ponechá.",
+          "en": "Sample data include order prices, a billing plan and a client evaluation, so you can try invoicing right away. Deleting them also cleans up what you tried on the sample and keeps a lecturer assigned to a real order."
+        },
         {
           "type": "new",
           "cs": "První vydání Realizace školení: zakázky vzdělávací firmy od vyhrané nabídky přes termíny, lektory a přípravu až po vyhodnocení s klientem a fakturaci. Běží přímo v levém menu EP365 CRM (zapíná ji správce CRM, když ji má firma v licenci) a lektoři mají vlastní lektorský portál jen se svými zakázkami a termíny.",
