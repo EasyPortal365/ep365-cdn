@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.20",
-      "date": "2026-12-12",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
+        },
+        {
+          "type": "improved",
+          "cs": "Karta Nastavení → Správa verzí ukazuje pod rozbalovací částí „Zkušební verze“ i sestavení novější než poslední vydaná verze. Jsou to verze, které ještě neprošly plným ověřením – aktivujte je jen po dohodě s dodavatelem. Volba „Vždy používat nejnovější vydanou“ teď ukazuje číslo verze, kterou aplikace načte. Ruční zadání čísla verze nahradil tento seznam.",
+          "en": "Settings → Version management now lists builds newer than the latest release under the expandable “Trial versions” section. These have not yet passed full verification — activate one only after agreeing with your supplier. “Always use the latest release” now shows the number of the version the app will load. This list replaces typing a version number by hand."
+        },
+        {
+          "type": "fixed",
+          "cs": "Úvodní obrazovka na menších monitorech: karty vpravo už nezakrývají text a ikony akcí neleží přes kartu. Rozložení se řídí šířkou aplikace, takže sedí i s otevřeným menu. Na telefonu se ikony vejdou na obrazovku a přepínač jazyka už nezakrývá cestu nad nadpisem.",
+          "en": "Home screen on smaller monitors: the cards on the right no longer cover the text and the action icons no longer overlap a card. The layout follows the width of the app, so it fits even with the menu open. On a phone the icons fit on the screen and the language switch no longer covers the breadcrumb."
+        },
+        {
+          "type": "fixed",
+          "cs": "Upozornění na novinky na úvodní obrazovce se na telefonu čte celé – tlačítko se posune pod text.",
+          "en": "The update notice on the home screen is fully readable on a phone — the button moves below the text."
+        },
+        {
+          "type": "fixed",
+          "cs": "Přímý odkaz do Nastavení nebo na jinou správcovskou obrazovku už správci na okamžik neukáže, že nemá oprávnění. Než aplikace zjistí jeho roli, ukazuje načítání.",
+          "en": "A direct link to Settings or another administrator screen no longer briefly tells an administrator they have no permission. Until the app determines the role, it shows a loading state."
+        },
         {
           "type": "fixed",
           "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
