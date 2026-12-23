@@ -5,8 +5,43 @@
   "entries": [
     {
       "version": "2.6",
-      "date": "2026-12-06",
+      "date": "2026-12-23",
       "changes": [
+        {
+          "type": "new",
+          "cs": "Identity Manager je nově česky, anglicky i německy – celé rozhraní, nápověda i průvodce aplikací. Jazyk přepnete přepínačem CS / EN / DE v hlavičce, nebo se vybere sám podle jazyka Workplace či vašeho účtu Microsoft 365. E-maily správcům a záznamy auditu zůstávají česky.",
+          "en": "Identity Manager is now available in Czech, English and German — the whole interface, help and the app tour. Switch with the CS / EN / DE switch in the header, or it is picked automatically from the Workplace or your Microsoft 365 account language. E-mails to stewards and audit records stay in Czech."
+        },
+        {
+          "type": "new",
+          "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
+          "en": "Settings → General has an option to “Open the app maximized for all users” (off by default). Anyone who shrinks the app with the icon gets it shrunk next time — the user’s choice wins. The greeting-name option now looks and works the same as in the other EP365 apps."
+        },
+        {
+          "type": "fixed",
+          "cs": "Úvodní přehled na menších monitorech: karty vpravo už nezakrývají text ani tlačítka. Rozložení se řídí šířkou aplikace, takže sedí i s otevřeným menu.",
+          "en": "Overview on smaller screens: the cards on the right no longer cover the text or buttons. The layout follows the width of the app, so it fits even with the menu open."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se u některého seznamu nepodaří nastavit oprávnění (typicky při prvním spuštění nebo výpadku), aplikace to při dalším otevření zkusí znovu sama. Pokud to nejde, správce uvidí nahoře upozornění s názvy seznamů.",
+          "en": "If permissions on a list cannot be set (typically on first start or during an outage), the app retries on its own the next time it is opened. If that does not work, the administrator sees a notice at the top with the names of the lists."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nabídka průvodce a upozornění na novinky na úvodní obrazovce se na telefonu čtou celé – tlačítko se posune pod text.",
+          "en": "The guided tour offer and the update notice on the home screen are fully readable on a phone — the button moves below the text."
+        },
+        {
+          "type": "fixed",
+          "cs": "Správci aplikace vidí celý audit akcí a všechny žádosti o skupinu, i když nejsou vlastníky webu. Dřív viděli jen záznamy, které sami založili. Ostatní uživatelé vidí dál jen své. Práva se srovnají sama, až aplikaci poprvé otevře vlastník webu.",
+          "en": "App administrators can see the whole action audit and all group requests even if they are not owners of the site. Previously they saw only the records they had created themselves. Other users still see only their own. Permissions are updated automatically the first time a site owner opens the app."
+        },
+        {
+          "type": "fixed",
+          "cs": "Přímý odkaz do Nastavení nebo na jinou správcovskou obrazovku už správci na okamžik neukáže „Přístup odepřen“. Než aplikace zjistí jeho roli, ukazuje načítání.",
+          "en": "A direct link to Settings or another administrator screen no longer briefly shows an administrator “Access denied”. Until the app determines the role, it shows a loading state."
+        },
         {
           "type": "fixed",
           "cs": "Datum ve formulářích se zobrazuje ve formátu aplikace (např. 3. 12. 2026), ne podle nastavení prohlížeče, a jde ho i napsat.",
