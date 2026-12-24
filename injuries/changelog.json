@@ -5,8 +5,48 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-21",
+      "date": "2026-12-24",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Ve formulářích na telefonu jsou vidět všechna tlačítka dole, takže jde záznam dokončit a uložit. Dřív „Další krok“ a „Uložit“ zůstaly za okrajem displeje.",
+          "en": "In forms on a phone, all the buttons at the bottom are visible, so a record can be finished and saved. Previously “Next step” and “Save” stayed off the edge of the screen."
+        },
+        {
+          "type": "fixed",
+          "cs": "Seznamy, karty a dlaždice se na telefonu vejdou na displej a podrobnost stojí čitelně pod názvem. Dřív jim chyběl pravý okraj nebo se texty mačkaly vedle sebe. V tabulkách na počítači vede dělicí čára až na pravý kraj.",
+          "en": "Lists, cards and tiles fit the phone screen, and details are readable below the name. Previously the right edge was cut off or the texts were squeezed side by side. In tables on a computer, the divider line reaches the right edge."
+        },
+        {
+          "type": "fixed",
+          "cs": "Úvodní přehled na menších monitorech: karty vpravo už nezakrývají text ani tlačítka. Rozložení se řídí šířkou aplikace, takže sedí i s otevřeným menu.",
+          "en": "Overview on smaller screens: the cards on the right no longer cover the text or buttons. The layout follows the width of the app, so it fits even with the menu open."
+        },
+        {
+          "type": "fixed",
+          "cs": "Potvrzovací tlačítko u nevratných akcí (například Smazat) je červené, aby se nedalo splést s běžným potvrzením.",
+          "en": "The confirmation button for irreversible actions (such as Delete) is red, so it cannot be mistaken for an ordinary confirmation."
+        },
+        {
+          "type": "improved",
+          "cs": "Když se u některého seznamu nepodaří nastavit oprávnění (typicky při prvním spuštění nebo výpadku), aplikace to při dalším otevření zkusí znovu sama. Pokud to nejde, správce uvidí nahoře upozornění s názvy seznamů.",
+          "en": "If permissions on a list cannot be set (typically on first start or during an outage), the app retries on its own the next time it is opened. If that does not work, the administrator sees a notice at the top with the names of the lists."
+        },
+        {
+          "type": "fixed",
+          "cs": "Správci aplikace otevřou stránku s aplikací i na webu, kde už dřív běžela jiná aplikace a Stránky webu mají vlastní oprávnění. Skupině správců aplikace (technici BOZP) se k nim doplní jen právo číst, nic víc. Nikomu jinému se přístup nemění.",
+          "en": "App administrators can open the page with the app even on a site where another app was already running and Site Pages have their own permissions. The app administrators group (OSH technicians) is given read access only, nothing more. Nobody else’s access changes."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když nové opatření, test na návykové látky nebo položku číselníku v Nastavení nejde uložit, formulář rovnou napíše, co ještě chybí. Dřív jen přeskočil na krok s chybějícím údajem a důvod neřekl.",
+          "en": "When a new measure, a drug test or a code list item in Settings cannot be saved, the form says right away what is still missing. Previously it only jumped to the step with the missing detail without giving the reason."
+        },
+        {
+          "type": "fixed",
+          "cs": "Upozornění nad obrazovkou je vidět celé. Dřív jeho spodní okraj zakrývala hlavička.",
+          "en": "Notices above the screen are fully visible. Previously the header covered their bottom edge."
+        },
         {
           "type": "fixed",
           "cs": "Anglické a německé rozhraní už nikde nemluví česky: přepínače Zapnuto/Vypnuto, karta Verze aplikace, rozdělení Nastavení, drobečková navigace, povinnosti a adresáti ve Lhůtách a odeslání, stavy v přehledu případu i kapitoly průvodce jsou v jazyce rozhraní. Úřední tisky zůstávají česky. Německé rozhraní pojmenovává technika BOZP všude stejně – „Fachkraft für Arbeitssicherheit“.",
