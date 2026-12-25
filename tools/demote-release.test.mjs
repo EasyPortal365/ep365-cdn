@@ -47,7 +47,7 @@ function buildSeed() {
   fs.writeFileSync(wrongKey, generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ type: 'pkcs8', format: 'pem' }));
   const cdn = path.join(seed, 'ep365-cdn');
   fs.mkdirSync(path.join(cdn, 'tools'), { recursive: true });
-  ['demote-release.mjs', 'sign-trust.mjs', 'pool-lib.mjs'].forEach((n) => fs.copyFileSync(path.join(TOOLS, n), path.join(cdn, 'tools', n)));
+  ['demote-release.mjs', 'sign-trust.mjs', 'pool-lib.mjs', 'signing-key.mjs'].forEach((n) => fs.copyFileSync(path.join(TOOLS, n), path.join(cdn, 'tools', n)));
   write(cdn, 'tools/trust-keys.json', JSON.stringify({ keys: [{ kid, jwk: publicKey.export({ format: 'jwk' }) }] }));
   const kit = path.join(seed, 'ep365-shared', 'packages', 'provisioning', 'scripts', 'build');
   fs.mkdirSync(kit, { recursive: true });

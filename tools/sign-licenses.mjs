@@ -38,6 +38,8 @@
  *   node tools/sign-licenses.mjs --verify-live [--timeout-s 300]
  *        overi soubory na https://cdn.easyportal365.cz/licenses/ (ceka na propagaci Pages)
  *   Klic: --key, jinak env EP365_LICENSE_SIGNING_KEY, jinak ~/.ep365/signing/ep365-license-2026.pem.
+ *   Zamceny klic: heslo z env EP365_LICENSE_SIGNING_KEY_PASSPHRASE, jinak ze Spravce povereni
+ *   Windows (polozka EP365:license-signing-key) - viz signing-key.mjs.
  *
  * Po podpisu: nahrat do $web pres tools/sync-external.mjs licenses --apply (od 4. 12. 2026 licence
  * nejsou v gitu, #522) – dela to publish-licenses.mjs a license-resign-job.mjs v ep365-docs/scripts/licence.
@@ -47,8 +49,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
+import { createHash, createPublicKey, sign, verify } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { openSigningKey } from './signing-key.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // --dir = jina slozka (mesicni uloha ji v suchem behu pousti nad KOPII licenses/)
@@ -225,7 +228,7 @@ if (has('--verify-live')) {
 const keyPath = arg('--key') || process.env.EP365_LICENSE_SIGNING_KEY || path.join(os.homedir(), '.ep365', 'signing', 'ep365-license-2026.pem');
 if (!fs.existsSync(keyPath)) fail('soukromy klic nenalezen: ' + keyPath);
 let priv;
-try { priv = createPrivateKey(fs.readFileSync(keyPath, 'utf8')); } catch (e) { fail('klic nejde nacist: ' + e.message); }
+try { priv = openSigningKey(fs.readFileSync(keyPath, 'utf8'), { cred: 'EP365:license-signing-key', passEnv: 'EP365_LICENSE_SIGNING_KEY_PASSPHRASE' }); } catch (e) { fail('klic nejde nacist: ' + e.message); }
 if (priv.asymmetricKeyType !== 'ec' || (priv.asymmetricKeyDetails || {}).namedCurve !== 'prime256v1') fail('klic neni EC P-256');
 const myKid = kidOf(createPublicKey(priv));
 if (!publicKeys.some(k => k.kid === myKid)) fail('klic ' + myKid + ' neni v tools/license-keys.json – appky by mu neverily');

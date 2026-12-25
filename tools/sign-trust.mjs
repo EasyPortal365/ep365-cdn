@@ -30,6 +30,8 @@
  *   --bootstrap = prvni index appky z celeho repa (jen bez predchoziho trust.json).
  *   node tools/sign-trust.mjs --app <app> --verify-live [--timeout-s 300]
  *   Klic: --key, jinak env EP365_CDN_SIGNING_KEY, jinak ~/.ep365/signing/ep365-cdn-2026.pem.
+ *   Zamceny klic: heslo z env EP365_CDN_SIGNING_KEY_PASSPHRASE, jinak ze Spravce povereni
+ *   Windows (polozka EP365:cdn-signing-key) - viz signing-key.mjs.
  *
  * Exit: 0 OK · 1 chyba (nic nezapsano) · 2 verify-live nesedi
  * Vystupy jsou ASCII (konzole PS 5.1).
@@ -38,9 +40,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
+import { createHash, createPublicKey, sign, verify } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isAppFolder } from './pool-lib.mjs';
+import { openSigningKey } from './signing-key.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CDN_REPO = path.resolve(HERE, '..');
@@ -277,8 +280,8 @@ async function main() {
   let priv;
   try {
     const pem = fs.existsSync(keyPath) ? fs.readFileSync(keyPath, 'utf8') : keyPath;
-    priv = createPrivateKey(pem);
-  } catch (e) { fail('podpisovy klic nejde nacist (' + keyPath + ')'); }
+    priv = openSigningKey(pem, { cred: 'EP365:cdn-signing-key', passEnv: 'EP365_CDN_SIGNING_KEY_PASSPHRASE' });
+  } catch (e) { fail('podpisovy klic nejde nacist: ' + e.message); }
   const der = createPublicKey(priv).export({ type: 'spki', format: 'der' });
   const kid = 'ep365cdn-' + createHash('sha256').update(der).digest('hex').slice(0, 16);
   if (!KEYS.find(k => k.kid === kid)) fail('klic ' + kid + ' neni v tools/trust-keys.json – zavadec by mu neveril');

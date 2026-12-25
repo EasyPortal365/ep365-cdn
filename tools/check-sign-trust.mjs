@@ -29,6 +29,7 @@ try {
   fs.mkdirSync(path.join(root, 'tools'));
   fs.copyFileSync(path.join(HERE, 'sign-trust.mjs'), path.join(root, 'tools', 'sign-trust.mjs'));
   fs.copyFileSync(path.join(HERE, 'pool-lib.mjs'), path.join(root, 'tools', 'pool-lib.mjs'));
+  fs.copyFileSync(path.join(HERE, 'signing-key.mjs'), path.join(root, 'tools', 'signing-key.mjs'));
   const kp = generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const der = kp.publicKey.export({ type: 'spki', format: 'der' });
   const kid = 'ep365cdn-' + createHash('sha256').update(der).digest('hex').slice(0, 16);
@@ -166,7 +167,7 @@ try {
   git('config', 'user.name', 't'); git('config', 'user.email', 't@t');
   fs.copyFileSync(path.join(HERE, '..', '.gitignore'), path.join(root2, '.gitignore'));
   fs.mkdirSync(path.join(root2, 'tools'));
-  ['sign-trust.mjs', 'pool-lib.mjs'].forEach(f => fs.copyFileSync(path.join(HERE, f), path.join(root2, 'tools', f)));
+  ['sign-trust.mjs', 'pool-lib.mjs', 'signing-key.mjs'].forEach(f => fs.copyFileSync(path.join(HERE, f), path.join(root2, 'tools', f)));
   const kp = generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const der = kp.publicKey.export({ type: 'spki', format: 'der' });
   const kid = 'ep365cdn-' + createHash('sha256').update(der).digest('hex').slice(0, 16);
