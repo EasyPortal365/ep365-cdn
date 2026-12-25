@@ -5,8 +5,28 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Mistři nemohou mazat zápisy v knize úrazů, šetřeních, opatřeních, skoro-nehodách, testech ani dokumentech a personalistika v knize, skoro-nehodách a testech – ani ve chvíli, kdy aplikace při otevření vlastníkem webu kontroluje oprávnění. Dřív se jim to právo na okamžik vracelo a po zavření stránky mohlo zůstat. Srovná se to samo, až aplikaci po aktualizaci otevře vlastník webu. Kdo smí co číst a zapisovat, se nemění.",
+          "en": "Supervisors cannot delete entries in the injury log, investigations, actions, near misses, tests or documents, and HR cannot delete them in the injury log, near misses and tests — not even while the app checks permissions when a site owner opens it. Previously the right came back for a moment and could remain if the page was closed. It is corrected automatically once a site owner opens the app after the update. Who can read and write what does not change."
+        },
+        {
+          "type": "improved",
+          "cs": "V souborech CSV už se před hodnotou, která začíná znaménkem (třeba telefon s „+“), neobjevuje apostrof. Excel ji dál otevře jako text, ne jako vzorec.",
+          "en": "CSV files no longer show an apostrophe before a value that starts with a sign (such as a phone number with “+”). Excel still opens it as text, not as a formula."
+        },
+        {
+          "type": "fixed",
+          "cs": "Slova u počtů se řídí číslem: „1 testovaná osoba za rok“ ve statistice testů a „čeká na dokončení“ u jednoho rozepsaného záznamu.",
+          "en": "Words next to numbers follow the number, for example “1 person tested in the year” in the test statistics."
+        },
+        {
+          "type": "improved",
+          "cs": "Správci se aplikace v novém prohlížeči nebo po aktualizaci otevře rychleji. Nastavení a oprávnění seznamů a knihoven, které už sedí, se jen zkontrolují.",
+          "en": "The app opens faster for administrators in a new browser or after an update. List and library settings and permissions that are already correct are only checked."
+        },
         {
           "type": "fixed",
           "cs": "Ve formulářích na telefonu jsou vidět všechna tlačítka dole, takže jde záznam dokončit a uložit. Dřív „Další krok“ a „Uložit“ zůstaly za okrajem displeje.",
