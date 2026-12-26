@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Výpadek při čtení nastavení nebo údajů případu už nezpůsobí tichou chybu. Když technik BOZP nedostane upozornění na nový úraz, aplikace to napíše a zaznamená do historie případu. Uzavřený ročník a povinná fotka platí i při výpadku, úraz z letošního roku nahlásíte vždy. Záznam o úrazu, ohlašovací povinnosti, pojistná událost ani šetření nevzniknou podruhé: záložka místo založení nabídne „Zkusit znovu“.",
+          "en": "A failure while reading the settings or the case data no longer causes a silent error. If the safety officer does not get the notification about a new injury, the app says so and records it in the case history. A closed year and a mandatory photo apply even during a failure, and an injury from this year can always be reported. An injury record, notification duties, an insurance claim or an investigation are not created twice: the tab offers “Try again” instead."
+        },
         {
           "type": "fixed",
           "cs": "Mistři nemohou mazat zápisy v knize úrazů, šetřeních, opatřeních, skoro-nehodách, testech ani dokumentech a personalistika v knize, skoro-nehodách a testech – ani ve chvíli, kdy aplikace při otevření vlastníkem webu kontroluje oprávnění. Dřív se jim to právo na okamžik vracelo a po zavření stránky mohlo zůstat. Srovná se to samo, až aplikaci po aktualizaci otevře vlastník webu. Kdo smí co číst a zapisovat, se nemění.",
