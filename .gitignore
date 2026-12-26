@@ -38,6 +38,10 @@
 # Bezpečné: statické SVG bez skriptů.
 !quick-actions/icon.svg
 
+# Ilustrace ukazkoveho zbozi E-shopu (appka uklada k produktu jen adresu obrazku, knihovnu na fotky
+# nema). Bezpecne: kreslena staticka SVG smysleneho zbozi bez skriptu, odkazu a skutecnych znacek.
+!eshop/demo/*.svg
+
 # Runtime verze aplikací (architektura „trvalý .sppkg + verze z CDN", od 2026-08-01):
 # <app>/releases.json = seznam vydaných verzí (číslo + datum, max ~10; zdroj pro
 # správu verzí v appce a retenci), <app>/<verze>/manifest.json = SPFx komponentní
