@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.18",
-      "date": "2026-12-23",
+      "date": "2026-12-26",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Když se nepodaří načíst nastavení aplikace, schválení dokumentu s číselnou řadou, registrace připojené knihovny a import se zastaví a řeknou proč. Dřív by dokumenty dostaly číslo ve výchozím tvaru místo tvaru, který máte nastavený, a při registraci nebo importu by jim chyběly oblasti. Import navíc používá jen uložené nastavení, ne rozepsané změny. Potvrzení seznámení projde vždy a při ukládání je vidět, že se ukládá. Když se ani opakovaně nepodaří zjistit, jestli je zapnutý přísný režim NIS2, zapíše se bez IP adresy a zařízení a v podkladech pro audit je u něj poznámka proč.",
+          "en": "When the app settings cannot be loaded, approving a document with a number series, registering a connected library and importing stop and say why. Previously the documents would get a number in the default form instead of the one you configured, and registration or import would leave out their areas. Import now also uses only saved settings, not unsaved changes. Confirming an acknowledgement always goes through and shows that it is being saved. If it cannot be determined even after several attempts whether the NIS2 strict mode is on, it is stored without the IP address and device, and the audit records carry a note explaining why."
+        },
         {
           "type": "new",
           "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
