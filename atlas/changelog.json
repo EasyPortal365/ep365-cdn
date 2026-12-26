@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.15",
-      "date": "2026-12-07",
+      "date": "2026-12-26",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Nastavení otevřené odkazem počká, až se načtou uložené hodnoty. Dřív se formulář mohl otevřít s výchozími hodnotami a uložením přepsat ty skutečné. Když se nastavení načíst nepodaří, aplikace to řekne a nabídne nový pokus.",
+          "en": "Settings opened from a link wait until the saved values are loaded. Previously the form could open with default values and saving would overwrite the real ones. If the settings cannot be loaded, the app says so and offers to try again."
+        },
         {
           "type": "improved",
           "cs": "Nový balíček Atlasu žádá oprávnění Microsoft Graph, která potřebují opravy jedním klikem, přenos OneDrivu, upozornění do Teams a kontroly PIM, Intune a Microsoft Defenderu. Zároveň žádá užší oprávnění než dřív: zablokování hosta, ukončení jeho relací a změny licencí mají každé své oprávnění a oprávnění měnit všechny účty v tenantu balíček už nežádá – hosta proto smažete v Entra admin centru (detail hosta tam vede odkazem a smazaného hosta jde ještě 30 dní obnovit). Po nahrání nového balíčku do katalogu aplikací schválí globální správce čekající žádosti v Centru pro správu SharePointu → Pokročilé → Přístup k API; správci SharePointu na to role nestačí. Dokud je neschválí, Atlas běží dál, dotčené obrazovky ukážou chybu oprávnění a seznam Začínáme vypíše, co přesně chybí.",
