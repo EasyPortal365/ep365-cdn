@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "2.0",
-      "date": "2026-12-12",
+      "date": "2026-12-26",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Nastavení se dá upravit a uložit, až když se opravdu načte. Dřív mohlo uložení při pomalém nebo přerušeném připojení nahradit seznamy, třeba zdroje, knihovny nebo povolená místa, výchozími hodnotami.",
+          "en": "Settings can be edited and saved only once they have really loaded. Previously, on a slow or interrupted connection, saving could replace lists such as sources, libraries or allowed locations with default values."
+        },
         {
           "type": "fixed",
           "cs": "Navazující otázka na více dokumentů už neodpovídá jen z jednoho z nich. Když předchozí odpověď vycházela z několika dokumentů a vy se zeptáte například „Seřaď je podle ceny“, asistent pracuje se všemi, i když v předchozí odpovědi citoval jen jeden z nich.",
