@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "2.6",
-      "date": "2026-12-23",
+      "date": "2026-12-26",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Nastavení schématu v Taxonomii se otevře, až když se načte napojení úrovní na Entra ID. Dřív mohla při pomalém připojení změna popisu schématu jeho napojení smazat. Když napojení mezitím změní jiný správce, aplikace ho nepřepíše a řekne to.",
+          "en": "Scheme settings in Taxonomy open only once the levels’ link to Entra ID is loaded. Previously, on a slow connection, changing the scheme description could delete its link. If another administrator changes the link in the meantime, the app does not overwrite it and says so."
+        },
         {
           "type": "new",
           "cs": "Identity Manager je nově česky, anglicky i německy – celé rozhraní, nápověda i průvodce aplikací. Jazyk přepnete přepínačem CS / EN / DE v hlavičce, nebo se vybere sám podle jazyka Workplace či vašeho účtu Microsoft 365. E-maily správcům a záznamy auditu zůstávají česky.",
