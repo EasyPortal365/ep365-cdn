@@ -35,8 +35,10 @@
  *   node tools/prune-cdn.mjs                 # PLAN — nic nemaze
  *   node tools/prune-cdn.mjs --apply         # provede oba prorezy (git rm)
  *   node tools/prune-cdn.mjs --policy <path> # jina politika (testy)
+ *   node tools/prune-cdn.mjs --jen-protipriklady  # jen kroky 2/5 a 2c/5, na CDN nesaha
  *
- * ZAMEK: `--apply` bere `.publish.lock` jako publish-cdn (ceka max 40 min), PLAN ne.
+ * ZAMEK: `--apply` bere `.publish.lock` jako publish-cdn (ceka max 40 min), PLAN ne. Bere ho az PO
+ *   protiprikladech nastroju (2/5, 2c/5) - ty trvaji nejdele a publikaci zdrzovat nemusi.
  *
  * `--apply` COMMITNE A PUSHNE SAM (uvnitr zamku, pathspec jen smazanych cest)
  *   Oba prorezy si `git rm` staguji samy; commit bere jen cesty, ktere smazal tento beh.
@@ -49,6 +51,8 @@
  * Vystup je schvalne ASCII — konzole PS 5.1 rozsype diakritiku.
  */
 import fs from 'node:fs';
+import os from 'node:os';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -58,6 +62,7 @@ const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TOOLS, '..');
 const args = process.argv.slice(2);
 const APPLY = args.indexOf('--apply') !== -1;
+const JEN_PROTIPRIKLADY = args.indexOf('--jen-protipriklady') !== -1;
 const POLICY = (() => {
   const i = args.indexOf('--policy');
   return i !== -1 && args[i + 1] ? path.resolve(args[i + 1])
@@ -123,6 +128,35 @@ function vezmiZamek() {
     }
   }
 }
+// Protipriklady nastroju bezi nad vlastnim mini-CDN v TEMPu, na tomhle repu nezavisi. Pousti se
+// proto PRED zamkem: trvaji 8 az 34 minut podle vytizeni stroje a do 26. 12. 2026 po celou dobu
+// stala kazda publikace. Pod zamkem zustava jen to, co cte nebo meni skutecny obsah CDN.
+// Vysledek zavisi jen na souborech nastroju a na verzi node, proto plati i pro dalsi beh se stejnym
+// otiskem (nejvys 6 h). Udrzba je pousti PRED soupisem pinu (`--jen-protipriklady`): kdyby bezely az
+// po nem, stihl by mezitim nekdo publikovat a prune-versions by zastaraly soupis odmitl.
+const RAZITKO = path.join(os.tmpdir(), 'ep365-prune-protipriklady.json');
+function otiskNastroju() {
+  const h = createHash('sha256').update(process.version);
+  fs.readdirSync(TOOLS).filter(f => /\.mjs$/.test(f)).sort().forEach(f => h.update(f).update(fs.readFileSync(path.join(TOOLS, f))));
+  return h.digest('hex');
+}
+function protiprikladyPlati() {
+  try {
+    const z = JSON.parse(fs.readFileSync(RAZITKO, 'utf8')), vek = Date.now() - z.at;
+    return z.otisk === otiskNastroju() && vek >= 0 && vek < 6 * 3600000 ? Math.round(vek / 60000) : null;
+  } catch (e) { return null; }
+}
+const predMin = protiprikladyPlati();
+if (predMin !== null) console.log('2/5 a 2c/5: protipriklady prosly pred ' + predMin + ' min nad stejnymi nastroji - neopakuji.\n');
+else {
+  const otisk = otiskNastroju();
+  krok('2/5 kontrola pin guardu (protipriklad) - #250', 'check-pin-guard.mjs', []);
+  // Sdilene uloziste <app>/chunks/ (od 2026-09-24): prune-versions z nej maze jen soubory,
+  // na ktere po prorezu nemiri zadna verze. Protipriklad dokazuje, ze pocitani odkazu drzi.
+  krok('2c/5 kontrola sdileneho uloziste chunku (protipriklad)', 'check-chunk-pool.mjs', []);
+  if (otisk === otiskNastroju()) fs.writeFileSync(RAZITKO, JSON.stringify({ otisk, at: Date.now() }));
+}
+if (JEN_PROTIPRIKLADY) process.exit(0);
 if (APPLY) vezmiZamek();
 
 // ------------------------------------------------------------- 0. politika ---
@@ -173,7 +207,9 @@ console.log('Rezim: ' + (APPLY ? 'APPLY (maze)' : 'PLAN (nic se nemaze)') + '\n'
 // -------------------------------------------------------------- pomocnik ----
 function krok(nazev, tool, argy, { povinnyUspech = true } = {}) {
   console.log('--- ' + nazev + ' ---');
+  const od = Date.now();
   const r = spawnSync(process.execPath, [path.join(TOOLS, tool)].concat(argy), { stdio: 'inherit' });
+  console.log('(' + ((Date.now() - od) / 60000).toFixed(1) + ' min)');
   if (povinnyUspech && r.status !== 0) konec(nazev + ' skoncil kodem ' + r.status + ' - dalsi kroky se NEPOUSTEJI.');
   console.log('');
   return r.status;
@@ -182,10 +218,6 @@ function krok(nazev, tool, argy, { povinnyUspech = true } = {}) {
 // -------------------------------------------------------------- 1.-2. brany --
 const patternArg = PATTERNS.length ? ['--protect-patterns', PATTERNS.join(',')] : [];
 krok('1/5 kontrola stabilnich koreni (loader + bundly rozsireni) - par. 23.8/23.10', 'check-stable-roots.mjs', ['--keep', String(KEEP_BUNDLES)].concat(patternArg));
-krok('2/5 kontrola pin guardu (protipriklad) - #250', 'check-pin-guard.mjs', []);
-// Sdilene uloziste <app>/chunks/ (od 2026-09-24): prune-versions z nej maze jen soubory,
-// na ktere po prorezu nemiri zadna verze. Protipriklad dokazuje, ze pocitani odkazu drzi.
-krok('2c/5 kontrola sdileneho uloziste chunku (protipriklad)', 'check-chunk-pool.mjs', []);
 // Jmena zakazniku ve VEREJNEM `pages/` (#325): strazce existoval, ale nevolal ho nikdo -
 // v publikacnich skriptech byl jen v komentari. Prorez je jediny krok, ktery nad timhle
 // repem bezi pravidelne, takze brana patri sem.
