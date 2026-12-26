@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.15",
-      "date": "2026-12-23",
+      "date": "2026-12-26",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Nastavení → Obecné a Motiv se otevře, až když se uložené hodnoty načtou. Dřív stačilo v Nastavení obnovit stránku, změnit jedno pole a uložit, a ostatní volby se vrátily na výchozí. Když se nastavení načíst nepodaří, aplikace to řekne a nabídne nový pokus.",
+          "en": "Settings → General and Theme open only after the saved values have loaded. Previously, refreshing the page in Settings, changing one field and saving could reset the other options to their defaults. If the settings cannot be loaded, the app says so and offers another try."
+        },
         {
           "type": "new",
           "cs": "Mediální centrum je nově i v němčině – celé rozhraní, nápověda i průvodce aplikací. Jazyk přepnete tlačítkem DE, nebo se vybere sám podle jazyka hubu či vašeho účtu Microsoft 365.",
