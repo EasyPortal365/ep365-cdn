@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-21",
+      "date": "2026-12-27",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Rozepsaný typ benefitu v Nastavení a rozepsaná oprava osobních údajů se při zavření panelu křížkem, klávesou Esc, klikem vedle panelu nebo tlačítkem Zrušit nejdřív zeptají, jestli změny zahodit. Dřív se panel zavřel a napsaný text zmizel.",
+          "en": "An unsaved benefit type in Settings and an unfinished personal data correction now ask whether to discard the changes before the panel closes via the cross, Esc, a click outside the panel or Cancel. Previously the panel closed and the text was lost."
+        },
         {
           "type": "new",
           "cs": "Varianta benefitu může mít vlastní Word šablonu – například datový tarif jiný formulář než hlasový. Bez ní platí šablona benefitu.",
