@@ -5,8 +5,98 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "changes": [
+        {
+          "type": "improved",
+          "cs": "Potvrzovací okna mají jednotnou podobu a dají se ovládat z klávesnice. Vybraná je vždy bezpečná volba, Esc i klik vedle okna akci zruší a na telefonu jsou tlačítka přes celou šířku.",
+          "en": "Confirmation windows now look the same everywhere and work fully from the keyboard. The safe choice is always selected first, Esc or a click outside cancels, and on a phone the buttons span the full width."
+        },
+        {
+          "type": "fixed",
+          "cs": "Tlačítko, kterým zahodíte rozepsané změny nebo potvrdíte nevratnou akci, je červeně orámované, aby se nedalo splést s běžným potvrzením.",
+          "en": "The button that discards unsaved changes or confirms an irreversible action has a red outline, so it cannot be mistaken for an ordinary confirmation."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nápověda se na telefonu dá číst: témata jsou ve výběru nahoře a odpovědi přes celou šířku. Dřív zůstaly odpovědi za okrajem displeje.",
+          "en": "Help is readable on a phone: topics are in a picker at the top and answers use the full width. Previously the answers stayed off the edge of the screen."
+        },
+        {
+          "type": "fixed",
+          "cs": "V tabulkách vede dělicí čára až na pravý kraj a na telefonu v kartách nezůstává osamocená šipka.",
+          "en": "In tables the dividing line reaches the right edge, and cards on a phone no longer show a stray arrow."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na telefonu se široké karty a dlaždice vejdou na displej. Dřív jim chyběl pravý okraj.",
+          "en": "Wide cards and tiles fit the phone screen. Previously their right edge was cut off."
+        },
+        {
+          "type": "improved",
+          "cs": "Čtečka obrazovky čte klikací řádky tabulek po sloupcích, ne jako jedno tlačítko.",
+          "en": "Screen readers read clickable table rows column by column, not as a single button."
+        },
+        {
+          "type": "improved",
+          "cs": "Správci se aplikace v novém prohlížeči nebo po aktualizaci otevře rychleji. Nastavení seznamů a knihoven, které už sedí, se jen zkontroluje.",
+          "en": "The app opens faster for administrators in a new browser or after an update. List and library settings that are already correct are only checked."
+        },
+        {
+          "type": "fixed",
+          "cs": "Vydaný dokument se už nemůže vrátit autorovi jako nevydaný. Stávalo se to, když měl někdo soubor při vydávání otevřený ve Wordu. Aplikace teď vydání nezačne, dokud se Word nezavře, a už vydanou verzi vždy dokončí.",
+          "en": "A released document can no longer be sent back to its author as unreleased. This happened when someone had the file open in Word during the release. The app now does not start the release until Word is closed, and always completes a version that is already released."
+        },
+        {
+          "type": "fixed",
+          "cs": "U druhu s připomínkami, ale bez kontroly QT a schválení, vyjde soubor, který autor upravil podle připomínek a nahrál před tlačítkem „Ano – pokračovat“. Dřív se dokument pokaždé vrátil.",
+          "en": "For document types with comments but without QT check and approval, the file the author revised and uploaded before choosing to continue is released. Previously the document was returned every time."
+        },
+        {
+          "type": "fixed",
+          "cs": "Revize beze změny vždy vychází z obsahu platné verze. Úpravy, které mezitím někdo udělal v pracovním souboru, se do Publikovaných nedostanou a Průběh to řekne. Pracovní soubor platného dokumentu se z detailu otevírá jen k prohlížení.",
+          "en": "A review without changes always uses the content of the valid version. Edits made to the working file in the meantime do not reach Published, and the history says so. The working file of a valid document now opens from the detail for viewing only."
+        },
+        {
+          "type": "fixed",
+          "cs": "Jeden dokument vydává vždy jen jedno okno. Kdo přijde druhý, uvidí, kdo dokument právě vydává. Přerušené vydání jde dokončit po pěti minutách, ten, komu skončilo chybou, ho dokončí hned. Platná verze tak neskončí omylem v archivu.",
+          "en": "Only one window releases a document at a time. Anyone else sees who is releasing it. An interrupted release can be completed after five minutes, and immediately by the person whose release failed. The valid version can no longer end up in the archive by mistake."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když se soubor po kontrole QT změní, schválit nejde. Schvalovatel se to dozví a dokument vrátí autorovi.",
+          "en": "If the file changes after the QT check, it cannot be approved. The approver is told and returns the document to the author."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když při odesílání připomínek vypadne spojení, stačí je odeslat znovu. Doplní se jen to, co chybí, a kolo se do té doby neuzavře.",
+          "en": "If the connection drops while sending comments, just send them again. Only the missing ones are added, and the round stays open until then."
+        },
+        {
+          "type": "fixed",
+          "cs": "Dokument po výpadku spojení nezůstane bez řešitele. Chybějící úkol i s e-mailem aplikace doplní při dalším otevření dokumentu nebo při otevření aplikace kvalitou.",
+          "en": "A document no longer stays without an assignee after a connection failure. The app adds the missing task and sends the e-mail the next time someone opens the document or quality opens the app."
+        },
+        {
+          "type": "fixed",
+          "cs": "Řízený výtisk vytištěný z předchozí verze se nedá ohlásit jako připravený. Aplikace řekne, že je potřeba ho vytisknout znovu.",
+          "en": "A controlled copy printed from the previous version cannot be reported as ready. The app says it has to be printed again."
+        },
+        {
+          "type": "fixed",
+          "cs": "Čtenář, který drží řízený výtisk, potvrdí převzetí i likvidaci a na úvodu mu nesvítí chyba úkolů.",
+          "en": "A reader who holds a controlled copy can confirm receipt and disposal, and no longer sees a task error on the home page."
+        },
+        {
+          "type": "fixed",
+          "cs": "Po zahození nové verze zůstane dokumentu autor, kterého mu mezitím nastavila kvalita nebo administrátor.",
+          "en": "After a new version is discarded, the document keeps the author set in the meantime by quality or an administrator."
+        },
+        {
+          "type": "improved",
+          "cs": "Vydání přísněji ověřuje, kdo zapsal jednotlivé kroky, zda připravený soubor nikdo nevyměnil a zda archivaci opravdu schválil určený schvalovatel.",
+          "en": "The release now checks more strictly who recorded each step, that nobody replaced the prepared file, and that archiving was approved by the assigned approver."
+        },
         {
           "type": "fixed",
           "cs": "Panely, do kterých píšete nebo vybíráte – připomínky a rozhodnutí o dokumentu, revize, archivace, žádost o řízený výtisk, jeho zrušení, odmítnutí a předání, přeřazení úkolu a autora, doplnění lidí k verzi, oznámení o vydání a nahlášení chyby – se při zavření křížkem, klávesou Esc, klikem vedle panelu nebo tlačítkem Zrušit nejdřív zeptají, jestli změny zahodit. Totéž platí pro odpověď zpracovateli u připomínky, přepnutí záložky detailu a tlačítko „Celý detail“. Dřív se panel zavřel a napsaný text zmizel.",
