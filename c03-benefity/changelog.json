@@ -9,6 +9,11 @@
       "changes": [
         {
           "type": "fixed",
+          "cs": "Žádost se odešle, vyřídí a prodlouží jen podle načtených údajů. Limit a nárok se ověří těsně před odesláním, bez načteného typu benefitu se nic nezapíše a aplikace řekne proč. Dřív mohla po výpadku čtení projít žádost nad limit, zmizet konec platnosti nebo se u konceptu objevit „Odesláno“, i když se nic neodeslalo. Převod dat si zaměstnance přečte znovu před zápisem.",
+          "en": "Requests are sent, processed and renewed only from data that has been read. The limit and eligibility are checked right before sending, and without the benefit type nothing is written and the app says why. Previously, after a failed read, a request over the limit could go through, the end date could disappear, or a draft could show “Sent” although nothing had been sent. The data transfer reads employees again before writing."
+        },
+        {
+          "type": "fixed",
           "cs": "Rozepsaný typ benefitu v Nastavení a rozepsaná oprava osobních údajů se při zavření panelu křížkem, klávesou Esc, klikem vedle panelu nebo tlačítkem Zrušit nejdřív zeptají, jestli změny zahodit. Dřív se panel zavřel a napsaný text zmizel.",
           "en": "An unsaved benefit type in Settings and an unfinished personal data correction now ask whether to discard the changes before the panel closes via the cross, Esc, a click outside the panel or Cancel. Previously the panel closed and the text was lost."
         },
