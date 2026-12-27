@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-17",
+      "date": "2026-12-27",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Panely, do kterých píšete nebo vybíráte – připomínky a rozhodnutí o dokumentu, revize, archivace, žádost o řízený výtisk, jeho zrušení, odmítnutí a předání, přeřazení úkolu a autora, doplnění lidí k verzi, oznámení o vydání a nahlášení chyby – se při zavření křížkem, klávesou Esc, klikem vedle panelu nebo tlačítkem Zrušit nejdřív zeptají, jestli změny zahodit. Totéž platí pro odpověď zpracovateli u připomínky, přepnutí záložky detailu a tlačítko „Celý detail“. Dřív se panel zavřel a napsaný text zmizel.",
+          "en": "Panels where you type or pick something – comments and document decisions, review, archiving, a controlled copy request and its cancellation, rejection and handover, task and author reassignment, adding people to a version, release notice and bug report – now ask whether to discard the changes before closing via the cross, Esc, a click outside the panel or Cancel. The same applies to a reply to a reviewer, switching tabs in the document detail and the Full detail button. Previously the panel closed and the text was lost."
+        },
         {
           "type": "new",
           "cs": "Nastavení → Šablony dokumentů: šablonu ke každému typu dokumentu nahrajete, nahradíte, stáhnete nebo odeberete přímo v aplikaci – do skryté knihovny šablon už chodit nemusíte. U typu vidíte název šablony, velikost, verzi a kdo a kdy ji naposledy změnil. Soubor stačí přetáhnout na řádek typu; nahrazení uloží novou verzi (předchozí zůstává v historii knihovny) a odebraná šablona jde do koše webu.",
