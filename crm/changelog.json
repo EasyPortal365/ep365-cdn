@@ -5,8 +5,18 @@
   "entries": [
     {
       "version": "1.20",
-      "date": "2026-12-23",
+      "date": "2026-12-27",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Vlastní stránky v menu ze souboru HTML se znovu zobrazují. Místo stránky se dosud objevila chyba načtení.",
+          "en": "Custom menu pages from an HTML file are displayed again. Until now a loading error appeared instead of the page."
+        },
+        {
+          "type": "fixed",
+          "cs": "Nastavení se otevře, až když je uložená konfigurace načtená. Dřív mohla sekce otevřená hned po startu ukázat výchozí nebo dříve zapamatované hodnoty a jejich uložení by přepsalo ty dnešní, i změny jiného správce. Když se konfigurace nenačte, aplikace to napíše a nabídne „Zkusit znovu“.",
+          "en": "Settings open only once the saved configuration has loaded. Before, a section opened right after start could show default or previously remembered values, and saving them would have overwritten today’s ones, including changes by another administrator. If the configuration does not load, the app says so and offers “Try again”."
+        },
         {
           "type": "new",
           "cs": "Platby, které vede modul na míru (třeba milníky zakázek), jsou ve Fakturačním plánu ve vlastní skupině a počítají se i do výhledu Příjmů. Zakázka z vyhrané nabídky se nepočítá dvakrát: platební kalendář nabídky se zkrátí o to, co vede zakázka. Z řádku se dostanete rovnou na zakázku.",
