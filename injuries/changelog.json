@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.1",
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "E-mail, ke kterému patří příloha, odejde až po načtení dokumentů případu. Když se dokumenty načíst nepodaří, aplikace to napíše a nabídne „Zkusit znovu“. Když text e-mailu mluví o příloze a žádná není vybraná, aplikace na to před odesláním upozorní. Záznam o úrazu jde podat, až když se načtou opatření ze šetření, nebo je vyplníte ručně.",
+          "en": "An e-mail that needs an attachment is sent only after the case documents have loaded. If the documents cannot be loaded, the app says so and offers “Try again”. If the e-mail text mentions an attachment and none is selected, the app points it out before sending. An injury record can be filed once the measures from the investigation have loaded, or you fill them in manually."
+        },
         {
           "type": "fixed",
           "cs": "Výpadek při čtení nastavení nebo údajů případu už nezpůsobí tichou chybu. Když technik BOZP nedostane upozornění na nový úraz, aplikace to napíše a zaznamená do historie případu. Uzavřený ročník a povinná fotka platí i při výpadku, úraz z letošního roku nahlásíte vždy. Záznam o úrazu, ohlašovací povinnosti, pojistná událost ani šetření nevzniknou podruhé: záložka místo založení nabídne „Zkusit znovu“.",
