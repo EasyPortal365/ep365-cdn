@@ -5,8 +5,28 @@
   "entries": [
     {
       "version": "1.31",
-      "date": "2026-12-23",
+      "date": "2026-12-30",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Oprávnění Dotazů a námětů se při otevření správcem jen zkontrolují a upraví se jen to, co nesedí. Dřív se v každém novém prohlížeči nastavovala celá znovu.",
+          "en": "When an administrator opens Workplace, permissions for Questions and ideas are only checked, and only what is wrong is changed. Previously they were set again in full in every new browser."
+        },
+        {
+          "type": "fixed",
+          "cs": "Věta při načítání Workplace je ve stejném jazyce jako Workplace. Dřív byla vždy česky.",
+          "en": "The message shown while Workplace is loading now uses the same language as Workplace. Previously it was always in Czech."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na telefonu se široké karty a dlaždice vejdou na displej. Dřív jim chyběl pravý okraj.",
+          "en": "Wide cards and tiles fit the phone screen. Previously their right edge was cut off."
+        },
+        {
+          "type": "fixed",
+          "cs": "Karty v „Můj den“ mají slovo podle počtu: „1 zakázka je“, „3 zakázky jsou“, „5 zakázek je“. Dřív stálo u každého počtu totéž slovo.",
+          "en": "In Czech, card titles in “My day” now use the right word form for the count. English titles are unchanged."
+        },
         {
           "type": "improved",
           "cs": "Karta Nastavení → Správa verzí ukazuje pod rozbalovací částí „Zkušební verze“ i sestavení novější než poslední vydaná verze. Jsou to verze, které ještě neprošly plným ověřením – aktivujte je jen po dohodě s dodavatelem. Volba „Vždy používat nejnovější vydanou“ teď ukazuje číslo verze, kterou aplikace načte. Ruční zadání čísla verze nahradil tento seznam.",
