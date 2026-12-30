@@ -5,8 +5,38 @@
   "entries": [
     {
       "version": "1.4",
-      "date": "2026-12-23",
+      "date": "2026-12-30",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Lišta knihovny s cestou a tlačítkem „Uložit sem“ se při posouvání drží u horního okraje. Dřív stála o kus níž a nad ní byly vidět řádky seznamu. Stejně se srovnal i postup při ukládání dokumentu.",
+          "en": "The library bar with the path and the “Save here” button now stays at the top edge while scrolling. Previously it sat a little lower and list rows were visible above it. The steps shown while saving a document are aligned the same way."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na telefonu se široké karty a dlaždice vejdou na displej. Dřív jim chyběl pravý okraj.",
+          "en": "Wide cards and tiles fit the phone screen. Previously their right edge was cut off."
+        },
+        {
+          "type": "fixed",
+          "cs": "Upozornění nad obrazovkou je vidět celé. Dřív jeho spodní okraj zakrývala hlavička.",
+          "en": "Notices above the screen are fully visible. Previously the header covered their bottom edge."
+        },
+        {
+          "type": "fixed",
+          "cs": "Hlášení po smazání více dokumentů je česky správně: „3 dokumenty jsou v koši webu“. Stejně se řídí číslem i popisek řízených dokumentů v Přehledu využití.",
+          "en": "The message after deleting several documents and the controlled documents label in the usage overview use correct word forms."
+        },
+        {
+          "type": "improved",
+          "cs": "Správci se aplikace v novém prohlížeči nebo po aktualizaci otevře rychleji. Nastavení a oprávnění seznamů a knihoven, které už sedí, se jen zkontrolují.",
+          "en": "The app opens faster for administrators in a new browser or after an update. List and library settings and permissions that are already correct are only checked."
+        },
+        {
+          "type": "fixed",
+          "cs": "Vrácení dokumentu z rezervace nabídne koncept všude, kde ho knihovna vede, i u dokumentu otevřeného z hledání. Dřív se tam bez dotazu uložila hlavní verze, kterou vidí všichni čtenáři. Když se knihovnu nepodaří přečíst, dokument vrátit nejde a aplikace řekne proč.",
+          "en": "Checking in a document now offers a draft wherever the library keeps drafts, including documents opened from search. Previously a major version visible to all readers was saved without asking. If the library cannot be read, the document cannot be checked in and the app says why."
+        },
         {
           "type": "fixed",
           "cs": "Stránkování mezi oddíly Nastavení („Předchozí / Další“) je v angličtině a němčině v jazyce rozhraní, ne česky.",
