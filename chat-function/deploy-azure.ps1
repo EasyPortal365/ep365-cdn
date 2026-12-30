@@ -394,11 +394,11 @@ if ($AzureOpenAiDeployment -eq '') { $AzureOpenAiDeployment = $OpenAiModelName }
 # (typicky Azure Cloud Shell). URL zipu aktualizuje EasyPortal365 pri kazdem release
 # (viz scripts/build-release-zip.ps1).
 $CdnTemplateUrl = 'https://cdn.easyportal365.cz/chat-function/main.json'
-$CdnPackageUrl  = 'https://cdn.easyportal365.cz/chat-function/ep365-chat-function-1.16.0.zip'
+$CdnPackageUrl  = 'https://cdn.easyportal365.cz/chat-function/ep365-chat-function-1.16.2.zip'
 # SHA256 zipu z $CdnPackageUrl - drzi ho build-release-zip.ps1 spolu s URL. Bezpecnostni
 # audit 2026-11-16 (E-2): zip z CDN se pred config-zip overi proti tomuto otisku. Otisk
 # je v kopii skriptu z repa, ne vedle zipu na CDN, takze prepsany zip na CDN neprojde.
-$CdnPackageSha256 = '6ba10acb6ef1beb84ee5eb3ec23a5072bb44ca7536f5e6c9e7b2e4f073ab09eb'
+$CdnPackageSha256 = '0c5d8f08e32852bb7b2cbab0a2368b8f194808a3c81e57bbab977575f5607318'
 
 # Docasna slozka - $env:TEMP na Windows, GetTempPath() v Azure Cloud Shellu (Linux)
 $TempBase = $env:TEMP
@@ -938,6 +938,16 @@ try {
         elseif ($prevChannel -ne '') { $effectiveUpdateChannel = 'stable' }
     }
 
+    # Brana identity (TECH-DEBT #512, Kami 12. 11. 2026): NOVA instalace dostane rovnou 'required'.
+    # Do spusteni setup-auth.ps1 (audience a tenant) sluzba odmita vsechno (503 auth_not_configured),
+    # po nem jen volani bez tokenu (401). Smoke test obe odpovedi zna. Aktualizace existujici
+    # instalace rezim NEMENI - bez ulozene hodnoty zustava 'optional' jako dosud.
+    $effectiveAuthMode = 'required'
+    if ($functionAppExisted) {
+        $effectiveAuthMode = ([string]$preservedSettings['EP365_AUTH_MODE']).Trim().ToLower()
+        if (@('optional', 'required', 'off') -notcontains $effectiveAuthMode) { $effectiveAuthMode = 'optional' }
+    }
+
     $deployName = 'ep365-chat-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
     $bicepParams = @(
         ('functionAppName=' + $FunctionAppName),
@@ -965,6 +975,7 @@ try {
     # plati i pri nasazeni starsi sablony, ktera ty parametry jeste nezna.
     if ($effectiveAutoUpdate -ne 'on') { $bicepParams += ('autoUpdate=' + $effectiveAutoUpdate) }
     if ($effectiveUpdateChannel -ne 'stable') { $bicepParams += ('updateChannel=' + $effectiveUpdateChannel) }
+    # Rezim brany se sablone neposila: konecnou hodnotu skript nastavi pri obnove App Settings.
 
     if ($AadTenantId -ne '')     { $bicepParams += ('aadTenantId=' + $AadTenantId) }
     if ($AadClientId -ne '')     { $bicepParams += ('aadClientId=' + $AadClientId) }
@@ -1146,7 +1157,7 @@ try {
         if ($key -eq 'EP365_SETTINGS_SITE_URL' -and $SettingsSiteUrl -ne '') { continue }
         # Automaticke aktualizace se nastavuji nize VZDY explicitne - jejich hodnota uz
         # zalohu zohlednila (parametr > drivejsi hodnota > vychozi).
-        if ($key -eq 'EP365_AUTO_UPDATE' -or $key -eq 'EP365_UPDATE_CHANNEL') { continue }
+        if ($key -eq 'EP365_AUTO_UPDATE' -or $key -eq 'EP365_UPDATE_CHANNEL' -or $key -eq 'EP365_AUTH_MODE') { continue }
         $v = $preservedSettings[$key]
         if ([string]::IsNullOrEmpty($v)) { continue }
         $restoreArgs += ($key + '=' + $v)
@@ -1156,12 +1167,13 @@ try {
     # ze je zapnuty.
     $restoreArgs += ('EP365_AUTO_UPDATE=' + $effectiveAutoUpdate)
     $restoreArgs += ('EP365_UPDATE_CHANNEL=' + $effectiveUpdateChannel)
+    $restoreArgs += ('EP365_AUTH_MODE=' + $effectiveAuthMode)
     # Vypiseme jen NAZVY klicu - hodnoty (vc. AAD_CLIENT_SECRET) se do konzole netisknou.
     $restoredKeys = ($restoreArgs | ForEach-Object { ($_ -split '=', 2)[0] } | Sort-Object) -join ', '
     Write-Host ('Nastavuji App Settings zachovane z predchoziho nasazeni a automaticke aktualizace (hodnoty se netisknou): ' + $restoredKeys)
     az functionapp config appsettings set --name $FunctionAppName --resource-group $ResourceGroupName --settings $restoreArgs -o none 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) {
-        Write-Host ' Upozorneni: nastaveni nekterych App Settings selhalo - overte je rucne v Azure Portalu (vc. EP365_AUTO_UPDATE / EP365_UPDATE_CHANNEL).' -ForegroundColor Yellow
+        Write-Host ' Upozorneni: nastaveni nekterych App Settings selhalo - overte je rucne v Azure Portalu (vc. EP365_AUTO_UPDATE / EP365_UPDATE_CHANNEL / EP365_AUTH_MODE).' -ForegroundColor Yellow
     }
 
     # ----------------------------------------------------------------------
@@ -1339,6 +1351,32 @@ try {
                 break
             }
             catch {
+                # Zavrena brana identity (aktualizace instalace s rezimem required): 401 bez tokenu
+                # je spravna odpoved bezici funkce, ne vada nasazeni.
+                $smokeStatus = 0
+                if ($_.Exception.PSObject.Properties['Response'] -and $_.Exception.Response) { $smokeStatus = [int]$_.Exception.Response.StatusCode }
+                if ($smokeStatus -eq 401 -and $effectiveAuthMode -eq 'required') {
+                    Write-Host 'Funkce bezi a volani bez tokenu odmitla (401) - brana identity je zavrena, jak ma byt. Odpoved modelu overte dotazem v AI Asistentovi.' -ForegroundColor Green
+                    $smokeInfo = 'OK (brana identity zavrena, 401 bez tokenu)'
+                    break
+                }
+                # Nova instalace pred setup-auth.ps1: 503 s kodem auth_not_configured. Kod se musi overit,
+                # holou 503 vraci i nenabehnuta funkce.
+                $smokeDetail = ''
+                if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $smokeDetail = [string]$_.ErrorDetails.Message }
+                elseif ($smokeStatus -ne 0 -and $_.Exception.Response.PSObject.Methods['GetResponseStream']) {
+                    # Windows PowerShell 5.1 nechava telo jen v proudu odpovedi (uz jednou precteny, proto Position).
+                    try {
+                        $smokeStream = $_.Exception.Response.GetResponseStream()
+                        if ($smokeStream.CanSeek) { $smokeStream.Position = 0 }
+                        $smokeDetail = (New-Object System.IO.StreamReader($smokeStream)).ReadToEnd()
+                    } catch { $smokeDetail = '' }
+                }
+                if ($smokeStatus -eq 503 -and $smokeDetail -match 'auth_not_configured') {
+                    Write-Host 'Funkce bezi a je zavrena, dokud nespustite setup-auth.ps1 (viz dalsi kroky) - tak to ma byt.' -ForegroundColor Green
+                    $smokeInfo = 'OK (sluzba zavrena, ceka na setup-auth.ps1)'
+                    break
+                }
                 if ($attempt -lt 3) {
                     Write-Host ('Pokus ' + $attempt + '/3 nevysel (prvni start funkce byva pomaly) - zkousim znovu za 20 s...')
                     Start-Sleep -Seconds 20
@@ -1366,6 +1404,12 @@ try {
     Write-Host (' API URL pro webpart   : ' + $apiUrl) -ForegroundColor Green
     Write-Host (' CORS (ALLOWED_ORIGIN) : ' + $AllowedOrigin)
     Write-Host (' Smoke test /api/chat  : ' + $smokeInfo + $(if ($SkipSmokeTest) { '' } else { ' (Origin: ' + $smokeOrigin + ')' }))
+    $authConfigured = -not [string]::IsNullOrEmpty([string]$preservedSettings['EP365_AUTH_AUDIENCE'])
+    if ($effectiveAuthMode -eq 'off') { $authInfo = 'VYPNUTA (off)' }
+    elseif (-not $authConfigured -and $effectiveAuthMode -eq 'required') { $authInfo = 'ZAVRENO - sluzba neodpovida nikomu, dokud nespustite setup-auth.ps1, viz dalsi kroky' }
+    elseif (-not $authConfigured) { $authInfo = 'NEAKTIVNI (' + $effectiveAuthMode + ') - sluzba odpovida i bez prihlaseni, zavre ji setup-auth.ps1, viz dalsi kroky' }
+    else { $authInfo = $effectiveAuthMode + $(if ($effectiveAuthMode -eq 'required') { ' - volani bez tokenu odmita' } else { ' - volani bez tokenu zatim propousti' }) }
+    Write-Host (' Brana identity        : ' + $authInfo)
     Write-Host (' Zdroj kodu            : ' + $codeSourceInfo)
     Write-Host (' Azure OpenAI ucet     : ' + $aoaiAccountInfo)
     Write-Host (' Azure OpenAI endpoint : ' + $aoaiEndpoint)
@@ -1421,6 +1465,13 @@ try {
         Write-Host (' 1. API URL "' + $apiUrl + '" vlozte do property pane webpartu')
         Write-Host '    EP365 AI Chat - pole "URL Azure Function".'
     }
+    if (-not $authConfigured -and $effectiveAuthMode -ne 'off') {
+        Write-Host ' *  POVINNE pred zpristupnenim lidem: zapnete branu identity (setup-auth.ps1) a schvalte opravneni' -ForegroundColor Yellow
+        if ($effectiveAuthMode -eq 'required') { Write-Host '    v SharePoint admin centru (API access). Do te doby AI Asistent neodpovida:' }
+        else { Write-Host '    v SharePoint admin centru (API access). Do te doby sluzbu ochrani jen kontrola puvodu volani:' }
+        Write-Host '    iwr https://cdn.easyportal365.cz/chat-function/setup-auth.ps1 -OutFile setup-auth.ps1'
+        Write-Host ('    ./setup-auth.ps1 -ResourceGroup ' + $ResourceGroupName + ' -FunctionAppName ' + $FunctionAppName)
+    }
     if ($enrichMissing.Count -gt 0) {
         # Primarni cesta je Cloud Shell, kde lezi jen stazeny deploy-azure.ps1 - slozka scripts/
         # tam neni, proto i prikaz ke stazeni.
@@ -1432,6 +1483,7 @@ try {
     $versionOrigin = ($AllowedOrigin -split ',')[0].Trim()
     Write-Host ' Automaticke aktualizace - stav a posledni kontrolu ukaze:'
     Write-Host ('   Invoke-RestMethod ' + $apiUrl + '/version -Headers @{ Origin = ''' + $versionOrigin + ''' }')
+    if ($authConfigured -and $effectiveAuthMode -eq 'required') { Write-Host '   (Brana identity je zavrena, prikaz bez tokenu vrati 401. Verzi ukaze AI Asistent: Nastaveni > Doplnek Office.)' }
     if ($effectiveAutoUpdate -eq 'on') {
         Write-Host '   Vypnuti: spustte skript znovu s -AutoUpdate off (nebo app setting EP365_AUTO_UPDATE=off v Azure Portalu).'
     }

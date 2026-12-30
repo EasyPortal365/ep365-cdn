@@ -52,8 +52,11 @@
     Nazev Function App AI Asistenta.
 
 .PARAMETER Mode
-    Rezim brany: optional (vychozi) overi token, kdyz prijde; required bez tokenu
-    odmita; off vypina. Zacnete VZDY na optional - viz poznamka na konci skriptu.
+    Rezim brany: required bez tokenu odmita; optional overi token, kdyz prijde; off vypina.
+    Bez parametru zustava rezim, ktery uz na Function App je: nove instalace
+    (deploy-azure.ps1, tlacitko Deploy to Azure) maji od zacatku required. Kdyz Function App
+    zadny nema (starsi instalace), nastavi se optional a na required se prejde az po overeni -
+    postup skript vypise na konci.
 
 .PARAMETER EnforceClients
     Vynutit seznam povolenych klientu (claim azp): token pro funkci prijme jen od
@@ -75,6 +78,7 @@
 
 .EXAMPLE
     .\setup-auth.ps1 -ResourceGroup rg-firma-ai -FunctionAppName func-firma-ai -Mode required
+    Starsi instalace, u ktere uz vsechna volani prichazeji s tokenem.
 
 .EXAMPLE
     .\setup-auth.ps1 -ResourceGroup rg-firma-ai -FunctionAppName func-firma-ai -WhatIf
@@ -84,7 +88,7 @@
 param(
     [Parameter(Mandatory = $true)] [string] $ResourceGroup,
     [Parameter(Mandatory = $true)] [string] $FunctionAppName,
-    [ValidateSet('optional', 'required', 'off')] [string] $Mode = 'optional',
+    [ValidateSet('optional', 'required', 'off')] [string] $Mode,
     [switch] $EnforceClients,
     [string] $SubscriptionId,
     [switch] $SkipOfficeAddin,
@@ -161,6 +165,21 @@ if (-not $fn) {
     throw 'Function App nenalezena (moznosti viz vyse).'
 }
 Write-Ok "Function App: $($fn.defaultHostName)"
+
+# Rezim brany: zadany parametr > hodnota na Function App > optional. Bez parametru se rezim
+# NIKDY nemeni - drive opakovany beh (treba kvuli -EnforceClients) vratil required na optional
+# a sluzbu tise otevrel volanim bez tokenu.
+function Resolve-AuthMode([string]$requested, [string]$current) {
+    if ($requested) { return @{ mode = $requested.ToLower(); why = 'zadany parametrem' } }
+    $c = ([string]$current).Trim().ToLower()
+    if (@('optional', 'required', 'off') -contains $c) { return @{ mode = $c; why = 'ponechan z Function App' } }
+    return @{ mode = 'optional'; why = 'Function App zadny nemela (starsi instalace)' }
+}
+$currentMode = az functionapp config appsettings list --name $FunctionAppName --resource-group $ResourceGroup --query "[?name=='EP365_AUTH_MODE'].value" -o tsv 2>$null
+if ($LASTEXITCODE -ne 0) { throw 'Nepodarilo se precist nastaveni Function App (EP365_AUTH_MODE). Bez nej by skript mohl zmenit rezim brany - overte prava a spustte ho znovu.' }
+$resolved = Resolve-AuthMode $Mode $currentMode
+$authModeValue = $resolved.mode
+Write-Ok "Rezim brany:  $authModeValue ($($resolved.why))"
 
 # ------------------------------------------------------------ 2. App registrace
 Write-Step 2 "App registrace '$APP_NAME'"
@@ -398,7 +417,7 @@ if ($sp -and $sp.Count -gt 0) {
 Write-Step 5 'App settings Function App'
 
 if ($WhatIf) {
-    Write-Plan "EP365_AUTH_AUDIENCE=$appClientId, EP365_AUTH_TENANT_ID=$tenantId, EP365_AUTH_MODE=$Mode$(if ($EnforceClients) { ", EP365_AUTH_ALLOWED_CLIENTS=$SPFX_PRINCIPAL" })"
+    Write-Plan "EP365_AUTH_AUDIENCE=$appClientId, EP365_AUTH_TENANT_ID=$tenantId, EP365_AUTH_MODE=$authModeValue$(if ($EnforceClients) { ", EP365_AUTH_ALLOWED_CLIENTS=$SPFX_PRINCIPAL" })"
     Write-Host "`n-WhatIf: nic se nezmenilo." -ForegroundColor Yellow
     return
 }
@@ -406,7 +425,8 @@ if ($WhatIf) {
 az functionapp config appsettings set --name $FunctionAppName --resource-group $ResourceGroup --settings `
     "EP365_AUTH_AUDIENCE=$appClientId" `
     "EP365_AUTH_TENANT_ID=$tenantId" `
-    "EP365_AUTH_MODE=$Mode" | Out-Null
+    "EP365_AUTH_MODE=$authModeValue" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Nastaveni App settings se nepodarilo ulozit - brana identity NENI zapnuta.' }
 
 if ($EnforceClients) {
     # Registrace funkce (audience) se do seznamu pridava ve funkci automaticky.
@@ -417,7 +437,7 @@ if ($EnforceClients) {
 
 Write-Ok "EP365_AUTH_AUDIENCE  = $appClientId"
 Write-Ok "EP365_AUTH_TENANT_ID = $tenantId"
-Write-Ok "EP365_AUTH_MODE      = $Mode"
+Write-Ok "EP365_AUTH_MODE      = $authModeValue"
 
 # ----------------------------------------------------------------- 6. Souhrn
 Write-Host "`n=================== HOTOVO ===================" -ForegroundColor Green
@@ -440,6 +460,24 @@ Co jeste musi udelat SharePoint administrator:
   SharePoint admin centrum -> Advanced -> API access
   -> schvalit cekajici pozadavek "$APP_NAME" (scope user_impersonation).
 
+"@ -ForegroundColor White
+if ($authModeValue -eq 'required') {
+    Write-Host @"
+  POZOR: rezim 'required' uz plati. Dokud pozadavek neschvali, AI Asistent nikomu
+  neodpovi (sluzba vraci 401).
+
+Poradi u nove instalace:
+
+  1. Schvalte opravneni (viz vyse).
+  2. Otevrete AI Asistenta a polozte jeden dotaz - ma odpovedet.
+  3. Teprve pak ho zpristupnete lidem.
+
+  Kdyz neodpovi: Nastaveni AI Asistenta > kontrola opravneni rekne, co chybi. Docasne
+  povoleni volani bez tokenu: stejny prikaz s -Mode optional.
+
+"@ -ForegroundColor White
+} elseif ($authModeValue -eq 'optional') {
+    Write-Host @"
   Bez schvaleni aplikace token neziska a vola sluzbu jako dosud, tedy bez nej.
   V rezimu 'optional' to nic nerozbije - v rezimu 'required' by to uzivatele odstrihlo.
 
@@ -453,3 +491,6 @@ aplikace, ktera token jeste neposila):
   4. Az bude "bez tokenu 0", spustte tenhle skript znovu s -Mode required.
 
 "@ -ForegroundColor White
+} else {
+    Write-Host "  Brana identity je VYPNUTA (off) - sluzba tokeny neoveruje. Zapnuti: stejny prikaz s -Mode required.`n" -ForegroundColor Yellow
+}
