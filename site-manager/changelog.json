@@ -5,8 +5,33 @@
   "entries": [
     {
       "version": "1.7",
-      "date": "2026-12-23",
+      "date": "2026-12-30",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Když se nepodaří načíst nastavení aplikace, obrazovka to řekne a nabídne „Zkusit znovu“. Do té doby nejde rozhodnout o žádosti, podat novou, prodloužit platnost webu ani importovat weby. Dřív aplikace v takové chvíli pokračovala s výchozími hodnotami: žádost mohl schválit i schvalovatel, který pro daný typ webu není určený, web vznikl bez pravidel svého typu a platnost se prodloužila o 12 měsíců místo nastaveného intervalu. Při běžném provozu s načteným nastavením se nic nemění.",
+          "en": "When the app settings cannot be loaded, the screen says so and offers “Try again”. Until then you cannot decide on a request, submit a new one, extend a site’s validity or import sites. Previously the app carried on with default values: a request could be approved by an approver who is not assigned to that site type, the site was created without the rules of its type, and validity was extended by 12 months instead of the configured interval. Nothing changes in normal use with the settings loaded."
+        },
+        {
+          "type": "fixed",
+          "cs": "Obrazovky Ke schválení a Expirace při otevírání už netvrdí „Vše vyřízeno“ a „Vše v pořádku“, dokud se data nenačtou.",
+          "en": "The Awaiting approval and Expiry screens no longer say “All done” and “All in order” while the data is still loading."
+        },
+        {
+          "type": "fixed",
+          "cs": "Pozor, změna přístupů. (1) Správci a schvalovatelé nově vidí žádosti všech žadatelů a mohou o nich rozhodnout, i když nejsou členy ani vlastníky webu, na kterém aplikace běží – stačí jim na něm čtení. Dřív takový schvalovatel cizí žádosti neviděl a musel být přidaný i mezi členy webu. Žadatel vidí dál jen své žádosti. (2) Akce takového schvalovatele se nově zapisují i do změnového logu. Dřív rozhodnutí platilo a bylo vidět u žádosti, ale záznam v logu chyběl. Schvalovatelé smějí do logu jen přidávat, měnit ani mazat záznamy nemohou. Když se záznam nepodaří zapsat, aplikace to správci nebo schvalovateli hned napíše. Nikomu se žádný přístup neodebírá. Změna proběhne sama, až aplikaci otevře vlastník webu, na kterém běží. Do té doby aplikace schvalovateli napíše, že vidí jen své žádosti, a kdyby se přístup nastavit nepodařilo, řekne to správci.",
+          "en": "Please note, access changes. (1) Administrators and approvers now see requests from all requesters and can decide them even if they are not members or owners of the site where the app runs — read access to it is enough. Previously such an approver could not see other people’s requests and also had to be added as a site member. Requesters still see only their own requests. (2) Actions by such an approver are now also recorded in the change log. Previously the decision was valid and visible on the request, but the log record was missing. Approvers can only add to the log; they cannot change or delete records. If a record cannot be written, the app tells the administrator or approver right away. Nobody loses any access. The change happens by itself once an owner of the site where the app runs opens it. Until then the app tells the approver that they only see their own requests, and if access cannot be set, it tells the administrator."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když žádost o nový web nebo o změnu webu nejde odeslat, formulář rovnou napíše, co ještě chybí. Dřív se na telefonu po stisku tlačítka nemuselo stát nic viditelného.",
+          "en": "When a request for a new site or a site change cannot be submitted, the form says right away what is still missing. Previously, tapping the button on a phone could show no visible reaction."
+        },
+        {
+          "type": "fixed",
+          "cs": "Na telefonu se dá projít celá revize přístupů i Nápověda a čtou se tabulky: kroky a obsah revize jsou pod sebou, témata Nápovědy jsou ve výběru nahoře a v tabulkách stojí název nad podrobnostmi. Dřív se obsah mačkal vedle sebe nebo zůstal za okrajem displeje.",
+          "en": "On a phone you can now complete a whole access review, read Help and read tables: review steps and content are stacked, Help topics are in a picker at the top, and in tables the name sits above its details. Previously the content was squeezed side by side or stayed off the edge of the screen."
+        },
         {
           "type": "new",
           "cs": "Nastavení → Obecné má volbu „Otevírat aplikaci všem uživatelům rovnou maximalizovanou“ (výchozí vypnuto). Kdo si aplikaci ikonou zmenší, tomu se příště otevře zmenšená – volba uživatele má přednost. Volba jména v úvodním pozdravu vypadá a funguje stejně jako v ostatních aplikacích EP365.",
