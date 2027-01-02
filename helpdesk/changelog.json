@@ -5,6 +5,107 @@
   "name": "EP365 HelpDesk",
   "entries": [
     {
+      "version": "1.4",
+      "date": "2027-01-02",
+      "changes": [
+        {
+          "type": "new",
+          "cs": "HelpDesk i zákaznický portál jsou nově také v angličtině a němčině. Každý si jazyk přepne v hlavičce. E-maily zákazníkům odcházejí v jazyce, který nastavíte na kartě firmy.",
+          "en": "HelpDesk and the customer portal are now also available in English and German. Everyone switches the language in the header. Emails to customers are sent in the language you set on the company card."
+        },
+        {
+          "type": "new",
+          "cs": "Odhad pracnosti ke schválení. U firmy, kde ho zapnete, pošle řešitel typ práce, hodiny a obsah a zákazník odhad schválí v portálu nebo tlačítkem v e-mailu. U tiketu zůstane, kdo, kdy a co schválil, a hodiny nad odhad tiket vyznačí.",
+          "en": "Effort estimates for approval. For companies where you turn it on, the agent sends the work type, hours and scope, and the customer approves the estimate in the portal or with a button in the email. The ticket keeps who approved what and when, and highlights hours above the estimate."
+        },
+        {
+          "type": "new",
+          "cs": "U firmy určíte hlavního řešitele a zástup. Nové tikety dostává hlavní řešitel, v době jeho nepřítomnosti zástup. Řešiteli přijde e-mail s odkazem na tiket, i když mu ho přidělí aplikace, a na tikety bez řešitele upozorní HelpDesk adresu, kterou zvolíte.",
+          "en": "Choose a main agent and a deputy for each company. New tickets go to the main agent, or to the deputy while the main agent is away. Agents get an email with a link to the ticket even when the app assigns it, and HelpDesk alerts an address you choose about tickets with no agent."
+        },
+        {
+          "type": "new",
+          "cs": "Zákazníka pozvete do portálu přímo z karty firmy a stejně snadno mu přístup ukončíte. Pozvánka odchází ze schránky podpory, s odkazem a postupem přihlášení. Po prvním přihlášení uvidí i své starší tikety z e-mailu.",
+          "en": "Invite a customer to the portal straight from the company card, and end their access just as easily. The invitation is sent from the support mailbox with a link and sign-in steps. After the first sign-in, the customer also sees their earlier tickets from email."
+        },
+        {
+          "type": "new",
+          "cs": "Zákazník dostane potvrzení s číslem i u požadavku z portálu a e-mail, když tiket vyřešíte. Zprávy mají nový vzhled, který se přizpůsobí telefonu, a tlačítkem vedou rovnou na požadavek. Automatické e-maily jde zastavit jedním přepínačem.",
+          "en": "Customers now also get a confirmation with a number for requests from the portal, and an email when you resolve the ticket. Messages have a new look that adapts to phones, and a button leads straight to the request. One switch stops all automatic emails."
+        },
+        {
+          "type": "new",
+          "cs": "Upozornění z dohledu nad prostředím zákazníků. Zpráva na adresu, kterou u firmy zadáte, založí tiket viditelný jen pro tým. U tiketu zapíšete převzetí, vyhodnocení a čas, kdy jste věc nahlásili zákazníkovi.",
+          "en": "Alerts from monitoring your customers' environments. A message to the address you set for a company creates a ticket visible only to the team. On the ticket you record who took it over, the assessment and when you reported it to the customer."
+        },
+        {
+          "type": "new",
+          "cs": "Pravidla pošty umí zahazovat automatické výstrahy podle adresy odesílatele a vybraným adresám neposílat potvrzení. Zahazování je ve výchozím stavu vypnuté.",
+          "en": "Mail rules can discard automatic alerts by sender address and skip confirmations for selected addresses. Discarding is off by default."
+        },
+        {
+          "type": "new",
+          "cs": "Nastavení → Nasazení EP365 ukáže aplikace EP365 na webech, ke kterým máte přístup, a jedním tlačítkem dorovná jejich datové seznamy po aktualizaci.",
+          "en": "Settings → EP365 deployment shows EP365 apps on the sites you can access and updates their data lists with one button after a new version."
+        },
+        {
+          "type": "improved",
+          "cs": "Nový tiket i firmu vyplníte po krocích s kontrolou na konci. Rozepsaná odpověď, formulář ani nastavení se neztratí bez zeptání.",
+          "en": "Create a ticket or a company step by step, with a check at the end. An unfinished reply, form or setting is never lost without asking."
+        },
+        {
+          "type": "improved",
+          "cs": "Spolehlivější práce s poštou. HelpDesk poštu a požadavky z portálu zpracovává, když ho má otevřený někdo z týmu podpory. Přerušení ani dvě otevřená okna nově nezpůsobí druhý tiket ani dvojí odpověď a lhůty běží od doručení e-mailu. Odpověď, kterou váš účet odeslat nesmí, počká na kolegu s oprávněním.",
+          "en": "More reliable mail handling. HelpDesk processes mail and portal requests while someone from the support team has it open. An interruption or two open windows no longer cause a second ticket or a duplicate reply, and deadlines run from the time the email was delivered. A reply your account may not send waits for a colleague who can."
+        },
+        {
+          "type": "improved",
+          "cs": "Přílohy e-mailem přijme HelpDesk do 25 MB. Co se nepřenese, najdete vyjmenované v tiketu a zákazník dostane zprávu. Odpověď zákazníka znovu otevře i uzavřený tiket. Dokud tým zprávu z portálu nepřevezme, vidí zákazník, že čeká.",
+          "en": "HelpDesk accepts email attachments up to 25 MB. Anything that could not be transferred is listed on the ticket and the customer is notified. A customer's reply now reopens closed tickets too. Until the team picks up a message from the portal, the customer can see it is waiting."
+        },
+        {
+          "type": "improved",
+          "cs": "Nové a změněné tikety i nezařazená pošta se v otevřeném HelpDesku objeví do minuty samy, nová odpověď zákazníka i v otevřeném detailu. Při zařazení zprávy vybíráte firmu vždy sami, žádná není předem vybraná.",
+          "en": "New and changed tickets and unsorted mail appear in an open HelpDesk by themselves within a minute, and a new customer reply also shows in an open ticket. When you sort a message, you always choose the company yourself; none is preselected."
+        },
+        {
+          "type": "improved",
+          "cs": "Nastavení je rozdělené do pěti skupin a Reporty do čtyř stránek: Přehled, Podle firem, Souhrny zákazníkům a Výkonnost týmu. U firem se smlouvou správce uvidí, které údaje pro provoz podpory chybí.",
+          "en": "Settings are split into five groups and Reports into four pages: Overview, By company, Customer summaries and Team performance. For companies with a contract, administrators see which details needed for support are missing."
+        },
+        {
+          "type": "improved",
+          "cs": "Synchronizace z EP365 CRM nejdřív ukáže, co se liší, a zapíše jen to, co necháte zaškrtnuté. Změny částek a hodin nejsou nikdy zaškrtnuté předem.",
+          "en": "Synchronization from EP365 CRM first shows what differs and writes only what you leave checked. Changes to amounts and hours are never checked in advance."
+        },
+        {
+          "type": "improved",
+          "cs": "Do EP365 Worklogu se zapisuje skutečný typ práce. U znovu otevřeného tiketu se dopíše jen rozdíl, a když zápis neprojde, tiket zůstane vyřešený a zápis jde zopakovat.",
+          "en": "EP365 Worklog now receives the actual work type. For a reopened ticket only the difference is added, and if the entry fails, the ticket stays resolved and you can try again."
+        },
+        {
+          "type": "improved",
+          "cs": "Měsíční paušály a hodinové sazby vidí jen správci HelpDesku a vlastníci webu. Dosavadní částky převede správce jedním tlačítkem v Nastavení → Verze a informace.",
+          "en": "Monthly retainers and hourly rates are visible only to HelpDesk administrators and site owners. An administrator moves existing amounts with one button in Settings → Version and info."
+        },
+        {
+          "type": "improved",
+          "cs": "Přesnější přístupy. Řešitelé mají na webu jen čtení a zapisují pouze do seznamů HelpDesku. Kdo z týmu odejde, ztratí přístup i k tiketům, které zpracoval, a kontakt přeřazený k jiné firmě už nevidí tikety bývalých kolegů.",
+          "en": "More precise access. Agents have read-only access to the site and write only to HelpDesk lists. Anyone who leaves the team also loses access to the tickets they processed, and a contact moved to another company no longer sees their former colleagues' tickets."
+        },
+        {
+          "type": "improved",
+          "cs": "Na telefonu se detail tiketu, firmy i nápověda zobrazí celé, pole pro odpověď je hned po ruce. Hledání najde výsledky i bez háčků a čárek.",
+          "en": "On phones, ticket details, company details and help are shown in full, with the reply field right at hand. Search finds results even without diacritics."
+        },
+        {
+          "type": "fixed",
+          "cs": "Když se něco nepodaří načíst nebo uložit, HelpDesk řekne srozumitelně, co se stalo a co s tím. Dřív mohl místo chyby ukázat prázdný seznam nebo nulu.",
+          "en": "When something cannot be loaded or saved, HelpDesk says clearly what happened and what to do. Previously it could show an empty list or a zero instead of an error."
+        }
+      ]
+    },
+    {
       "version": "1.3",
       "date": "2026-09-10",
       "changes": [
