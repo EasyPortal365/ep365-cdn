@@ -5,8 +5,13 @@
   "entries": [
     {
       "version": "1.18",
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "changes": [
+        {
+          "type": "fixed",
+          "cs": "Rozpracovaný dokument teď nejde odeslat ke schválení dřív, než se načtou pole, která jeho kategorie vyžaduje. Dřív mohl na pomalém připojení odejít bez povinného popisu, termínu nebo adresátů. Když kategorie konceptu mezitím z nabídky zmizela, aplikace požádá o výběr jiné.",
+          "en": "A draft can no longer be submitted for approval before the fields its category requires have loaded. Previously, on a slow connection it could go out without a mandatory description, deadline or recipients. If the category of the draft is no longer available, the app asks you to choose another one."
+        },
         {
           "type": "fixed",
           "cs": "Když se nepodaří načíst nastavení aplikace, schválení dokumentu s číselnou řadou, registrace připojené knihovny a import se zastaví a řeknou proč. Dřív by dokumenty dostaly číslo ve výchozím tvaru místo tvaru, který máte nastavený, a při registraci nebo importu by jim chyběly oblasti. Import navíc používá jen uložené nastavení, ne rozepsané změny. Potvrzení seznámení projde vždy a při ukládání je vidět, že se ukládá. Když se ani opakovaně nepodaří zjistit, jestli je zapnutý přísný režim NIS2, zapíše se bez IP adresy a zařízení a v podkladech pro audit je u něj poznámka proč.",
